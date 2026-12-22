@@ -60,9 +60,8 @@
 
     <!-- 메뉴바 -->
     <div class="win-menubar">
-      <div class="mono"><strong>LEXER</strong> &nbsp; <strong>PARSER</strong> &nbsp; <strong>RUNTIME</strong> &nbsp; <strong>PLAYGROUND</strong></div>
+      <div class="mono"><strong>PROJECTS</strong> · LUSTYX</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <a class="btn-retro" href="../index.html">◀ 홈으로</a>
         <button class="btn-retro" id="prof-btn">🎓 교수님 모드</button>
         <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
       </div>
@@ -72,7 +71,6 @@
     <div class="win-addressbar">
       <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
       <input type="text" class="address-input" id="addr-input" value="https://zeun-b174.github.io/projects/lustyx.html" readonly />
-      <a class="btn-retro primary" id="top-play-link" href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">▶ 새 탭으로 실행</a>
     </div>
 
     <!-- 2단 탐색기 본문 -->
@@ -99,20 +97,7 @@
 
         <nav class="win-inset" style="flex:1;">
           <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
-          <ul class="folder-tree">
-            <li><a href="../index.html">📁 C:\ZEUN_HOME\ (홈)</a></li>
-            <li><span class="tree-group-label">├─ 🕹️ WebGames\</span></li>
-            <li class="tree-sub"><a href="../games/juice.html">├─ 🍹 쥬스 조합소</a></li>
-            <li class="tree-sub"><a href="../games/metal.html">├─ ⚔️ 블랙 메탈 신전</a></li>
-            <li class="tree-sub"><a href="../games/aero.html">├─ 🫧 프루티거 에어로</a></li>
-            <li class="tree-sub"><a href="../games/blocks.html">├─ 🧱 허접한 블록코딩</a></li>
-            <li class="tree-sub"><a href="../games/mangle.html">└─ 🎛️ 자작곡 고문실</a></li>
-            <li><a href="./xewnistan.html">├─ 🌌 XEWNISTAN.exe</a></li>
-            <li><a href="./lustyx.html" class="current" id="tree-cur">├─ 🧪 Lustyx_Manual.txt</a></li>
-            <li id="tree-web"><a href="https://zeun-b174.github.io/Lustyx/" target="_blank" rel="noopener">├─ 🌐 Lustyx_Website</a></li>
-            <li id="tree-play"><a href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">├─ ▶ Lustyx_Playground</a></li>
-            <li id="tree-repo"><a href="https://github.com/ZEUN-B174/Lustyx" target="_blank" rel="noopener">└─ 🐙 Lustyx Repo</a></li>
-          </ul>
+          <ul class="folder-tree" id="folder-tree"></ul>
         </nav>
       </aside>
 
@@ -202,7 +187,9 @@
     </div>
   </footer>
 
+  <script src="../js/common.js"></script>
   <script>
+    window.ZeunCommon.renderDirectoryTree("#folder-tree", { root: "..", current: "lustyx" });
     function updateClock() {
       document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
     }
@@ -278,11 +265,9 @@
         document.getElementById("page-desc").textContent = "외부 파서 제너레이터에 의존하지 않고 순수 Python으로 어휘 분석, 구문 분석, AST 평가기 및 예외 처리를 구현한 프로그래밍 언어론 연구 프로젝트입니다.";
         document.getElementById("playground-section").style.display = "none";
         document.getElementById("excuse-row").style.display = "none";
-        document.getElementById("top-play-link").style.visibility = "hidden";
-        document.getElementById("tree-web").style.display = "none";
-        document.getElementById("tree-play").style.display = "none";
-        document.getElementById("tree-repo").style.display = "none";
-        document.getElementById("tree-cur").textContent = "├─ 📘 Compiler_Report.pdf";
+        document.getElementById("nav-lustyx-web").style.display = "none";
+        document.getElementById("nav-play").style.display = "none";
+        document.getElementById("nav-lustyx-link").textContent = "├─ 📘 Compiler_Report.pdf";
         document.getElementById("addr-input").value = "https://zeun-b174.github.io/projects/compiler-research.html";
         document.getElementById("task-label").textContent = "Compiler_Research_v1.2.1";
       } else {
@@ -293,11 +278,9 @@
         document.getElementById("page-desc").textContent = "바이브코딩과 컴공 감성이 만나 탄생한 조금 수상한 난해한 언어 인터프리터. 의외로 진짜 풀스펙입니다.";
         document.getElementById("playground-section").style.display = "block";
         document.getElementById("excuse-row").style.display = "grid";
-        document.getElementById("top-play-link").style.visibility = "visible";
-        document.getElementById("tree-web").style.display = "list-item";
-        document.getElementById("tree-play").style.display = "list-item";
-        document.getElementById("tree-repo").style.display = "list-item";
-        document.getElementById("tree-cur").textContent = "├─ 🧪 Lustyx_Manual.txt";
+        document.getElementById("nav-lustyx-web").style.display = "list-item";
+        document.getElementById("nav-play").style.display = "list-item";
+        document.getElementById("nav-lustyx-link").textContent = "├─ 🧪 Lustyx_Manual.txt";
         document.getElementById("addr-input").value = "https://zeun-b174.github.io/projects/lustyx.html";
         document.getElementById("task-label").textContent = "Lustyx v1.2.1";
       }

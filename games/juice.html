@@ -169,8 +169,6 @@
         <button class="btn-retro" id="mode-order-btn">🛎️ 손님 주문 모드</button>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <a class="btn-retro" href="../index.html">◀ 홈으로</a>
-        <a class="btn-retro" href="./metal.html">⚔️ 블랙 메탈</a>
         <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
       </div>
     </div>
@@ -205,16 +203,7 @@
 
         <nav class="win-inset" style="flex:1;">
           <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
-          <ul class="folder-tree">
-            <li><a href="../index.html">📁 C:\ZEUN_HOME\ (홈)</a></li>
-            <li><a href="./juice.html" class="current">├─ 🍹 쥬스 조합소</a></li>
-            <li><a href="./metal.html">├─ ⚔️ 블랙 메탈 신전</a></li>
-            <li><a href="./aero.html">├─ 🫧 프루티거 에어로</a></li>
-            <li><a href="./blocks.html">├─ 🧱 허접한 블록코딩</a></li>
-            <li><a href="./mangle.html">├─ 🎛️ 자작곡 고문실</a></li>
-            <li><a href="../projects/xewnistan.html">├─ 🌌 XEWNISTAN.exe</a></li>
-            <li><a href="../projects/lustyx.html">└─ 🧪 Lustyx_Manual.txt</a></li>
-          </ul>
+          <ul class="folder-tree" id="folder-tree"></ul>
         </nav>
       </aside>
 
@@ -304,7 +293,9 @@
     </div>
   </footer>
 
+  <script src="../js/common.js"></script>
   <script>
+    window.ZeunCommon.renderDirectoryTree("#folder-tree", { root: "..", current: "juice" });
     function updateClock() {
       document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
     }

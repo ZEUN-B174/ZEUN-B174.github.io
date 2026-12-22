@@ -64,9 +64,8 @@
     </div>
 
     <div class="win-menubar">
-      <div class="mono"><strong>GAME</strong> &nbsp; <strong>DREAMLINK</strong> &nbsp; <strong>SYSTEM</strong></div>
+      <div class="mono"><strong>PROJECTS</strong> · XEWNISTAN</div>
       <div style="display:flex; gap:6px;">
-        <a class="btn-retro" href="../index.html">◀ 홈으로</a>
         <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
       </div>
     </div>
@@ -100,19 +99,7 @@
 
         <nav class="win-inset" style="flex:1;">
           <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
-          <ul class="folder-tree">
-            <li><a href="../index.html">📁 C:\ZEUN_HOME\ (홈)</a></li>
-            <li><span class="tree-group-label">├─ 🕹️ WebGames\</span></li>
-            <li class="tree-sub"><a href="../games/juice.html">├─ 🍹 쥬스 조합소</a></li>
-            <li class="tree-sub"><a href="../games/metal.html">├─ ⚔️ 블랙 메탈 신전</a></li>
-            <li class="tree-sub"><a href="../games/aero.html">├─ 🫧 프루티거 에어로</a></li>
-            <li class="tree-sub"><a href="../games/blocks.html">├─ 🧱 허접한 블록코딩</a></li>
-            <li class="tree-sub"><a href="../games/mangle.html">└─ 🎛️ 자작곡 고문실</a></li>
-            <li><a href="./xewnistan.html" class="current">├─ 🌌 XEWNISTAN.exe</a></li>
-            <li><a href="./lustyx.html">├─ 🧪 Lustyx_Manual.txt</a></li>
-            <li><a href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">├─ ▶ Lustyx_Playground</a></li>
-            <li><a href="https://github.com/ZEUN-B174" target="_blank" rel="noopener">└─ 🐙 GitHub (@ZEUN-B174)</a></li>
-          </ul>
+          <ul class="folder-tree" id="folder-tree"></ul>
         </nav>
       </aside>
 
@@ -218,7 +205,9 @@
     </div>
   </footer>
 
+  <script src="../js/common.js"></script>
   <script>
+    window.ZeunCommon.renderDirectoryTree("#folder-tree", { root: "..", current: "xewnistan" });
     function updateClock() {
       document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
     }

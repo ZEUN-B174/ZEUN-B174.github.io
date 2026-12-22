@@ -40,10 +40,9 @@
 
     <!-- 상단 메뉴바 -->
     <div class="win-menubar fallable">
-      <div class="mono"><strong>FILE</strong> &nbsp; <strong>GAMES</strong> &nbsp; <strong>PROJECTS</strong> &nbsp; <strong>SECRETS(?)</strong></div>
+      <div class="mono"><strong>SURFACE_WEB</strong> · C:\ZEUN_HOME\</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button class="btn-retro" id="prof-mode-btn">🎓 교수님 모드</button>
-        <button class="btn-retro" id="bday-preview-btn" title="3월 2일 생일 이벤트">🎂 03.02</button>
         <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
       </div>
     </div>
@@ -72,10 +71,7 @@
               onerror="this.onerror=null; this.src='https://github.com/ZEUN-B174.png';"
               alt="ZEUN 프로필"
             />
-            <div id="avatar-popped">
-              <span>💥 펑!!</span>
-              <button class="btn-retro primary" id="heal-avatar-btn" style="padding:3px 7px; font-size:11px;">🩹 복구</button>
-            </div>
+            <div id="rpm-badge" class="rpm-badge">0 RPM</div>
           </div>
 
           <div class="name-row">
@@ -85,7 +81,7 @@
             <span class="pixel-tag">Genderfluid</span>
             <span class="pixel-tag">he/they</span>
             <span class="pixel-tag">INFP</span>
-            <span class="pixel-tag interactive" id="bday-tag" title="클릭해서 생일 이벤트 확인">🎂 03.02</span>
+            <span class="pixel-tag">🎂 03.02</span>
             <span id="survivor-badge" class="survivor-badge">🕸️ 딥 웹 탐사자</span>
           </div>
           <p class="bio" id="bio-text">컴퓨터공학을 전공하며 게임과 프로그래밍, 그림, 작곡, 그리고 수상한 웹 장난감들을 만드는 대학생입니다.</p>
@@ -94,20 +90,7 @@
         <!-- 탐색기 폴더 트리 -->
         <nav class="win-inset fallable">
           <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
-          <ul class="folder-tree">
-            <li><a href="./index.html" class="current">📁 C:\ZEUN_HOME\ (홈)</a></li>
-            <li><span class="tree-group-label">├─ 🕹️ WebGames\</span></li>
-            <li class="tree-sub"><a href="./games/juice.html">├─ 🍹 쥬스 조합소</a></li>
-            <li class="tree-sub"><a href="./games/metal.html">├─ ⚔️ 블랙 메탈 신전</a></li>
-            <li class="tree-sub"><a href="./games/aero.html">├─ 🫧 프루티거 에어로</a></li>
-            <li class="tree-sub"><a href="./games/blocks.html">├─ 🧱 허접한 블록코딩</a></li>
-            <li class="tree-sub"><a href="./games/mangle.html">└─ 🎛️ 자작곡 고문실</a></li>
-            <li><a href="./projects/xewnistan.html">├─ 🌌 XEWNISTAN.exe</a></li>
-            <li id="nav-lustyx"><a href="./projects/lustyx.html">├─ 🧪 Lustyx_Manual.txt</a></li>
-            <li id="nav-lustyx-web"><a href="https://zeun-b174.github.io/Lustyx/" target="_blank" rel="noopener">├─ 🌐 Lustyx_Website</a></li>
-            <li id="nav-play"><a href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">├─ ▶ Lustyx_Playground</a></li>
-            <li><a href="https://github.com/ZEUN-B174" target="_blank" rel="noopener">└─ 🐙 GitHub (@ZEUN-B174)</a></li>
-          </ul>
+          <ul class="folder-tree" id="folder-tree"></ul>
         </nav>
 
         <!-- 업적 도감 -->
@@ -202,7 +185,7 @@
                   <span class="game-card-meta">GAME_05 · AUDIO LAB · NEW</span>
                 </div>
                 <div class="game-card-title">🎛️ 자작곡 고문실 (ZEUN_MANGLE)</div>
-                <p class="game-card-desc">제언의 자작곡 2곡을 나이트코어·베이퍼웨이브·화장실 음질·역재생·비트크러셔로 마구 망가뜨려 보는 웹 오디오 장난감!</p>
+                <p class="game-card-desc">제언의 자작곡 2곡(Harlot in Phantasmagoria · KILL YOURSELF)을 나이트코어·화장실 음질·역재생·비트크러셔로 마구 망가뜨려 보는 웹 오디오 장난감!</p>
               </div>
               <span class="game-card-cta">MANGLE 🎛️</span>
             </a>
@@ -277,18 +260,6 @@
               <span class="chip">✨ 서브컬처 게임</span>
               <span class="chip interactive" id="vibe-chip">🤖 Vibe Coding(?)</span>
               <a class="chip interactive" href="https://github.com/ZEUN-B174" target="_blank" rel="noopener" style="text-decoration:none;">🐙 @ZEUN-B174</a>
-            </div>
-
-            <div class="music-quick-list">
-              <div class="mono" style="font-size:11px; font-weight:800; color:var(--muted);">🎵 ORIGINAL_TRACKS (고문실에서 재생/변형)</div>
-              <div class="music-quick-item">
-                <span class="music-quick-title">Harlot in Phantasmagoria (v4)</span>
-                <a class="btn-retro primary" href="./games/mangle.html?track=0" style="padding:3px 9px; font-size:11px;">🎛️ 고문실</a>
-              </div>
-              <div class="music-quick-item">
-                <span class="music-quick-title">KILL YOURSELF (v3low)</span>
-                <a class="btn-retro primary" href="./games/mangle.html?track=1" style="padding:3px 9px; font-size:11px;">🎛️ 고문실</a>
-              </div>
             </div>
           </section>
 

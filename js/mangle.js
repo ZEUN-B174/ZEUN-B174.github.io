@@ -5,6 +5,7 @@
 (function () {
   const C = window.ZeunCommon;
   C.initClock("#task-clock");
+  C.renderDirectoryTree("#folder-tree", { root: "..", current: "mangle" });
 
   const themeBtn = C.initTheme("#theme-toggle-btn");
   if (themeBtn) {
@@ -777,10 +778,6 @@
 
   document.querySelectorAll("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
-  });
-  document.getElementById("reset-fx-btn").addEventListener("click", () => {
-    applyPreset("normal");
-    C.showToast("✨ 원곡 초기화", "모든 변형 효과를 깨끗이 되돌렸습니다.");
   });
 
   // 라이브 글리치 패드 헬퍼

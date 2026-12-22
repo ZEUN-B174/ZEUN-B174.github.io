@@ -9,7 +9,7 @@
   const ACH_META = {
     prof: "🎓 교수님 방어",
     bulb: "💡 전기세 도둑",
-    poke: "🎈 볼 터뜨리기",
+    spin: "🌀 인간 원심분리기",
     trash: "🗑️ 삭제된 패킷",
     stamina: "🚂 개척력 넘침",
     vibe: "🤖 바이브 코더",
@@ -141,6 +141,30 @@
     }
   }
 
+  function renderDirectoryTree(selector, opts) {
+    const el = document.querySelector(selector || "#folder-tree");
+    if (!el) return;
+    const cfg = opts || {};
+    const root = cfg.root || ".";
+    const current = cfg.current || "";
+    const cur = (key) => (current === key ? ' class="current"' : "");
+
+    el.innerHTML = [
+      `<li><a href="${root}/index.html"${cur("index")}>📁 C:\\ZEUN_HOME\\ (홈)</a></li>`,
+      `<li><span class="tree-group-label">├─ 🕹️ WebGames\\</span></li>`,
+      `<li class="tree-sub"><a href="${root}/games/juice.html"${cur("juice")}>├─ 🍹 쥬스 조합소</a></li>`,
+      `<li class="tree-sub"><a href="${root}/games/metal.html"${cur("metal")}>├─ ⚔️ 블랙 메탈 신전</a></li>`,
+      `<li class="tree-sub"><a href="${root}/games/aero.html"${cur("aero")}>├─ 🫧 프루티거 에어로</a></li>`,
+      `<li class="tree-sub"><a href="${root}/games/blocks.html"${cur("blocks")}>├─ 🧱 허접한 블록코딩</a></li>`,
+      `<li class="tree-sub"><a href="${root}/games/mangle.html"${cur("mangle")}>└─ 🎛️ 자작곡 고문실</a></li>`,
+      `<li><a href="${root}/projects/xewnistan.html"${cur("xewnistan")}>├─ 🌌 XEWNISTAN.exe</a></li>`,
+      `<li id="nav-lustyx"><a id="nav-lustyx-link" href="${root}/projects/lustyx.html"${cur("lustyx")}>├─ 🧪 Lustyx_Manual.txt</a></li>`,
+      `<li id="nav-lustyx-web"><a href="https://zeun-b174.github.io/Lustyx/" target="_blank" rel="noopener">├─ 🌐 Lustyx_Website</a></li>`,
+      `<li id="nav-play"><a href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">├─ ▶ Lustyx_Playground</a></li>`,
+      `<li><a href="https://github.com/ZEUN-B174" target="_blank" rel="noopener">└─ 🐙 GitHub (@ZEUN-B174)</a></li>`
+    ].join("");
+  }
+
   window.ZeunCommon = {
     STORAGE_DEEPWEB,
     STORAGE_ACH,
@@ -152,6 +176,7 @@
     getAchievements,
     unlockAchievement,
     renderAchievements,
+    renderDirectoryTree,
     isBirthdayToday,
     getDaysUntilBirthday,
     spawnConfetti

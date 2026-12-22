@@ -10,6 +10,7 @@
   let isBlackout = false;
 
   C.initClock("#task-clock");
+  C.renderDirectoryTree("#folder-tree", { root: ".", current: "index" });
 
   function applySavedState() {
     const saved = localStorage.getItem(C.STORAGE_DEEPWEB);
@@ -148,8 +149,6 @@
     }
   }
 
-  document.getElementById("bday-preview-btn").addEventListener("click", triggerBirthdayPreview);
-  document.getElementById("bday-tag").addEventListener("click", triggerBirthdayPreview);
   bdayStat.addEventListener("click", triggerBirthdayPreview);
   document.getElementById("close-bday-banner-btn").addEventListener("click", () => setBirthdayMode(false, false));
   document.getElementById("blow-candles-btn").addEventListener("click", () => {
@@ -206,74 +205,133 @@
     C.showToast("⚡ 전력 복구", "두꺼비집을 다시 올렸습니다!");
   });
 
-  // 아바타 풍선 터뜨리기
-  let pokeCount = 0;
-  const pokeScales = [1.16, 1.38, 1.65, 2.0];
-  const pokeLines = ["...?", "어, 볼이 좀 붓는데요?", "잠깐만요 너무 커지는데!!", "진짜 터질 것 같아요!! 그만!!"];
+  // 아바타 원심분리기 회전 이스터에그
   const avatarImg = document.getElementById("avatar-img");
-  const avatarPopped = document.getElementById("avatar-popped");
+  const rpmBadge = document.getElementById("rpm-badge");
   const bubble = document.getElementById("speech-bubble");
   let bubbleTimer;
+  let spinAngle = 0;
+  let spinRpm = 0;
+  let spinRaf = null;
+  let lastSpinTs = 0;
+  let ejectAccum = 0;
+  let spinUnlocked = false;
 
-  function spawnPopParticles(x, y) {
-    const symbols = ["⭐", "✨", "💜", "💥", "🌟"];
-    for (let i = 0; i < 22; i++) {
-      const p = document.createElement("span");
-      p.className = "pop-particle";
-      p.textContent = symbols[i % symbols.length];
-      p.style.left = `${x}px`;
-      p.style.top = `${y}px`;
-      document.body.appendChild(p);
-      const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.4;
-      const dist = 70 + Math.random() * 110;
-      requestAnimationFrame(() => {
-        p.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist + 25}px) rotate(${(Math.random() - 0.5) * 360}deg) scale(0.4)`;
-        p.style.opacity = "0";
-      });
-      setTimeout(() => p.remove(), 900);
-    }
+  function showAvatarBubble(text, ms) {
+    bubble.textContent = text;
+    bubble.classList.add("show");
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), ms || 1500);
   }
 
-  function resetAvatar() {
-    pokeCount = 0;
-    avatarImg.style.display = "block";
-    avatarImg.style.transform = "scale(1)";
+  function spawnSpinParticle(x, y, angleRad, speed) {
+    const symbols = ["🌀", "⭐", "✨", "💜", "💫", "⚡"];
+    const p = document.createElement("span");
+    p.className = "pop-particle";
+    p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    p.style.left = `${x}px`;
+    p.style.top = `${y}px`;
+    p.style.fontSize = `${14 + Math.random() * 10}px`;
+    document.body.appendChild(p);
+    const dist = 70 + speed * 85 + Math.random() * 60;
+    requestAnimationFrame(() => {
+      p.style.transform = `translate(${Math.cos(angleRad) * dist}px, ${Math.sin(angleRad) * dist}px) rotate(${(Math.random() - 0.5) * 420}deg) scale(0.35)`;
+      p.style.opacity = "0";
+    });
+    setTimeout(() => p.remove(), 880);
+  }
+
+  function spawnOverdriveBurst() {
+    const rect = avatarImg.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    for (let i = 0; i < 24; i++) {
+      const ang = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.2;
+      spawnSpinParticle(cx, cy, ang, 1.4);
+    }
+    document.body.classList.add("shaking");
+    setTimeout(() => document.body.classList.remove("shaking"), 280);
+  }
+
+  function stepSpin(ts) {
+    if (!lastSpinTs) lastSpinTs = ts;
+    const dt = Math.min(0.05, Math.max(0.001, (ts - lastSpinTs) / 1000));
+    lastSpinTs = ts;
+
+    // 1 RPM = 6 deg/sec
+    spinAngle = (spinAngle + spinRpm * 6 * dt) % 360000;
+    spinRpm *= Math.pow(0.56, dt);
+
+    if (spinRpm < 4) {
+      resetSpin();
+      return;
+    }
+
+    const blurPx = spinRpm > 450 ? Math.min(3.5, (spinRpm - 450) / 360) : 0;
+    const stretch = 1 + Math.min(0.12, spinRpm / 12000);
+    avatarImg.style.transform = `rotate(${spinAngle}deg) scale(${stretch})`;
+    avatarImg.style.filter = blurPx > 0.1
+      ? `blur(${blurPx.toFixed(2)}px) saturate(${(1 + spinRpm / 1600).toFixed(2)})`
+      : "none";
+
+    const roundedRpm = Math.round(spinRpm);
+    rpmBadge.textContent = `🌀 ${roundedRpm} RPM`;
+    rpmBadge.classList.add("show");
+    rpmBadge.classList.toggle("overdrive", spinRpm >= 1000);
+
+    // 500 RPM 이상에서 원심력으로 이모지 사출
+    if (spinRpm >= 500) {
+      ejectAccum += dt * (spinRpm / 180);
+      while (ejectAccum >= 1) {
+        ejectAccum -= 1;
+        const rect = avatarImg.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const rad = Math.random() * Math.PI * 2;
+        spawnSpinParticle(cx + Math.cos(rad) * 44, cy + Math.sin(rad) * 44, rad, spinRpm / 1200);
+      }
+    }
+
+    spinRaf = requestAnimationFrame(stepSpin);
+  }
+
+  function resetSpin() {
+    if (spinRaf) {
+      cancelAnimationFrame(spinRaf);
+      spinRaf = null;
+    }
+    spinRpm = 0;
+    spinAngle = 0;
+    lastSpinTs = 0;
+    ejectAccum = 0;
+    avatarImg.style.transform = "rotate(0deg) scale(1)";
     avatarImg.style.filter = "none";
-    avatarImg.style.opacity = "1";
-    avatarPopped.style.display = "none";
+    rpmBadge.classList.remove("show", "overdrive");
   }
 
   avatarImg.addEventListener("click", () => {
     if (isRoutingToDeepWeb) return;
-    pokeCount++;
-    if (pokeCount < 5) {
-      avatarImg.style.transform = `scale(${pokeScales[pokeCount - 1]})`;
-      avatarImg.style.filter = `saturate(${1 + pokeCount * 0.35}) drop-shadow(0 0 ${pokeCount * 5}px rgba(239,68,68,0.45))`;
-      bubble.textContent = pokeLines[pokeCount - 1];
-      bubble.classList.add("show");
-      clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 1600);
+    spinRpm = Math.min(2400, spinRpm + 150 + Math.min(180, spinRpm * 0.14));
+
+    if (spinRpm >= 1000) {
+      showAvatarBubble("🌪️ 1000 RPM 돌파!! 탈수 완료!!", 1900);
+      if (!spinUnlocked) {
+        spinUnlocked = true;
+        spawnOverdriveBurst();
+        C.unlockAchievement("spin", "🌀 1000 RPM 돌파! 제언을 인간 원심분리기로 만들어버렸습니다!");
+      }
+    } else if (spinRpm >= 700) {
+      showAvatarBubble("원심력 미쳤다!! 날아갈 것 같아요!!", 1400);
+    } else if (spinRpm >= 300) {
+      showAvatarBubble("어지러워요 그만 돌려요!!", 1400);
     } else {
-      const rect = avatarImg.getBoundingClientRect();
-      bubble.classList.remove("show");
-      avatarImg.style.transform = "scale(2.6)";
-      avatarImg.style.opacity = "0";
-      document.body.classList.add("shaking");
-      spawnPopParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
-      setTimeout(() => {
-        document.body.classList.remove("shaking");
-        avatarImg.style.display = "none";
-        avatarPopped.style.display = "flex";
-      }, 220);
-      C.unlockAchievement("poke", "💥 펑!! 결국 제언의 볼을 터뜨려버렸습니다...");
+      showAvatarBubble("어, 돌아가는데요?", 1300);
     }
-  });
-  document.getElementById("heal-avatar-btn").addEventListener("click", () => {
-    resetAvatar();
-    bubble.textContent = "휴... 조심 좀 하세요 :3";
-    bubble.classList.add("show");
-    clearTimeout(bubbleTimer);
-    bubbleTimer = setTimeout(() => bubble.classList.remove("show"), 1800);
+
+    if (!spinRaf) {
+      lastSpinTs = 0;
+      spinRaf = requestAnimationFrame(stepSpin);
+    }
   });
 
   // 쓰레기통, 개척력, 바이브, 코나미 코드
@@ -362,7 +420,8 @@
     localStorage.removeItem(C.STORAGE_DEEPWEB);
     localStorage.removeItem(C.STORAGE_ACH);
     setBlackout(false);
-    resetAvatar();
+    resetSpin();
+    spinUnlocked = false;
     copyCount = 0;
     trashCount = 0;
     copyTrigger.textContent = "© 2026 ZEUN";
