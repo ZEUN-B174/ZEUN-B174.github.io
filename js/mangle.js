@@ -18,11 +18,11 @@
 
   const TRACKS = [
     {
-      title: "Harlot in Phantasmagoria (v4)",
+      title: "Harlot in Phantasmagoria_v4",
       url: `../assets/audio/${encodeURIComponent("Harlot in Phantasmagoria_v4.mp3")}`
     },
     {
-      title: "KILL YOURSELF (v3low)",
+      title: "KILL YOURSELF_v3low",
       url: `../assets/audio/${encodeURIComponent("KILL YOURSELF_v3low.wav")}`
     }
   ];
@@ -175,14 +175,21 @@
     limiterNode.attack.value = 0.001;
     limiterNode.release.value = 0.12;
 
+    // 최종 출력단 0ms 안전 천장 클리퍼 (±0.98 / -0.18 dBFS)
+    const ceilingNode = audioCtx.createWaveShaper();
+    ceilingNode.curve = buildCeilingCurve();
+    ceilingNode.oversample = "2x";
+
     const analyserNode = audioCtx.createAnalyser();
-    analyserNode.fftSize = 256;
-    analyserNode.smoothingTimeConstant = 0.78;
+    analyserNode.fftSize = 4096;
+    analyserNode.smoothingTimeConstant = 0.8;
+    analyserNode.minDecibels = -85;
+    analyserNode.maxDecibels = -12;
 
     const masterGain = audioCtx.createGain();
     masterGain.gain.value = fx.volume * 1.35;
 
-    // 그래프 연결
+    // 그래프 연결 (최종 출력단: masterGain → limiterNode → ceilingNode → analyser → speakers)
     trackNormGain.connect(filterNode);
     filterNode.connect(shaperNode);
     shaperNode.connect(shaperGainNode);
@@ -202,10 +209,11 @@
     echoGain.connect(prePan);
 
     if (pannerNode) pannerNode.connect(safetyToneNode);
-    safetyToneNode.connect(limiterNode);
-    limiterNode.connect(analyserNode);
-    analyserNode.connect(masterGain);
-    masterGain.connect(audioCtx.destination);
+    safetyToneNode.connect(masterGain);
+    masterGain.connect(limiterNode);
+    limiterNode.connect(ceilingNode);
+    ceilingNode.connect(analyserNode);
+    analyserNode.connect(audioCtx.destination);
 
     nodes = {
       trackNormGain,
@@ -221,6 +229,7 @@
       pannerNode,
       safetyToneNode,
       limiterNode,
+      ceilingNode,
       analyserNode,
       masterGain
     };
@@ -290,6 +299,23 @@
     return rev;
   }
 
+  function buildCeilingCurve() {
+    const samples = 2048;
+    const curve = new Float32Array(samples);
+    const knee = 0.90;
+    const headroom = 0.08; // 최대 ±0.98 (-0.18 dBFS)
+    for (let i = 0; i < samples; i++) {
+      const x = (i * 2) / (samples - 1) - 1;
+      const ax = Math.abs(x);
+      if (ax <= knee) {
+        curve[i] = x;
+      } else {
+        curve[i] = Math.sign(x) * (knee + headroom * Math.tanh((ax - knee) / headroom));
+      }
+    }
+    return curve;
+  }
+
   function calcDistDrive(distPct) {
     const d = Math.max(0, Math.min(100, distPct)) / 100;
     return d * 5 + d * d * 145; // 0%→0, 10%→1.95, 50%→38.8, 100%→150
@@ -343,11 +369,9 @@
         nodes.filterNode.Q.setTargetAtTime(fx.filterType === "bandpass" ? 2.4 : 1.1, now, 0.02);
       }
 
-      // Auto-Gain 감쇄 & 초고음 완화: 커브 교체 직전에 먼저 반영해 패드 초반 스파이크 원천 차단
+      // Auto-Gain 감쇄 & 초고음 완화: 디스토션에만 연동 (커브 교체 직전 선반영)
       const k = calcDistDrive(effDist);
-      const distAtten = 1 / (1 + 0.5 * Math.log1p(k));
-      const crushAtten = 1 / (1 + (effCrush / 100) * 0.8);
-      const autoGain = Math.max(0.18, distAtten * crushAtten);
+      const autoGain = Math.max(0.18, 1 / (1 + 0.65 * Math.log1p(k)));
       nodes.shaperGainNode.gain.cancelScheduledValues(now);
       if (autoGain < nodes.shaperGainNode.gain.value) {
         nodes.shaperGainNode.gain.setValueAtTime(autoGain, now);
@@ -355,8 +379,7 @@
         nodes.shaperGainNode.gain.setTargetAtTime(autoGain, now, 0.02);
       }
 
-      const harshness = Math.min(1, (effDist * 0.65 + effCrush * 0.85) / 100);
-      const targetTone = -10 * harshness;
+      const targetTone = -(effDist / 100) * 8;
       nodes.safetyToneNode.gain.cancelScheduledValues(now);
       if (targetTone < nodes.safetyToneNode.gain.value) {
         nodes.safetyToneNode.gain.setValueAtTime(targetTone, now);
@@ -442,7 +465,7 @@
 
   function updateChaosMeter() {
     const pct = computeChaos();
-    elChaosFill.style.width = `${pct}%`;
+    elChaosFill.style.setProperty("--chaos", `${pct}%`);
     elChaosPct.textContent = `${pct}%`;
 
     let label = "정상 음원 (아직 멀쩡함)";
@@ -877,9 +900,11 @@
     }
   );
 
-  // 비주얼라이저 & 플레이헤드 적분 & 8D 패닝 루프
-  const freqData = new Uint8Array(128);
-  const waveData = new Uint8Array(128);
+  // 비주얼라이저 (예전 레트로 디자인 + 로그 스케일 96밴드) & 플레이헤드 적분 & 8D 패닝 루프
+  const BAR_COUNT = 96;
+  const freqData = new Uint8Array(2048);
+  const waveData = new Uint8Array(2048);
+  const smoothedBars = new Float32Array(BAR_COUNT);
 
   function renderFrame(nowMs) {
     requestAnimationFrame(renderFrame);
@@ -908,7 +933,7 @@
       nodes.pannerNode.pan.value = Math.sin(panPhase) * 0.92;
     }
 
-    // 캔버스 렌더링
+    // 캔버스 렌더링 (예전 반투명 잔상 배경)
     const w = canvas.width;
     const h = canvas.height;
     const chaos = computeChaos();
@@ -925,36 +950,88 @@
     ctx2d.stroke();
 
     if (nodes && isPlaying) {
-      nodes.analyserNode.getByteFrequencyData(freqData);
+      const binCount = nodes.analyserNode.frequencyBinCount;
+      const nyquist = audioCtx.sampleRate / 2;
+      const fBuf = freqData.length === binCount ? freqData : new Uint8Array(binCount);
+      nodes.analyserNode.getByteFrequencyData(fBuf);
       nodes.analyserNode.getByteTimeDomainData(waveData);
+
+      // 35 Hz ~ 14,500 Hz 로그(옥타브) 스케일 매핑 + 초저역 선형 보간
+      const minFreq = 35;
+      const maxFreq = Math.min(14500, nyquist);
+      const logRatio = Math.log(maxFreq / minFreq);
+
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const t0 = i / BAR_COUNT;
+        const t1 = (i + 1) / BAR_COUNT;
+        const f0 = minFreq * Math.exp(logRatio * t0);
+        const f1 = minFreq * Math.exp(logRatio * t1);
+        const fb0 = (f0 / nyquist) * binCount;
+        const fb1 = (f1 / nyquist) * binCount;
+
+        let val;
+        if (fb1 - fb0 < 1.2) {
+          const mid = (fb0 + fb1) * 0.5;
+          const idx = Math.max(0, Math.min(binCount - 2, Math.floor(mid)));
+          const frac = mid - idx;
+          val = fBuf[idx] * (1 - frac) + fBuf[idx + 1] * frac;
+        } else {
+          const b0 = Math.max(1, Math.min(binCount - 1, Math.floor(fb0)));
+          const b1 = Math.max(b0 + 1, Math.min(binCount, Math.ceil(fb1)));
+          let maxVal = 0;
+          let sumVal = 0;
+          for (let b = b0; b < b1; b++) {
+            const v = fBuf[b];
+            if (v > maxVal) maxVal = v;
+            sumVal += v;
+          }
+          val = maxVal * 0.65 + (sumVal / (b1 - b0)) * 0.35;
+        }
+
+        const rawNorm = (val / 255) * (1 + 0.35 * t0);
+        const target = Math.min(1, Math.pow(Math.max(0, rawNorm), 1.1));
+        if (target > smoothedBars[i]) {
+          smoothedBars[i] += (target - smoothedBars[i]) * 0.6;
+        } else {
+          smoothedBars[i] += (target - smoothedBars[i]) * 0.2;
+        }
+      }
     } else {
-      for (let i = 0; i < freqData.length; i++) {
-        freqData[i] = 6 + (Math.sin(nowMs * 0.002 + i * 0.2) * 0.5 + 0.5) * 8;
-        waveData[i] = 128 + Math.sin(nowMs * 0.003 + i * 0.15) * 3;
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const idle = (6 + (Math.sin(nowMs * 0.002 + i * 0.16) * 0.5 + 0.5) * 8) / 255;
+        smoothedBars[i] += (idle - smoothedBars[i]) * 0.15;
       }
     }
 
-    // 스펙트럼 막대
-    const barCount = 64;
-    const barW = w / barCount;
-    for (let i = 0; i < barCount; i++) {
-      const v = freqData[i] / 255;
-      const barH = Math.max(2, v * (h * 0.85));
-      const hue = chaos >= 60 ? (320 + i * 2.5 + nowMs * 0.08) % 360 : 165 + i * 2.1;
-      ctx2d.fillStyle = `hsla(${hue}, 95%, 60%, 0.72)`;
-      ctx2d.fillRect(i * barW + 1, h - barH, barW - 2, barH);
+    // 스펙트럼 막대 (예전 가로 색조 + 날렵한 직사각형 96개)
+    const barW = w / BAR_COUNT;
+    for (let i = 0; i < BAR_COUNT; i++) {
+      const t = i / BAR_COUNT;
+      const barH = Math.max(2, smoothedBars[i] * (h * 0.85));
+      const hue = chaos >= 60 ? (320 + t * 180 + nowMs * 0.08) % 360 : 165 + t * 135;
+      ctx2d.fillStyle = `hsla(${hue}, 95%, 60%, 0.74)`;
+      ctx2d.fillRect(i * barW + 1, h - barH, Math.max(1, barW - 2), barH);
     }
 
-    // 오실로스코프 파형선
+    // 오실로스코프 파형선 (예전 선명한 시안/마젠타 스타일 복원)
     ctx2d.lineWidth = chaos >= 70 ? 2.8 : 2;
     ctx2d.strokeStyle = chaos >= 70 ? "#ff2a85" : "#00f5d4";
     ctx2d.beginPath();
-    const slice = w / waveData.length;
-    for (let i = 0; i < waveData.length; i++) {
-      const x = i * slice;
-      const y = (waveData[i] / 255) * h;
-      if (i === 0) ctx2d.moveTo(x, y);
-      else ctx2d.lineTo(x, y);
+    const waveLen = isPlaying && nodes ? waveData.length : 128;
+    const stepDraw = Math.max(1, Math.floor(waveLen / 256));
+    let started = false;
+    for (let i = 0; i < waveLen; i += stepDraw) {
+      const x = (i / (waveLen - 1)) * w;
+      const sample = isPlaying && nodes
+        ? waveData[i] / 255
+        : 0.5 + Math.sin(nowMs * 0.003 + i * 0.15) * (3 / 255);
+      const y = sample * h;
+      if (!started) {
+        ctx2d.moveTo(x, y);
+        started = true;
+      } else {
+        ctx2d.lineTo(x, y);
+      }
     }
     ctx2d.stroke();
   }
