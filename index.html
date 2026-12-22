@@ -3,34 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZEUN_OS | 제언</title>
+  <title>ZEUN Web | 제언</title>
   <link rel="icon" href="./assets/img/avatar.png" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
 
   <div id="blackout-overlay"></div>
-  <button id="breaker-btn">🔴 [⚡ 두꺼비집: OFF]</button>
+  <button id="breaker-btn">[<span data-icon="bolt" data-size="13"></span> 두꺼비집: OFF]</button>
   <div id="gacha-flash"></div>
   <div id="toast-container"></div>
 
   <!-- =========================================
-       화면 꽉 차는 최대화 뉴트로 OS 탐색기 (표면 웹)
+       레트로 웹 브라우저 (표면 웹)
        ========================================= -->
   <div id="surface-view">
 
     <!-- 3월 2일 생일 특별 배너 -->
     <div id="birthday-banner" class="fallable">
-      <span>🎉 HAPPY BIRTHDAY ZEUN! 오늘은 제언(03.02)의 생일입니다! 🎂</span>
+      <span><span data-icon="cake" data-size="14"></span> HAPPY BIRTHDAY ZEUN! 오늘은 제언(03.02)의 생일입니다!</span>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-retro primary" id="blow-candles-btn">🕯️ 생일 촛불 끄기</button>
+        <button class="btn-retro primary" id="blow-candles-btn"><span data-icon="sparkle" data-size="13"></span> 생일 촛불 끄기</button>
         <button class="btn-retro" id="close-bday-banner-btn">닫기</button>
       </div>
     </div>
 
-    <!-- 상단 타이틀바 -->
+    <!-- 브라우저 상단 타이틀바 -->
     <div class="win-titlebar fallable">
-      <span>⭐ ZEUN_HOME.exe — C:\Users\ZEUN-B174\Surface (Maximized)</span>
+      <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="globe" data-size="14"></span> ZEUN Web Browser — https://zeun-b174.github.io/</span>
       <div class="win-controls">
         <button class="win-ctrl-btn" id="fake-min-btn" title="최소화">_</button>
         <button class="win-ctrl-btn" id="fake-max-btn" title="최대화">□</button>
@@ -40,29 +40,30 @@
 
     <!-- 상단 메뉴바 -->
     <div class="win-menubar fallable">
-      <div class="mono"><strong>SURFACE_WEB</strong> · C:\ZEUN_HOME\</div>
+      <div class="mono"><strong>SURFACE</strong> · /</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-retro" id="prof-mode-btn">🎓 교수님 모드</button>
-        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+        <button class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
+        <button class="btn-retro" id="prof-mode-btn"><span data-icon="grad" data-size="13"></span> 교수님 모드</button>
+        <button class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
       </div>
     </div>
 
-    <!-- 옛날 브라우저 주소창 -->
+    <!-- 주소창 -->
     <div class="win-addressbar fallable">
-      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
       <input type="text" class="address-input" id="fake-url-input" value="https://zeun-b174.github.io/" />
       <button class="btn-retro" id="fake-go-btn">이동</button>
     </div>
 
-    <!-- 메인 2단 탐색기 본문 -->
+    <!-- 메인 2단 레이아웃 -->
     <div class="explorer-split">
 
-      <!-- [좌측 탐색기 패널] 프로필 + 폴더 트리 + 업적 + 딥 웹 북마크 -->
+      <!-- [좌측 사이드바] 프로필 + 북마크 + 업적 + 딥 웹 북마크 -->
       <aside class="explorer-left">
-        <!-- 프로필 패널 -->
+        <!-- 프로필 -->
         <section class="win-inset profile-box fallable">
           <div class="avatar-wrap">
-            <span class="bday-crown" aria-hidden="true">👑</span>
+            <span class="bday-crown" aria-hidden="true"><span data-icon="partyhat" data-size="24"></span></span>
             <div id="speech-bubble" class="speech-bubble">...?</div>
             <img
               id="avatar-img"
@@ -77,226 +78,244 @@
           <div class="name-row">
             <h1>제언 (ZEUN)</h1>
           </div>
-          <div class="name-row" style="margin-bottom:8px;">
-            <span class="pixel-tag">Genderfluid</span>
-            <span class="pixel-tag">he/they</span>
-            <span class="pixel-tag">INFP</span>
-            <span class="pixel-tag">🎂 03.02</span>
-            <span id="survivor-badge" class="survivor-badge">🕸️ 딥 웹 탐사자</span>
+          <div class="name-row">
+            <span id="survivor-badge" class="survivor-badge"><span data-icon="onion" data-size="11"></span> 딥 웹 탐사자</span>
           </div>
           <p class="bio" id="bio-text">컴퓨터공학을 전공하며 게임과 프로그래밍, 그림, 작곡, 그리고 수상한 웹 장난감들을 만드는 대학생입니다.</p>
         </section>
 
-        <!-- 탐색기 폴더 트리 -->
+        <!-- 북마크 -->
         <nav class="win-inset fallable">
-          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="bookmark" data-size="12"></span> BOOKMARKS</span></div>
           <ul class="folder-tree" id="folder-tree"></ul>
         </nav>
 
         <!-- 업적 도감 -->
         <section class="win-inset fallable" style="flex:1;">
-          <div class="pane-section-title"><span>🏆 SECRETS.log</span><span id="ach-count-label">0 / 11</span></div>
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="trophy" data-size="12"></span> SECRETS.log</span><span id="ach-count-label">0 / 11</span></div>
           <div class="ach-progress-bg"><div class="ach-progress-fill" id="ach-progress-fill"></div></div>
           <div class="ach-grid" id="ach-grid"></div>
         </section>
 
         <!-- 해금 시 나타나는 딥 웹 북마크 -->
         <section class="win-inset fallable" id="unlocked-menu">
-          <div class="pane-section-title"><span>🕸️ ONION_BOOKMARK.lnk</span></div>
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="onion" data-size="12"></span> ONION_BOOKMARKS</span></div>
           <div style="display:flex; flex-direction:column; gap:6px;">
-            <a class="btn-retro" href="./deepweb/index.html" style="justify-content:center;">🔒 딥 웹 방화벽 (재도전)</a>
-            <a class="btn-retro primary" href="./deepweb/hideout.html" style="justify-content:center;">🕯️ 비밀 아지트 직통</a>
-            <button class="btn-retro" id="reset-save-btn" style="justify-content:center;">🔄 기록 초기화</button>
+            <a class="btn-retro" href="./deepweb/index.html" style="justify-content:center;"><span data-icon="lock" data-size="13"></span> 딥 웹 방화벽 (재도전)</a>
+            <a class="btn-retro primary" href="./deepweb/hideout.html" style="justify-content:center;"><span data-icon="unlock" data-size="13"></span> 비밀 아지트 직통</a>
+            <button class="btn-retro" id="reset-save-btn" style="justify-content:center;"><span data-icon="refresh" data-size="13"></span> 기록 초기화</button>
           </div>
         </section>
       </aside>
 
-      <!-- [우측 메인 패널] 상태창 + 웹 게임 4종 + 프로젝트 2열 + 취미/자작곡/개발로그 -->
+      <!-- [우측 메인] 상태 + 5열 게임 카트리지 + 프로젝트 2열 + 취미/사이트 로그 -->
       <main class="explorer-right">
 
-        <!-- 상태창 -->
-        <section class="win-inset fallable">
-          <div class="pane-section-title">
-            <span>💻 SYSTEM_STATUS.ini</span>
-            <span>SURFACE · ONLINE</span>
+        <!-- B안: neofetch 터미널 프로필 카드 -->
+        <section class="win-inset neofetch-panel fallable">
+          <div class="nf-header">
+            <span class="nf-cmd"><span data-icon="terminal" data-size="13"></span> zeun@b174:~$ neofetch --profile</span>
+            <span class="nf-online"><span class="nf-dot"></span> SURFACE · ONLINE</span>
           </div>
-          <div class="info-grid">
-            <div class="info-box"><span>MAJOR</span><strong>컴퓨터공학 (CS)</strong></div>
-            <div class="info-box"><span>BIRTHDAY</span><strong id="birthday-stat" class="clickable-stat">🎂 3월 2일</strong></div>
-            <div class="info-box"><span>TRAILBLAZE POWER</span><strong id="stamina-stat" class="clickable-stat">🚂 개척력 240 / 240</strong></div>
-            <div class="info-box"><span>CURRENT FOCUS</span><strong id="focus-text">XEWNISTAN 안 던지고 개발 중</strong></div>
+          <div class="neofetch-grid">
+            <img class="nf-logo" src="./assets/img/zeun-logo.svg" alt="ZEUN" width="280" height="84" />
+            <div class="nf-specs">
+              <div class="nf-title">zeun<span class="nf-at">@</span><span class="nf-host">b174.surface</span></div>
+              <div class="nf-sep">-----------------</div>
+              <div class="nf-row"><span class="nf-key">Identity</span><span class="nf-colon">:</span><span>제언 (ZEUN) · Genderfluid (he/they)</span></div>
+              <div class="nf-row"><span class="nf-key">MBTI / BD</span><span class="nf-colon">:</span><span>INFP · <button type="button" id="birthday-stat" class="nf-interactive clickable-stat"><span data-icon="cake" data-size="13"></span> 3월 2일</button></span></div>
+              <div class="nf-row"><span class="nf-key">Major</span><span class="nf-colon">:</span><span>컴퓨터공학 (Computer Science)</span></div>
+              <div class="nf-row"><span class="nf-key">Hobbies</span><span class="nf-colon">:</span><span>프로그래밍 · 게임 개발 · 그림 · 작곡 · 스타레일</span></div>
+              <div class="nf-row"><span class="nf-key">Stamina</span><span class="nf-colon">:</span><span><button type="button" id="stamina-stat" class="nf-interactive clickable-stat"><span data-icon="train" data-size="13"></span> 개척력 <span class="nf-bar">[██████████]</span> 240 / 240</button></span></div>
+              <div class="nf-row"><span class="nf-key">Focus</span><span class="nf-colon">:</span><span id="focus-text">XEWNISTAN 안 던지고 개발 중</span></div>
+              <div class="nf-swatches" aria-hidden="true">
+                <span style="background:#1e1b2e;"></span>
+                <span style="background:#ff2a85;"></span>
+                <span style="background:#00ff9d;"></span>
+                <span style="background:#facc15;"></span>
+                <span style="background:#6c5ce7;"></span>
+                <span style="background:#a855f7;"></span>
+                <span style="background:#38bdf8;"></span>
+                <span style="background:#f1eefc;"></span>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- ⭐ 메인 화면으로 승격된 웹 게임 4종 -->
+        <!-- ⭐ 웹 게임 5열 카트리지 그리드 -->
         <section class="win-inset fallable">
           <div class="pane-section-title">
-            <span>🕹️ C:\ZEUN_HOME\WEB_GAMES\</span>
-            <span>5 OBJECT(S)</span>
+            <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="gamepad" data-size="12"></span> WEB GAMES</span>
+            <span>5 GAMES</span>
           </div>
-          <div class="game-grid-4">
+          <div class="game-grid-5">
             <a href="./games/juice.html" class="game-card game-card-juice">
               <div>
                 <div class="game-card-top">
-                  <span class="game-card-meta">GAME_01 · MIXER</span>
+                  <div class="game-card-icon"><span data-icon="cup" data-size="20"></span></div>
+                  <span class="game-card-meta">01 · MIXER</span>
                 </div>
-                <div class="game-card-title">🍹 제언의 쥬스 조합소</div>
-                <p class="game-card-desc">5가지 재료와 비율 마법으로 11종 성별 주스를 만들어 보는 미니 조합 게임 & 도감!</p>
+                <div class="game-card-title">제언의 쥬스 조합소</div>
+                <p class="game-card-desc">5가지 재료와 비율 마법으로 11종 주스를 조합하는 도감 게임</p>
               </div>
-              <span class="game-card-cta">PLAY ▶</span>
+              <span class="game-card-cta">PLAY <span data-icon="play" data-size="10"></span></span>
             </a>
 
             <a href="./games/metal.html" class="game-card game-card-metal">
               <div>
                 <div class="game-card-top">
-                  <span class="game-card-meta">GAME_02 · TRVE KVLT</span>
+                  <div class="game-card-icon"><span data-icon="sword" data-size="20"></span></div>
+                  <span class="game-card-meta">02 · KVLT</span>
                 </div>
-                <div class="game-card-title">⚔️ 오리엔탈 블랙 메탈 신전</div>
-                <p class="game-card-desc">Odious · Al-Namrood · Narjahanam 아카이브 & 나뭇가지 밴드 로고 생성기!</p>
+                <div class="game-card-title">블랙 메탈 신전</div>
+                <p class="game-card-desc">오리엔탈 블랙 메탈 아카이브 &amp; 나뭇가지 밴드 로고 생성기</p>
               </div>
-              <span class="game-card-cta">ENTER †</span>
+              <span class="game-card-cta">ENTER <span data-icon="play" data-size="10"></span></span>
             </a>
 
             <a href="./games/aero.html" class="game-card game-card-aero">
               <div>
                 <div class="game-card-top">
-                  <span class="game-card-meta">GAME_03 · 2008 AERO</span>
+                  <div class="game-card-icon"><span data-icon="bubble" data-size="20"></span></div>
+                  <span class="game-card-meta">03 · 2008</span>
                 </div>
-                <div class="game-card-title">🫧 프루티거 에어로 시뮬레이터</div>
-                <p class="game-card-desc">유리 어항 열대어 먹이주기 + 비눗방울 터뜨리기 + 아쿠아 효과음!</p>
+                <div class="game-card-title">프루티거 에어로</div>
+                <p class="game-card-desc">유리 어항 열대어 먹이주기 + 비눗방울 + 아쿠아 효과음</p>
               </div>
-              <span class="game-card-cta">LAUNCH 🫧</span>
+              <span class="game-card-cta">LAUNCH <span data-icon="play" data-size="10"></span></span>
             </a>
 
             <a href="./games/blocks.html" class="game-card game-card-blocks">
               <div>
                 <div class="game-card-top">
-                  <span class="game-card-meta">GAME_04 · v0.01 ALPHA</span>
+                  <div class="game-card-icon"><span data-icon="blocks" data-size="20"></span></div>
+                  <span class="game-card-meta">04 · IDE</span>
                 </div>
-                <div class="game-card-title">🧱 허접한 블록코딩 IDE</div>
-                <p class="game-card-desc">발그림 고양이에게 삐뚤어진 블록으로 어쩔티비·뚱뚱해지기·자폭 명령 내리기!</p>
+                <div class="game-card-title">허접한 블록코딩</div>
+                <p class="game-card-desc">발그림 고양이에게 어쩔티비·뚱뚱해지기·자폭 명령 내리기</p>
               </div>
-              <span class="game-card-cta">CODE 🧱</span>
+              <span class="game-card-cta">CODE <span data-icon="play" data-size="10"></span></span>
             </a>
 
             <a href="./games/mangle.html" class="game-card game-card-mangle">
               <div>
                 <div class="game-card-top">
-                  <span class="game-card-meta">GAME_05 · AUDIO LAB · NEW</span>
+                  <div class="game-card-icon"><span data-icon="mixer" data-size="20"></span></div>
+                  <span class="game-card-meta">05 · DSP</span>
                 </div>
-                <div class="game-card-title">🎛️ 자작곡 고문실 (ZEUN_MANGLE)</div>
-                <p class="game-card-desc">제언의 자작곡 2곡(Harlot in Phantasmagoria · KILL YOURSELF)을 나이트코어·화장실 음질·역재생·비트크러셔로 마구 망가뜨려 보는 웹 오디오 장난감!</p>
+                <div class="game-card-title">자작곡 고문실</div>
+                <p class="game-card-desc">자작곡 2곡(Harlot · KILL YOURSELF) 실시간 변형 DJ 믹서</p>
               </div>
-              <span class="game-card-cta">MANGLE 🎛️</span>
+              <span class="game-card-cta">MANGLE <span data-icon="play" data-size="10"></span></span>
             </a>
           </div>
         </section>
 
-        <!-- 프로젝트 2열 -->
-        <section class="win-inset fallable">
-          <div class="pane-section-title">
-            <span>📁 C:\ZEUN_HOME\PROJECTS\</span>
-            <span>2 OBJECT(S)</span>
-          </div>
-          <div class="project-grid-2col">
-
-            <article class="project-card">
-              <div>
-                <div class="project-top">
-                  <div class="project-title">🌌 XEWNISTAN (헤우니스탄)</div>
-                  <span class="pixel-tag">개발 중 · Roguelite</span>
-                </div>
-                <p class="project-desc" id="xewnistan-desc">
-                  자각몽 기계 '드림링크'로 변화무쌍한 꿈세계(허수의 바다)를 탐사하는 Ren'Py 기반 턴제 로그라이트 게임. 정신력이 HP를 대체하며 이성치에 따라 스킬과 이벤트가 변합니다.
-                </p>
-              </div>
-              <div>
-                <div class="chips">
-                  <span class="chip">Ren'Py</span><span class="chip">Python</span><span class="chip">Turn-based</span>
-                </div>
-                <div class="proj-links">
-                  <a class="btn-retro primary" href="./projects/xewnistan.html">📄 상세 페이지</a>
-                  <a class="btn-retro" href="https://github.com/ZEUN-B174/XEWNISTAN" target="_blank" rel="noopener">🐙 GitHub</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-card">
-              <div>
-                <div class="project-top">
-                  <div class="project-title" id="lustyx-title">🧪 Lustyx (.lx)</div>
-                  <span class="pixel-tag" id="lustyx-pill">v1.2.1 · Esolang</span>
-                </div>
-                <p class="project-desc" id="lustyx-desc">
-                  바이브코딩으로 만든 조금 이상한 난해한 프로그래밍 언어 인터프리터... 인데 렉시컬 스코프·클로저·OOP·동시성·예외 처리까지 지원하고 웹 플레이그라운드와 VSCode 확장까지 있습니다.
-                </p>
-              </div>
-              <div>
-                <div class="chips">
-                  <span class="chip">Python</span><span class="chip">Interpreter</span><span class="chip">Pyodide</span>
-                </div>
-                <div class="proj-links" id="lustyx-links">
-                  <a class="btn-retro primary" href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">▶ 플레이그라운드</a>
-                  <a class="btn-retro" href="https://zeun-b174.github.io/Lustyx/" target="_blank" rel="noopener">🌐 웹사이트</a>
-                  <a class="btn-retro" href="./projects/lustyx.html">📄 상세 페이지</a>
-                  <a class="btn-retro" href="https://github.com/ZEUN-B174/Lustyx" target="_blank" rel="noopener">🐙 GitHub</a>
-                </div>
-              </div>
-            </article>
-
-          </div>
-        </section>
-
-        <!-- 하단 2열 (관심사·취미·자작곡 & 개발 로그) -->
-        <div class="bottom-split">
+        <!-- 하단 2단: 좌측 프로젝트 세로 스택 / 우측 취미·사이트 로그 세로 스택 -->
+        <div class="main-lower-split">
           <section class="win-inset fallable">
-            <div class="pane-section-title"><span>⚙️ INTERESTS & HOBBIES.cfg</span></div>
-            <div class="chips">
-              <span class="chip">💻 프로그래밍</span>
-              <span class="chip">🎮 게임 개발</span>
-              <span class="chip">🎨 그림그리기</span>
-              <span class="chip">🎵 작곡</span>
-              <span class="chip">🚂 붕괴: 스타레일</span>
-              <span class="chip">✨ 서브컬처 게임</span>
-              <span class="chip interactive" id="vibe-chip">🤖 Vibe Coding(?)</span>
-              <a class="chip interactive" href="https://github.com/ZEUN-B174" target="_blank" rel="noopener" style="text-decoration:none;">🐙 @ZEUN-B174</a>
+            <div class="pane-section-title">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="folder" data-size="12"></span> PROJECTS</span>
+              <span>2 PROJECTS</span>
+            </div>
+            <div class="project-stack">
+
+              <article class="project-card">
+                <div>
+                  <div class="project-top">
+                    <div class="project-title"><span data-icon="planet" data-size="16"></span> XEWNISTAN (헤우니스탄)</div>
+                    <span class="pixel-tag">개발 중 · Roguelite</span>
+                  </div>
+                  <p class="project-desc" id="xewnistan-desc">
+                    자각몽 기계 '드림링크'로 변화무쌍한 꿈세계(허수의 바다)를 탐사하는 Ren'Py 기반 턴제 로그라이트 게임. 정신력이 HP를 대체하며 이성치에 따라 스킬과 이벤트가 변합니다.
+                  </p>
+                </div>
+                <div>
+                  <div class="chips">
+                    <span class="chip">Ren'Py</span><span class="chip">Python</span><span class="chip">Turn-based</span>
+                  </div>
+                  <div class="proj-links">
+                    <a class="btn-retro primary" href="./projects/xewnistan.html"><span data-icon="doc" data-size="12"></span> 상세 페이지</a>
+                    <a class="btn-retro" href="https://github.com/ZEUN-B174/XEWNISTAN" target="_blank" rel="noopener"><span data-icon="github" data-size="12"></span> GitHub</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <div>
+                  <div class="project-top">
+                    <div class="project-title" id="lustyx-title"><span data-icon="flask" data-size="16"></span> Lustyx (.lx)</div>
+                    <span class="pixel-tag" id="lustyx-pill">v1.2.1 · Esolang</span>
+                  </div>
+                  <p class="project-desc" id="lustyx-desc">
+                    바이브코딩으로 만든 조금 이상한 난해한 프로그래밍 언어 인터프리터... 인데 렉시컬 스코프·클로저·OOP·동시성·예외 처리까지 지원하고 웹 플레이그라운드와 VSCode 확장까지 있습니다.
+                  </p>
+                </div>
+                <div>
+                  <div class="chips">
+                    <span class="chip">Python</span><span class="chip">Interpreter</span><span class="chip">Pyodide</span>
+                  </div>
+                  <div class="proj-links" id="lustyx-links">
+                    <a class="btn-retro primary" href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener"><span data-icon="play" data-size="12"></span> 플레이그라운드</a>
+                    <a class="btn-retro" href="https://zeun-b174.github.io/Lustyx/" target="_blank" rel="noopener"><span data-icon="globe" data-size="12"></span> 웹사이트</a>
+                    <a class="btn-retro" href="./projects/lustyx.html"><span data-icon="doc" data-size="12"></span> 상세 페이지</a>
+                    <a class="btn-retro" href="https://github.com/ZEUN-B174/Lustyx" target="_blank" rel="noopener"><span data-icon="github" data-size="12"></span> GitHub</a>
+                  </div>
+                </div>
+              </article>
+
             </div>
           </section>
 
-          <section class="win-inset fallable">
-            <div class="pane-section-title"><span>📝 DEV_LOG.txt</span></div>
-            <ul class="devlog-list">
-              <li><span class="devlog-date">2026.12</span>대개편: 표면 웹 ↔ 딥 웹 구조 분리 & 폴더 깔끔 정리</li>
-              <li><span class="devlog-date">UPDATE</span>웹 게임 4종을 표면 웹 메인 화면으로 승격</li>
-              <li><span class="devlog-date">AUDIO</span>GAME_05 [자작곡 고문실] 추가 — 자작곡 2곡을 실시간으로 변형·파괴 가능</li>
-              <li><span class="devlog-date">NOW</span>XEWNISTAN 드림링크 시스템 개발 & Lustyx v1.2.1 운영 중</li>
-            </ul>
-          </section>
+          <div class="side-info-stack">
+            <section class="win-inset fallable">
+              <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="sparkle" data-size="12"></span> INTERESTS &amp; HOBBIES</span></div>
+              <div class="chips">
+                <span class="chip"><span data-icon="code" data-size="12"></span> 프로그래밍</span>
+                <span class="chip"><span data-icon="gamepad" data-size="12"></span> 게임 개발</span>
+                <span class="chip"><span data-icon="brush" data-size="12"></span> 그림그리기</span>
+                <span class="chip"><span data-icon="music" data-size="12"></span> 작곡</span>
+                <span class="chip"><span data-icon="train" data-size="12"></span> 붕괴: 스타레일</span>
+                <span class="chip"><span data-icon="sparkle" data-size="12"></span> 서브컬처 게임</span>
+                <span class="chip interactive" id="vibe-chip"><span data-icon="terminal" data-size="12"></span> Vibe Coding(?)</span>
+                <a class="chip interactive" href="https://github.com/ZEUN-B174" target="_blank" rel="noopener" style="text-decoration:none;"><span data-icon="github" data-size="12"></span> @ZEUN-B174</a>
+              </div>
+            </section>
+
+            <section class="win-inset fallable" style="flex:1;">
+              <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="scroll" data-size="12"></span> SITE LOG</span></div>
+              <ul class="devlog-list">
+                <li><span class="devlog-date">2026.12</span>레트로 웹 브라우저 컨셉 통일 &amp; 픽셀 SVG 아이콘 적용</li>
+                <li><span class="devlog-date">GAMES</span>웹 게임 5종(고문실 포함) 5열 카트리지 그리드 승격</li>
+                <li><span class="devlog-date">DEEP</span>표면 웹 ↔ 딥 웹(b174.onion) 구조 분리</li>
+                <li><span class="devlog-date">NOW</span>XEWNISTAN 개발 &amp; Lustyx v1.2.1 운영 중</li>
+              </ul>
+            </section>
+          </div>
         </div>
 
         <!-- 정전 손전등 야광 힌트 -->
         <div id="blackout-clue" class="fallable">
-          👀 (심층 신호 감지) 주소창에 b174.onion 을 입력하거나, 작업표시줄의 © 2026 ZEUN 을 5번 밟으면 표면 웹 너머로 연결된대요...
+          (심층 신호 감지) 주소창에 b174.onion 을 입력하거나, 하단 상태바의 © 2026 ZEUN 을 5번 밟으면 표면 웹 너머로 연결된대요...
         </div>
       </main>
     </div>
-  </div>
 
-  <!-- 하단 작업표시줄 -->
-  <footer class="taskbar fallable" id="taskbar">
-    <div class="task-left">
-      <button class="btn-retro primary" id="start-menu-btn">⭐ 시작</button>
-      <span id="copyright-trigger">© 2026 ZEUN</span>
-    </div>
-    <div class="task-right">
-      <button id="trashcan-btn" title="평범한 쓰레기통이다">🗑️</button>
-      <div class="task-clock" id="task-clock">00:00:00</div>
-    </div>
-  </footer>
+    <!-- 하단 브라우저 푸터 -->
+    <footer class="taskbar fallable" id="taskbar">
+      <div class="task-left">
+        <span id="copyright-trigger">© 2026 ZEUN</span>
+      </div>
+      <div class="task-right">
+        <button id="trashcan-btn" title="수상한 휴지통"><span data-icon="trash" data-size="15"></span></button>
+        <div class="task-clock" id="task-clock">00:00:00</div>
+      </div>
+    </footer>
+  </div>
 
   <!-- 표면 웹 -> 딥 웹 전환 오버레이 -->
   <div id="deepweb-transition">
-    <div class="glitch-title">⚠ SIGNAL BREACH: LEAVING SURFACE ⚠</div>
+    <div class="glitch-title"><span data-icon="warn" data-size="36"></span> SIGNAL BREACH: LEAVING SURFACE <span data-icon="warn" data-size="36"></span></div>
     <p id="transition-reason">표면 웹 프로토콜이 붕괴했습니다.</p>
     <div class="route-trace">SURFACE → PROXY_0302 → IMAGINARY_SEA → <strong>zeun://b174.onion/gate</strong></div>
   </div>

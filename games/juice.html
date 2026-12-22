@@ -3,10 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>쥬스 조합소 | ZEUN_OS</title>
+  <title>쥬스 조합소 | ZEUN Web</title>
   <link rel="icon" href="../assets/img/avatar.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" />
   <link rel="stylesheet" href="../css/style.css" />
   <style>
+    /* =========================================
+       PASTEL FRUIT CAFE SKIN (with Midnight Berry Bar dark mode)
+       ========================================= */
+    :root {
+      --desk-bg: #fff2f6;
+      --desk-grid: rgba(255, 118, 168, 0.16);
+      --win-bg: #fff7f9;
+      --win-panel: #fffdf9;
+      --text: #4a2335;
+      --muted: #8c5970;
+      --accent: #ec4899;
+      --accent-2: #f9a8d4;
+      --border-light: #ffffff;
+      --border-dark: #d9a3b8;
+      --border-deep: #7a3452;
+      --title-grad: linear-gradient(90deg, #ff6b9d, #ff9e7d);
+    }
+    body.dark-mode {
+      --desk-bg: #160c1f;
+      --desk-grid: rgba(255, 107, 157, 0.12);
+      --win-bg: #22132e;
+      --win-panel: #1b0f26;
+      --text: #fff0f7;
+      --muted: #d1a3bb;
+      --accent: #ff6b9d;
+      --accent-2: #c084fc;
+      --border-light: #4d2c63;
+      --border-dark: #100817;
+      --border-deep: #09040d;
+      --title-grad: linear-gradient(90deg, #701a4e, #a21caf);
+    }
+
+    body {
+      background-color: var(--desk-bg);
+      background-image:
+        radial-gradient(var(--desk-grid) 2px, transparent 2px);
+      background-size: 20px 20px;
+      font-family: "Gowun Dodum", "Galmuri11", sans-serif;
+    }
+    #surface-view {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 179, 209, 0.28), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(255, 224, 178, 0.28), transparent 38%),
+        var(--win-bg);
+    }
+    body.dark-mode #surface-view {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 107, 157, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(168, 85, 247, 0.14), transparent 38%),
+        var(--win-bg);
+    }
+
+    .explorer-split .win-inset {
+      border-radius: 14px;
+      border: 2px solid var(--border-dark);
+      box-shadow: 0 4px 12px rgba(122, 52, 82, 0.08);
+    }
+    .profile-box h1,
+    .result-name,
+    .cafe-title-font,
+    .ing-btn,
+    .magic-btn,
+    #mix-btn {
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+      letter-spacing: 0.01em;
+    }
+    .profile-box h1 { color: var(--accent); font-size: 21px; }
+    .pixel-tag {
+      border-radius: 999px;
+      border-color: var(--accent-2);
+      background: rgba(236, 72, 153, 0.1);
+      color: var(--accent);
+      font-family: "Jua", "Gowun Dodum", sans-serif;
+    }
+    .btn-retro {
+      border-radius: 10px;
+    }
+    .cafe-svg {
+      display: inline-block;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+    }
+
     .lab-grid {
       display: grid;
       grid-template-columns: 260px 1fr;
@@ -15,28 +99,78 @@
     }
     @media (max-width: 780px) { .lab-grid { grid-template-columns: 1fr; } }
 
-    /* 유리컵 시각화 */
+    /* 유리컵 시각화 (빨대 + 광택 + 얼음) */
     .cup-stage {
       background: var(--win-bg);
-      border: 2px inset var(--border-dark);
-      padding: 20px 14px;
+      border: 2px dashed var(--border-dark);
+      border-radius: 14px;
+      padding: 26px 14px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .cup-wrapper {
+      position: relative;
+      padding-top: 22px;
+    }
+    .cup-straw {
+      position: absolute;
+      top: 0;
+      right: 26px;
+      width: 11px;
+      height: 110px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffffff 0px,
+        #ffffff 6px,
+        #ff6b9d 6px,
+        #ff6b9d 12px
+      );
+      border: 2px solid var(--border-deep);
+      border-radius: 4px;
+      transform: rotate(11deg);
+      transform-origin: bottom center;
+      z-index: 1;
     }
 
     .glass-cup {
       position: relative;
-      width: 120px;
-      height: 150px;
+      z-index: 2;
+      width: 122px;
+      height: 152px;
       border: 4px solid var(--border-deep);
       border-top: none;
-      border-radius: 0 0 18px 18px;
-      background: rgba(255, 255, 255, 0.25);
+      border-radius: 0 0 24px 24px;
+      background: rgba(255, 255, 255, 0.45);
       overflow: hidden;
-      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.12);
+      box-shadow:
+        inset 0 0 14px rgba(122, 52, 82, 0.12),
+        0 8px 18px rgba(122, 52, 82, 0.15);
     }
+    .glass-cup::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 16px;
+      left: 12px;
+      width: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.12));
+      pointer-events: none;
+      z-index: 4;
+    }
+    .cup-ice {
+      position: absolute;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.42);
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .cup-ice.i1 { width: 24px; height: 22px; top: 14px; left: 26px; transform: rotate(-14deg); }
+    .cup-ice.i2 { width: 22px; height: 20px; top: 28px; right: 24px; transform: rotate(18deg); }
 
     .glass-cup.blending { animation: shake 0.25s infinite; }
 
@@ -46,7 +180,7 @@
       right: 0;
       bottom: 0;
       height: 0%;
-      background: #9b8cff;
+      background: #ff85b3;
       transition: height 0.35s ease, background 0.4s ease;
     }
 
@@ -67,12 +201,24 @@
       display: none;
       pointer-events: none;
       background-image:
-        radial-gradient(#3f2305 2.5px, transparent 2.5px),
-        radial-gradient(#5c340b 2px, transparent 2px);
-      background-size: 22px 22px, 30px 30px;
-      background-position: 4px 8px, 14px 18px;
+        linear-gradient(118deg, transparent 44%, rgba(56, 29, 20, 0.88) 44%, rgba(56, 29, 20, 0.88) 54%, transparent 54%),
+        linear-gradient(62deg, transparent 46%, rgba(82, 43, 30, 0.78) 46%, rgba(82, 43, 30, 0.78) 53%, transparent 53%),
+        linear-gradient(142deg, transparent 47%, rgba(36, 18, 12, 0.75) 47%, rgba(36, 18, 12, 0.75) 53%, transparent 53%);
+      background-size: 28px 26px, 34px 30px, 24px 24px;
+      background-position: 4px 10px, 16px 4px, 10px 18px;
+      opacity: 0.72;
     }
     .cup-liquid.has-mint .choco-chips { display: block; }
+    .cup-liquid.has-mint::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 11px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.68), rgba(255,255,255,0));
+      pointer-events: none;
+    }
 
     .magic-aura {
       position: absolute;
@@ -80,6 +226,7 @@
       right: 8px;
       font-size: 16px;
       display: none;
+      z-index: 5;
     }
     .glass-cup.magic-on .magic-aura { display: block; }
 
@@ -92,37 +239,46 @@
     }
     .ing-btn {
       justify-content: center;
-      padding: 9px 10px;
-      font-size: 13px;
+      padding: 10px 10px;
+      font-size: 14px;
+      border-radius: 12px;
     }
     .ing-btn.selected {
-      background: var(--accent);
+      background: linear-gradient(180deg, #ff6b9d, #ec4899);
       color: #fff;
-      box-shadow: inset 2px 2px 0 #3c2f8f;
+      border-color: #9d174d;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.45);
     }
 
+    .magic-btn {
+      border-radius: 12px;
+      font-size: 14px;
+    }
     .magic-btn.selected {
       background: linear-gradient(90deg, #9333ea, #ec4899);
       color: #fff;
-      box-shadow: inset 2px 2px 0 #581c87;
+      border-color: #581c87;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.4);
     }
 
     /* 결과 카드 */
     .result-box {
       background: var(--win-bg);
-      border: 2px inset var(--border-dark);
+      border: 2px solid var(--border-dark);
+      border-radius: 12px;
       padding: 14px;
       min-height: 108px;
     }
-    .result-name { font-size: 17px; font-weight: 900; color: var(--accent); margin-bottom: 4px; }
-    .result-tag { font-size: 11px; margin-bottom: 8px; display: inline-block; }
-    .result-desc { font-size: 13px; color: var(--text); }
+    .result-name { font-size: 19px; font-weight: 400; color: var(--accent); margin-bottom: 4px; }
+    .result-tag { font-size: 11.5px; margin-bottom: 8px; display: inline-block; }
+    .result-desc { font-size: 13.5px; color: var(--text); }
 
     /* 주문 모드 박스 */
     #order-panel {
       display: none;
       background: var(--win-bg);
-      border: 2px solid var(--accent);
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
       padding: 12px 14px;
       margin-bottom: 14px;
     }
@@ -135,8 +291,9 @@
     }
     .dex-item {
       background: var(--win-bg);
-      border: 1px solid var(--border-dark);
-      padding: 8px 10px;
+      border: 1.5px solid var(--border-dark);
+      border-radius: 10px;
+      padding: 9px 11px;
       font-size: 12px;
       color: var(--muted);
     }
@@ -145,8 +302,8 @@
       color: var(--text);
       cursor: pointer;
     }
-    .dex-item.found:hover { filter: brightness(1.04); }
-    .dex-item strong { display: block; font-size: 12px; }
+    .dex-item.found:hover { filter: brightness(1.03); transform: translateY(-1px); }
+    .dex-item strong { display: block; font-size: 13px; font-family: "Jua", "Gowun Dodum", sans-serif; font-weight: 400; }
   </style>
 </head>
 <body>
@@ -156,7 +313,7 @@
   <div id="surface-view">
     <!-- 타이틀바 -->
     <div class="win-titlebar">
-      <span>🍹 JUICE_LAB.exe — C:\Users\ZEUN-B174\WebGames\juice.html</span>
+      <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="cup" data-size="14"></span> 쥬스 조합소 — ZEUN Web Browser</span>
       <div class="win-controls">
         <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
@@ -165,17 +322,18 @@
     <!-- 메뉴바 -->
     <div class="win-menubar">
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-retro active" id="mode-free-btn">🧪 자유 제조 & 도감</button>
-        <button class="btn-retro" id="mode-order-btn">🛎️ 손님 주문 모드</button>
+        <button class="btn-retro active" id="mode-free-btn"><span data-icon="flask" data-size="13"></span> 자유 제조 &amp; 도감</button>
+        <button class="btn-retro" id="mode-order-btn"><span data-icon="bell" data-size="13"></span> 손님 주문 모드</button>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+        <button class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
+        <button class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
       </div>
     </div>
 
     <!-- 주소창 -->
     <div class="win-addressbar">
-      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
       <input type="text" class="address-input" value="https://zeun-b174.github.io/games/juice.html" readonly />
       <button class="btn-retro" id="reset-dex-btn">도감 초기화</button>
     </div>
@@ -186,7 +344,7 @@
       <!-- 좌측 사이드바 -->
       <aside class="explorer-left">
         <section class="win-inset profile-box">
-          <div style="font-size:40px; margin-bottom:4px;">🍹</div>
+          <div style="margin-bottom:6px;" id="cafe-hero-icon"></div>
           <div class="name-row"><h1>쥬스 조합소</h1></div>
           <div class="name-row" style="margin-bottom:8px;">
             <span class="pixel-tag">WEB_GAME 01</span>
@@ -202,7 +360,7 @@
         </section>
 
         <nav class="win-inset" style="flex:1;">
-          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="bookmark" data-size="12"></span> BOOKMARKS</span></div>
           <ul class="folder-tree" id="folder-tree"></ul>
         </nav>
       </aside>
@@ -213,14 +371,14 @@
         <!-- 제조기 패널 -->
         <section class="win-inset">
           <div class="pane-section-title">
-            <span>🧪 JUICE_MIXER.exe</span>
+            <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="cup" data-size="13"></span> JUICE_MIXER</span>
             <span id="selected-summary">재료 0개 선택됨</span>
           </div>
 
           <!-- 손님 주문 모드 배너 -->
           <div id="order-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-              <strong style="color:var(--accent); font-size:13px;">🛎️ 손님의 주문</strong>
+              <strong style="color:var(--accent); font-size:13px;"><span data-icon="bell" data-size="13"></span> 손님의 주문</strong>
               <span class="mono" style="font-size:12px;">연속 성공: <strong id="streak-num">0</strong>회</span>
             </div>
             <p id="order-text" style="font-size:13px; margin-bottom:8px;"></p>
@@ -230,14 +388,19 @@
           <div class="lab-grid">
             <!-- 유리컵 -->
             <div class="cup-stage">
-              <div class="glass-cup" id="glass-cup">
-                <span class="magic-aura">✨</span>
-                <div class="cup-liquid" id="cup-liquid">
-                  <div class="choco-chips"></div>
+              <div class="cup-wrapper">
+                <div class="cup-straw" aria-hidden="true"></div>
+                <div class="glass-cup" id="glass-cup">
+                  <span class="magic-aura"><span data-icon="sparkle" data-size="22"></span></span>
+                  <div class="cup-liquid" id="cup-liquid">
+                    <div class="cup-ice i1" aria-hidden="true"></div>
+                    <div class="cup-ice i2" aria-hidden="true"></div>
+                    <div class="choco-chips"></div>
+                  </div>
                 </div>
               </div>
               <div style="display:flex; gap:6px; width:100%;">
-                <button class="btn-retro primary" id="mix-btn" style="flex:1; justify-content:center;">🌀 주스 만들기!</button>
+                <button class="btn-retro primary" id="mix-btn" style="flex:1; justify-content:center;"><span data-icon="vortex" data-size="12"></span> 주스 만들기!</button>
                 <button class="btn-retro" id="clear-cup-btn">비우기</button>
               </div>
             </div>
@@ -246,16 +409,16 @@
             <div>
               <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">1) 기본 재료 선택 (중복 가능)</div>
               <div class="ing-grid">
-                <button class="btn-retro ing-btn" data-ing="blueberry">🫐 블루베리</button>
-                <button class="btn-retro ing-btn" data-ing="strawberry">🍓 딸기</button>
-                <button class="btn-retro ing-btn" data-ing="milk">🥛 우유</button>
-                <button class="btn-retro ing-btn" data-ing="water">💧 물</button>
-                <button class="btn-retro ing-btn" data-ing="mint">🌿 민트초코</button>
+                <button class="btn-retro ing-btn" data-ing="blueberry"><span data-cafe-icon="blueberry"></span> 블루베리</button>
+                <button class="btn-retro ing-btn" data-ing="strawberry"><span data-cafe-icon="strawberry"></span> 딸기</button>
+                <button class="btn-retro ing-btn" data-ing="milk"><span data-cafe-icon="milk"></span> 우유</button>
+                <button class="btn-retro ing-btn" data-ing="water"><span data-cafe-icon="drop"></span> 물</button>
+                <button class="btn-retro ing-btn" data-ing="mint"><span data-cafe-icon="leaf"></span> 민트초코</button>
               </div>
 
               <div style="margin-bottom:12px;">
                 <button class="btn-retro magic-btn" id="magic-toggle-btn" style="width:100%; justify-content:center;">
-                  ✨ 비율 마법 걸기: OFF
+                  <span data-icon="sparkle" data-size="13"></span> 비율 마법 걸기: OFF
                 </button>
               </div>
 
@@ -263,7 +426,7 @@
                 <div class="result-name" id="res-name">재료를 넣고 주스를 만들어 보세요!</div>
                 <span class="pixel-tag result-tag" id="res-tag" style="display:none;"></span>
                 <p class="result-desc" id="res-desc">
-                  기본 재료 1개만 넣거나, 여러 재료를 섞고 ✨ 비율 마법을 걸어 총 11종의 공식 레시피를 찾아보세요.
+                  기본 재료 1개만 넣거나, 여러 재료를 섞고 <span data-icon="sparkle" data-size="12"></span> 비율 마법을 걸어 총 11종의 공식 레시피를 찾아보세요.
                 </p>
               </div>
             </div>
@@ -273,7 +436,7 @@
         <!-- 11종 공식 도감 -->
         <section class="win-inset" style="flex:1;">
           <div class="pane-section-title">
-            <span>📖 공식 쥬스 도감 (클릭하면 설명 다시 보기)</span>
+            <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="scroll" data-size="13"></span> 공식 쥬스 도감 (클릭하면 설명 다시 보기)</span>
             <span id="dex-count-top">0 / 11</span>
           </div>
           <div class="dex-grid" id="dex-grid"></div>
@@ -281,21 +444,45 @@
 
       </main>
     </div>
-  </div>
 
-  <footer class="taskbar">
-    <div class="task-left">
-      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
-      <span class="mono" style="color:var(--muted);">WEB_GAMES / JUICE_LAB.exe</span>
-    </div>
-    <div class="task-right">
-      <div class="task-clock" id="task-clock">00:00:00</div>
-    </div>
-  </footer>
+    <footer class="taskbar">
+      <div class="task-left">
+        <a class="btn-retro primary" href="../index.html"><span data-icon="home" data-size="12"></span> ZEUN Web</a>
+        <span class="mono" style="color:var(--muted);">/games/juice.html</span>
+      </div>
+      <div class="task-right">
+        <div class="task-clock" id="task-clock">00:00:00</div>
+      </div>
+    </footer>
+  </div>
 
   <script src="../js/common.js"></script>
   <script>
     window.ZeunCommon.renderDirectoryTree("#folder-tree", { root: "..", current: "juice" });
+    window.ZeunCommon.initSfxToggle("#sfx-toggle-btn");
+
+    // 쥬스 조합소 전용 둥근 카페 SVG 아이콘
+    const CAFE_ICONS = {
+      cup: '<circle cx="12" cy="12" r="10" fill="#ffe4ee"/><path d="M14.5 4l-1.5 5" stroke="#ff6b9d" stroke-width="2" stroke-linecap="round"/><path d="M7.5 9h9l-1.2 9.2a1.8 1.8 0 01-1.8 1.6h-3a1.8 1.8 0 01-1.8-1.6L7.5 9z" fill="#ff85b3" stroke="#7a3452" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="12" cy="9" rx="4.5" ry="1.3" fill="#fff0f5" stroke="#7a3452" stroke-width="1.3"/>',
+      blueberry: '<circle cx="12" cy="13" r="7" fill="#5b5ce6" stroke="#2c2463" stroke-width="1.5"/><circle cx="9.8" cy="10.8" r="2" fill="#a5b4fc" opacity="0.8"/><path d="M9.5 6.2l2.5 1.8 2.5-1.8-1 2.8h-3z" fill="#4ade80" stroke="#166534" stroke-width="1.1"/>',
+      strawberry: '<path d="M12 20c-4.5-2.5-7-6.5-6.5-10.5.3-2.5 3-3.5 6.5-3.5s6.2 1 6.5 3.5c.5 4-2 8-6.5 10.5z" fill="#ff4d7d" stroke="#7a1c3b" stroke-width="1.5"/><path d="M7.5 7.5c2 1.8 7 1.8 9 0-.8-1.8-2.6-3-4.5-3s-3.7 1.2-4.5 3z" fill="#4ade80" stroke="#166534" stroke-width="1.2"/><circle cx="10" cy="11.5" r=".9" fill="#fef08a"/><circle cx="14" cy="11.5" r=".9" fill="#fef08a"/><circle cx="12" cy="14.5" r=".9" fill="#fef08a"/>',
+      milk: '<path d="M7.5 5h9l1 3v10.5a1.5 1.5 0 01-1.5 1.5h-8A1.5 1.5 0 016.5 18.5V8l1-3z" fill="#ffffff" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/><rect x="7" y="10.5" width="10" height="4.5" fill="#7dd3fc"/><path d="M7.5 5l1.5-2h6l1.5 2" fill="#e0f2fe" stroke="#64748b" stroke-width="1.3"/>',
+      drop: '<path d="M12 3.5c3.5 4.8 6 7.8 6 11a6 6 0 11-12 0c0-3.2 2.5-6.2 6-11z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><path d="M9.5 13.5a2.6 2.6 0 001.5 2.8" fill="none" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round"/>',
+      leaf: '<path d="M5 17.5a7 7 0 0114 0v1a2 2 0 01-2 2H7a2 2 0 01-2-2v-1z" fill="#6ee7c8" stroke="#0f766e" stroke-width="1.4"/><path d="M8.5 11.2c1.2-.8 2.8-.9 4.2-.2" fill="none" stroke="#e6fff9" stroke-width="1.6" stroke-linecap="round"/><path d="M6.8 14.5c2 1.2 4.1-.4 5.8.8s3.1.9 4.8-.6" fill="none" stroke="#3b1d14" stroke-width="1.7" stroke-linecap="round"/><path d="M9.8 17.8l1.2-1.2M14.2 17.4l1-1.3M7.4 17.3l.9-.8" stroke="#4a2519" stroke-width="1.5" stroke-linecap="round"/><path d="M12 6.8c.5-2.1 2.2-3.4 4.1-3.3-.2 1.9-1.5 3.3-3.5 3.5" fill="#34d399" stroke="#0f766e" stroke-width="1.2" stroke-linejoin="round"/><path d="M11.7 6.8c-.4-1.6-1.6-2.7-3.1-2.7.1 1.5 1.1 2.6 2.7 2.8" fill="#6ee7b7" stroke="#0f766e" stroke-width="1.2" stroke-linejoin="round"/>',
+      berrymix: '<circle cx="9" cy="14" r="5" fill="#5b5ce6" stroke="#2c2463" stroke-width="1.4"/><circle cx="15" cy="13.5" r="5" fill="#ff4d7d" stroke="#7a1c3b" stroke-width="1.4"/><path d="M10 6.5c1.5 1 2.5 1 4 0" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>',
+      rainbow: '<path d="M4 17a8 8 0 0116 0" fill="none" stroke="#ff6b9d" stroke-width="2.6" stroke-linecap="round"/><path d="M7 17a5 5 0 0110 0" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round"/><path d="M10 17a2 2 0 014 0" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>',
+      sparkle: '<path d="M12 3l2.1 6.2L20 11l-5.9 1.8L12 19l-2.1-6.2L4 11l5.9-1.8L12 3z" fill="#facc15" stroke="#c084fc" stroke-width="1.3" stroke-linejoin="round"/>'
+    };
+    function cafeIcon(name, size) {
+      const s = size || 16;
+      const body = CAFE_ICONS[name] || window.ZeunCommon.icon(name, s);
+      if (!CAFE_ICONS[name]) return body;
+      return `<svg class="cafe-svg" width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+    }
+    document.getElementById("cafe-hero-icon").innerHTML = cafeIcon("cup", 46);
+    document.querySelectorAll("[data-cafe-icon]").forEach((el) => {
+      el.innerHTML = cafeIcon(el.getAttribute("data-cafe-icon"), 16);
+    });
     function updateClock() {
       document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
     }
@@ -303,15 +490,11 @@
     setInterval(updateClock, 1000);
 
     // 다크모드 유지
-    const themeBtn = document.getElementById("theme-toggle-btn");
-    if (localStorage.getItem("zeun_theme") === "dark") {
-      document.body.classList.add("dark-mode");
-      themeBtn.textContent = "☀️ 라이트";
-    }
+    const themeBtn = window.ZeunCommon.initTheme("#theme-toggle-btn");
     themeBtn.addEventListener("click", () => {
       const isDark = document.body.classList.toggle("dark-mode");
-      localStorage.setItem("zeun_theme", isDark ? "dark" : "light");
-      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+      localStorage.setItem(window.ZeunCommon.STORAGE_THEME, isDark ? "dark" : "light");
+      window.ZeunCommon.setThemeBtnContent(themeBtn, isDark);
     });
 
     function showToast(title, desc) {
@@ -329,99 +512,110 @@
     const RECIPES = [
       {
         id: "blueberry",
+        icon: "blueberry",
         ings: ["blueberry"],
         magic: false,
-        name: "🫐 블루베리 주스",
+        name: "블루베리 주스",
         label: "남성",
         desc: "블루베리만 깔끔하게 갈아 넣은 정통 과일 주스. 가장 익숙하고 대중적인 맛입니다.",
         orderHint: "\"가장 무난하고 익숙한 블루베리 한 가지만 들어간 주스로 주세요!\""
       },
       {
         id: "strawberry",
+        icon: "strawberry",
         ings: ["strawberry"],
         magic: false,
-        name: "🍓 딸기 주스",
+        name: "딸기 주스",
         label: "여성",
         desc: "딸기만 듬뿍 담아낸 상큼한 주스. 블루베리 주스와 함께 대표적인 기본 메뉴입니다.",
         orderHint: "\"다른 건 빼고 상큼한 딸기만 100% 갈아 넣어 주세요!\""
       },
       {
         id: "milk",
+        icon: "milk",
         ings: ["milk"],
         magic: false,
-        name: "🥛 우유",
+        name: "우유",
         label: "무성 · 에이젠더",
         desc: "블루베리도 딸기도 들어가지 않은 순백의 우유. 어느 쪽 과일 맛에도 속하지 않는 담백한 매력입니다.",
         orderHint: "\"과일 맛은 아예 빼고, 하얗고 고소한 기본 재료 하나만 담아주세요.\""
       },
       {
         id: "water",
+        icon: "drop",
         ings: ["water"],
         magic: false,
-        name: "💧 물",
+        name: "물",
         label: "무성 · 젠더리스",
         desc: "가장 투명하고 군더더기 없는 기본 재료. 과일 맛은 없지만, 투명한 그 자체로 절대 빼놓을 수 없는 존재입니다.",
         orderHint: "\"아무 맛도 색도 없이 가장 투명하고 필수적인 기본 재료로 주세요.\""
       },
       {
         id: "mint",
+        icon: "leaf",
         ings: ["mint"],
         magic: false,
-        name: "🌿 민트초코",
+        name: "민트초코",
         label: "중성 · 뉴트로이스",
         desc: "호불호가 확실히 갈리지만 독자적인 개성이 뚜렷한 재료. 기존 과일 맛과는 다른 중립 노선을 지향합니다.",
         orderHint: "\"과일 계열 말고, 호불호 확 갈리는 시원한 그 재료 하나만 주세요!\""
       },
       {
         id: "berryberry",
+        icon: "berrymix",
         ings: ["blueberry", "strawberry"],
         magic: false,
-        name: "🍇 베리베리 과일주스",
+        name: "베리베리 과일주스",
         label: "중성 · 인터섹스 / 안드로진",
         desc: "블루베리와 딸기가 함께 어우러진 믹스 주스. 두 재료가 섞여 특별해졌으며, 비율이 꼭 반반일 필요는 없습니다.",
         orderHint: "\"블루베리랑 딸기를 같이 갈아서 섞은 과일 주스로 주세요!\""
       },
       {
         id: "strawberry_milk",
+        icon: "cup",
         ings: ["strawberry", "milk"],
         magic: false,
-        name: "🍓🥛 딸기우유",
+        name: "딸기우유",
         label: "데미걸",
         desc: "학창 시절 한 번쯤 마셔봤을 부드러운 딸기우유. 딸기의 느낌이 있지만 100% 딸기만은 아닌 미묘한 밸런스입니다.",
         orderHint: "\"딸기 맛인데 100% 딸기만은 아니고, 우유가 섞여 살짝 부드러운 음료 주세요!\""
       },
       {
         id: "blueberry_milk",
+        icon: "blueberry",
         ings: ["blueberry", "milk"],
         magic: false,
-        name: "🫐🥛 블루베리 우유",
+        name: "블루베리 우유",
         label: "데미보이",
         desc: "블루베리 우유라니, 의외로 꽤 맛있을지도? 블루베리의 성향이 있지만 부드럽게 중화된 매력적인 조합입니다.",
         orderHint: "\"블루베리 맛인데 100%는 아니고, 우유를 섞어 중화한 의외의 조합으로 주세요!\""
       },
       {
         id: "whatisthis",
+        icon: "rainbow",
         ings: ["blueberry", "strawberry", "milk", "water", "mint"],
         magic: false,
-        name: "🌈 이게뭐지싶은 주스",
+        name: "이게뭐지싶은 주스",
         label: "팬젠더",
         desc: "다섯 가지 기본 재료를 전부 한 컵에 담아버린 초대형 믹스. 모든 맛을 다 품은 가장 넓은 의미의 조화입니다.",
         orderHint: "\"고르기 귀찮으니까 가게에 있는 기본 재료 5가지를 전부 다 섞어주세요!\""
       },
       {
         id: "magic_berry",
+        icon: "sparkle",
         ings: ["blueberry", "strawberry"],
         magic: true,
-        name: "✨ 마법의 베리베리 주스",
+        name: "마법의 베리베리 주스",
         label: "바이젠더",
         desc: "베리베리 주스에 비율 마법을 걸었습니다! 두 재료가 섞이기도 하고, 때로는 한쪽 맛만 선명하게 남기도 합니다.",
         orderHint: "\"블루베리랑 딸기를 섞고, 비율 마법까지 걸어서 맛이 오가는 주스로 주세요!\""
       },
       {
         id: "magic_all",
+        icon: "sparkle",
         ings: ["blueberry", "strawberry", "milk", "water", "mint"],
         magic: true,
-        name: "✨ 마법의 이게뭐지싶은 주스",
+        name: "마법의 이게뭐지싶은 주스",
         label: "젠더플루이드",
         desc: "모든 재료가 담긴 컵에 비율 마법을 걸었습니다. 날마다, 순간마다 맛이 달라지는 신비로운 주스입니다.",
         orderHint: "\"재료 5가지를 전부 넣고 비율 마법까지 걸어주세요! 날마다 맛이 바뀌는 그걸로요!\""
@@ -433,7 +627,7 @@
       strawberry: "#ff5e8e",
       milk: "#f5f3ea",
       water: "#7dd3fc",
-      mint: "#5ce1b8"
+      mint: "#6fe7c8"
     };
 
     const DEX_KEY = "zeun_juice_dex_v1";
@@ -469,7 +663,7 @@
         const isFound = found.includes(r.id);
         return `
           <div class="dex-item ${isFound ? "found" : ""}" data-id="${r.id}">
-            <strong>${String(idx + 1).padStart(2, "0")}. ${isFound ? r.name : "??? (미발견)"}</strong>
+            <strong>${String(idx + 1).padStart(2, "0")}. ${isFound ? `${cafeIcon(r.icon, 15)} ${r.name}` : "??? (미발견)"}</strong>
             <span>${isFound ? r.label : "재료를 조합해 보세요"}</span>
           </div>
         `;
@@ -478,7 +672,7 @@
       grid.querySelectorAll(".dex-item.found").forEach((el) => {
         el.addEventListener("click", () => {
           const r = RECIPES.find((item) => item.id === el.dataset.id);
-          if (r) showResult(r.name, r.label, r.desc);
+          if (r) showResult(`${cafeIcon(r.icon, 20)} ${r.name}`, r.label, r.desc);
         });
       });
     }
@@ -487,8 +681,8 @@
       const cup = document.getElementById("glass-cup");
       const liq = document.getElementById("cup-liquid");
       const arr = Array.from(selected);
-      document.getElementById("selected-summary").textContent =
-        `재료 ${arr.length}개${magicOn ? " + ✨비율 마법" : ""}`;
+      document.getElementById("selected-summary").innerHTML =
+        `재료 ${arr.length}개${magicOn ? ` + ${window.ZeunCommon.icon("sparkle", 11)} 비율 마법` : ""}`;
 
       cup.classList.toggle("magic-on", magicOn);
       liq.classList.toggle("magic", magicOn && arr.length > 0);
@@ -501,12 +695,14 @@
       liq.style.height = `${Math.min(92, 28 + arr.length * 14)}%`;
       const colors = arr.map((k) => ING_COLORS[k]);
       liq.style.background = colors.length === 1
-        ? colors[0]
+        ? (arr[0] === "mint"
+            ? "linear-gradient(180deg, #b8fced 0%, #6fe7c8 48%, #2dd4bf 100%)"
+            : colors[0])
         : `linear-gradient(180deg, ${colors.join(", ")})`;
     }
 
-    function showResult(name, tag, desc) {
-      document.getElementById("res-name").textContent = name;
+    function showResult(nameHtml, tag, desc) {
+      document.getElementById("res-name").innerHTML = nameHtml;
       const tagEl = document.getElementById("res-tag");
       if (tag) {
         tagEl.style.display = "inline-block";
@@ -523,7 +719,7 @@
       document.querySelectorAll(".ing-btn").forEach((b) => b.classList.remove("selected"));
       const mBtn = document.getElementById("magic-toggle-btn");
       mBtn.classList.remove("selected");
-      mBtn.textContent = "✨ 비율 마법 걸기: OFF";
+      mBtn.innerHTML = `${window.ZeunCommon.icon("sparkle", 13)} 비율 마법 걸기: OFF`;
       updateCupVisual();
     }
 
@@ -537,23 +733,24 @@
 
     function getOffMenuResult() {
       const has = (k) => selected.has(k);
+      const ic = cafeIcon;
       if (selected.size === 1 && magicOn) {
-        return { name: "✨ 반짝이는 단일 주스", tag: "마법 낭비", desc: "비율 마법을 걸었지만 재료가 하나뿐이라 그냥 컵만 예쁘게 빛납니다." };
+        return { name: `${ic("sparkle", 18)} 반짝이는 단일 주스`, tag: "마법 낭비", desc: "비율 마법을 걸었지만 재료가 하나뿐이라 그냥 컵만 예쁘게 빛납니다." };
       }
       if (selected.size === 2 && has("water") && has("mint")) {
-        return { name: "💧🌿 민트초코 헹군 물", tag: "히든 괴식", desc: "민트초코를 물에 헹궈버렸습니다... 묘하게 치약 물 느낌이 납니다." };
+        return { name: `${ic("drop", 18)}${ic("leaf", 18)} 민트초코 헹군 물`, tag: "히든 괴식", desc: "민트초코를 물에 헹궈버렸습니다... 묘하게 치약 물 느낌이 납니다." };
       }
       if (selected.size === 2 && has("milk") && has("mint")) {
-        return { name: "🥛🌿 민트초코 라떼", tag: "카페 신메뉴", desc: "의외로 카페에서 5,500원에 팔 법한 그럴듯한 비주얼이 완성됐습니다!" };
+        return { name: `${ic("milk", 18)}${ic("leaf", 18)} 민트초코 라떼`, tag: "카페 신메뉴", desc: "의외로 카페에서 5,500원에 팔 법한 그럴듯한 비주얼이 완성됐습니다!" };
       }
       if (selected.size === 2 && has("milk") && has("water")) {
-        return { name: "💧🥛 연한 우유", tag: "히든 조합", desc: "우유에 물을 타서 굉장히 밍밍해졌습니다. 투명함과 담백함 그 사이 어딘가." };
+        return { name: `${ic("drop", 18)}${ic("milk", 18)} 연한 우유`, tag: "히든 조합", desc: "우유에 물을 타서 굉장히 밍밍해졌습니다. 투명함과 담백함 그 사이 어딘가." };
       }
       if (has("strawberry") && has("mint")) {
-        return { name: "🍓🌿 혼돈의 민초딸기", tag: "실험작", desc: "상큼함과 화한 민트향이 컵 안에서 치열하게 영역 다툼을 벌이고 있습니다." };
+        return { name: `${ic("strawberry", 18)}${ic("leaf", 18)} 혼돈의 민초딸기`, tag: "실험작", desc: "상큼함과 화한 민트향이 컵 안에서 치열하게 영역 다툼을 벌이고 있습니다." };
       }
       return {
-        name: "🧪 미지의 실험용 주스",
+        name: `${window.ZeunCommon.icon("flask", 15)} 미지의 실험용 주스`,
         tag: "비공식 조합",
         desc: "공식 11종 레시피에는 없는 독창적인 조합입니다! 다른 재료나 비율 마법을 조절해 도감을 채워보세요."
       };
@@ -563,6 +760,7 @@
     document.querySelectorAll(".ing-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.ing;
+        window.ZeunCommon.playSfx("pop");
         if (selected.has(key)) {
           selected.delete(key);
           btn.classList.remove("selected");
@@ -576,25 +774,34 @@
 
     document.getElementById("magic-toggle-btn").addEventListener("click", (e) => {
       magicOn = !magicOn;
-      e.target.classList.toggle("selected", magicOn);
-      e.target.textContent = magicOn ? "✨ 비율 마법 걸기: ON" : "✨ 비율 마법 걸기: OFF";
+      window.ZeunCommon.playSfx(magicOn ? "magic" : "click");
+      e.currentTarget.classList.toggle("selected", magicOn);
+      e.currentTarget.innerHTML = magicOn
+        ? `${window.ZeunCommon.icon("sparkle", 13)} 비율 마법 걸기: ON`
+        : `${window.ZeunCommon.icon("sparkle", 13)} 비율 마법 걸기: OFF`;
       updateCupVisual();
     });
 
-    document.getElementById("clear-cup-btn").addEventListener("click", clearCup);
+    document.getElementById("clear-cup-btn").addEventListener("click", () => {
+      window.ZeunCommon.playSfx("click");
+      clearCup();
+    });
 
     // 주스 만들기!
     document.getElementById("mix-btn").addEventListener("click", () => {
       if (selected.size === 0) {
+        window.ZeunCommon.playSfx("error");
         showResult("컵이 비어 있습니다!", "", "최소 1개 이상의 재료를 선택해 주세요.");
         return;
       }
 
+      window.ZeunCommon.playSfx("mix");
       const cup = document.getElementById("glass-cup");
       cup.classList.add("blending");
       setTimeout(() => cup.classList.remove("blending"), 350);
 
       const matched = matchRecipe();
+      const ic = window.ZeunCommon.icon;
 
       if (isOrderMode && currentOrder) {
         if (matched && matched.id === currentOrder.id) {
@@ -602,23 +809,28 @@
           document.getElementById("streak-num").textContent = streak;
           document.getElementById("streak-side").textContent = `${streak} 회`;
           const isNew = saveDex(matched.id);
-          showResult(`✅ 서빙 성공! — ${matched.name}`, matched.label, matched.desc);
-          showToast("🛎️ 손님 대만족!", isNew ? `신규 도감 등록 + ${streak}연속 성공!` : `정확한 주문이었습니다! (${streak}연속 성공)`);
+          window.ZeunCommon.playSfx("bell");
+          showResult(`${ic("check", 14)} 서빙 성공! — ${cafeIcon(matched.icon, 19)} ${matched.name}`, matched.label, matched.desc);
+          showToast(`${ic("bell", 12)} 손님 대만족!`, isNew ? `신규 도감 등록 + ${streak}연속 성공!` : `정확한 주문이었습니다! (${streak}연속 성공)`);
           clearCup();
           pickNewOrder();
         } else {
           streak = 0;
           document.getElementById("streak-num").textContent = 0;
           document.getElementById("streak-side").textContent = "0 회";
-          showResult("❌ 손님이 주문한 맛이 아닙니다!", "다시 시도", "손님의 주문을 다시 읽고 재료와 비율 마법을 맞춰보세요.");
+          window.ZeunCommon.playSfx("fail");
+          showResult(`${ic("stop", 14)} 손님이 주문한 맛이 아닙니다!`, "다시 시도", "손님의 주문을 다시 읽고 재료와 비율 마법을 맞춰보세요.");
         }
         return;
       }
 
       if (matched) {
         const isNew = saveDex(matched.id);
-        showResult(matched.name, matched.label, matched.desc);
-        if (isNew) showToast("📖 새 레시피 발견!", `${matched.name} (${matched.label}) 도감 등록!`);
+        showResult(`${cafeIcon(matched.icon, 20)} ${matched.name}`, matched.label, matched.desc);
+        if (isNew) {
+          window.ZeunCommon.playSfx("chime");
+          showToast(`${ic("scroll", 12)} 새 레시피 발견!`, `${matched.name} (${matched.label}) 도감 등록!`);
+        }
       } else {
         const off = getOffMenuResult();
         showResult(off.name, off.tag, off.desc);
@@ -636,19 +848,21 @@
     const orderPanel = document.getElementById("order-panel");
 
     freeBtn.addEventListener("click", () => {
+      window.ZeunCommon.playSfx("click");
       isOrderMode = false;
       freeBtn.classList.add("active");
       orderBtn.classList.remove("active");
       orderPanel.style.display = "none";
-      document.getElementById("mix-btn").textContent = "🌀 주스 만들기!";
+      document.getElementById("mix-btn").innerHTML = `${window.ZeunCommon.icon("vortex", 12)} 주스 만들기!`;
     });
 
     orderBtn.addEventListener("click", () => {
+      window.ZeunCommon.playSfx("bell");
       isOrderMode = true;
       orderBtn.classList.add("active");
       freeBtn.classList.remove("active");
       orderPanel.style.display = "block";
-      document.getElementById("mix-btn").textContent = "🛎️ 손님에게 서빙!";
+      document.getElementById("mix-btn").innerHTML = `${window.ZeunCommon.icon("bell", 12)} 손님에게 서빙!`;
       clearCup();
       pickNewOrder();
     });
@@ -661,7 +875,7 @@
     document.getElementById("reset-dex-btn").addEventListener("click", () => {
       localStorage.removeItem(DEX_KEY);
       renderDex();
-      showToast("🔄 도감 초기화", "쥬스 도감을 처음부터 다시 채울 수 있습니다.");
+      showToast(`${window.ZeunCommon.icon("refresh", 12)} 도감 초기화`, "쥬스 도감을 처음부터 다시 채울 수 있습니다.");
     });
 
     renderDex();

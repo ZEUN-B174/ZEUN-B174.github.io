@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lustyx (.lx) | ZEUN_OS</title>
+  <title>Lustyx (.lx) | ZEUN Web</title>
   <link rel="icon" href="../assets/img/avatar.png" />
   <link rel="stylesheet" href="../css/style.css" />
   <style>
@@ -26,7 +26,7 @@
       color: #00ff88;
       border: 2px inset #444;
       padding: 12px;
-      font-family: "Courier New", Consolas, monospace;
+      font-family: "NeoDunggeunmo Code", "Galmuri11", Consolas, monospace;
       font-size: 12px;
       min-height: 90px;
       margin-bottom: 10px;
@@ -52,7 +52,7 @@
   <div id="surface-view">
     <!-- 상단 타이틀바 -->
     <div class="win-titlebar">
-      <span id="win-title">🧪 LUSTYX_MANUAL.txt — C:\Users\ZEUN-B174\Projects\Lustyx (Maximized)</span>
+      <span id="win-title" style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="flask" data-size="14"></span> Lustyx (.lx) — ZEUN Web Browser</span>
       <div class="win-controls">
         <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
@@ -60,16 +60,17 @@
 
     <!-- 메뉴바 -->
     <div class="win-menubar">
-      <div class="mono"><strong>PROJECTS</strong> · LUSTYX</div>
+      <div class="mono"><strong>PROJECTS</strong> · /projects/lustyx</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-retro" id="prof-btn">🎓 교수님 모드</button>
-        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+        <button class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
+        <button class="btn-retro" id="prof-btn"><span data-icon="grad" data-size="13"></span> 교수님 모드</button>
+        <button class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
       </div>
     </div>
 
     <!-- 주소창 -->
     <div class="win-addressbar">
-      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
       <input type="text" class="address-input" id="addr-input" value="https://zeun-b174.github.io/projects/lustyx.html" readonly />
     </div>
 
@@ -79,7 +80,7 @@
       <!-- 좌측 사이드바 -->
       <aside class="explorer-left">
         <section class="win-inset profile-box">
-          <div style="font-size:44px; margin-bottom:6px;" id="side-emoji">🧪</div>
+          <div style="margin-bottom:6px;" id="side-emoji"><span data-icon="flask" data-size="38"></span></div>
           <div class="name-row"><h1 id="page-heading">Lustyx (.lx)</h1></div>
           <div class="name-row" style="margin-bottom:8px;">
             <span class="pixel-tag" id="ver-tag">v1.2.1 · Esolang</span>
@@ -96,7 +97,7 @@
         </section>
 
         <nav class="win-inset" style="flex:1;">
-          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="bookmark" data-size="12"></span> BOOKMARKS</span></div>
           <ul class="folder-tree" id="folder-tree"></ul>
         </nav>
       </aside>
@@ -106,22 +107,22 @@
 
         <!-- 기술 스펙 -->
         <section class="win-inset">
-          <div class="pane-section-title"><span>⚙️ ARCHITECTURE_SPECS.ini</span><span>0 EXTERNAL DEPS</span></div>
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="code" data-size="12"></span> ARCHITECTURE_SPECS.ini</span><span>0 EXTERNAL DEPS</span></div>
           <div class="spec-grid">
             <div class="spec-item">
-              <strong>⚙️ Pure Python Recursive Descent Parser</strong>
+              <strong><span data-icon="gear" data-size="13"></span> Pure Python Recursive Descent Parser</strong>
               외부 파서 제너레이터 없이 순수 Python으로 렉서·파서·AST 평가기 직접 구현.
             </div>
             <div class="spec-item">
-              <strong>🧬 Full Language Capabilities</strong>
+              <strong><span data-icon="code" data-size="13"></span> Full Language Capabilities</strong>
               렉시컬 스코프, 클로저, 객체지향(OOP), 동시성 제어, 커스텀 예외 26종 및 표준 모듈 지원.
             </div>
             <div class="spec-item">
-              <strong>🌐 Pyodide Web Playground</strong>
+              <strong><span data-icon="globe" data-size="13"></span> Pyodide Web Playground</strong>
               설치 없이 브라우저에서 바로 `.lx` 코드를 작성하고 실행할 수 있는 웹 인터프리터 배포.
             </div>
             <div class="spec-item">
-              <strong>🧩 VSCode Language Extension</strong>
+              <strong><span data-icon="blocks" data-size="13"></span> VSCode Language Extension</strong>
               문법 하이라이팅과 개발 편의를 위한 전용 VSCode 확장 프로그램까지 제작.
             </div>
           </div>
@@ -130,17 +131,17 @@
         <!-- 인라인 웹 플레이그라운드 런처 -->
         <section class="win-inset" id="playground-section">
           <div class="pane-section-title">
-            <span>▶ LIVE_PLAYGROUND.wasm (zeun-b174.github.io/Lustyx/playground/)</span>
+            <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="play" data-size="12"></span> LIVE_PLAYGROUND.wasm (zeun-b174.github.io/Lustyx/playground/)</span>
             <span>READY</span>
           </div>
           <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">
             아래 버튼을 누르면 이 창 안에서 바로 Lustyx 웹 인터프리터를 띄워 코드를 실행해 볼 수 있습니다!
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-retro primary" id="toggle-embed-btn">📺 이 창 안에서 플레이그라운드 열기</button>
-            <a class="btn-retro" href="https://zeun-b174.github.io/Lustyx/" target="_blank" rel="noopener">🌐 공식 웹사이트</a>
-            <a class="btn-retro" href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">↗ 새 탭에서 크게 열기</a>
-            <a class="btn-retro" href="https://github.com/ZEUN-B174/Lustyx" target="_blank" rel="noopener">🐙 GitHub</a>
+            <button class="btn-retro primary" id="toggle-embed-btn"><span data-icon="screen" data-size="12"></span> 이 창 안에서 플레이그라운드 열기</button>
+            <a class="btn-retro" href="https://zeun-b174.github.io/Lustyx/" target="_blank" rel="noopener"><span data-icon="globe" data-size="12"></span> 공식 웹사이트</a>
+            <a class="btn-retro" href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener"><span data-icon="play" data-size="12"></span> 새 탭에서 크게 열기</a>
+            <a class="btn-retro" href="https://github.com/ZEUN-B174/Lustyx" target="_blank" rel="noopener"><span data-icon="github" data-size="12"></span> GitHub</a>
           </div>
           <div id="embed-wrap">
             <iframe id="playground-frame" title="Lustyx Web Playground"></iframe>
@@ -150,22 +151,22 @@
         <!-- 하단 2열: 변명 컴파일러 + 기술 태그 -->
         <div class="bottom-split" id="excuse-row">
           <section class="win-inset">
-            <div class="pane-section-title"><span>💻 excuse_compiler.lx — 교수님 방어용</span></div>
+            <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="terminal" data-size="12"></span> excuse_compiler.lx — 교수님 방어용</span></div>
             <div class="terminal-box" id="terminal-out">$ lx run excuse_compiler.lx
 [READY] 교수님께 들켰을 때 실행 버튼을 누르세요...</div>
             <button class="btn-retro primary" id="compile-excuse-btn">▶ 변명 컴파일 실행</button>
           </section>
 
           <section class="win-inset">
-            <div class="pane-section-title"><span>📦 RUNTIME_MODULES.cfg</span></div>
+            <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="folder" data-size="12"></span> RUNTIME_MODULES.cfg</span></div>
             <div class="chips" style="margin-bottom:10px;">
-              <span class="chip">🐍 Python</span>
-              <span class="chip">🌳 AST Evaluator</span>
-              <span class="chip">🔒 Lexical Scope</span>
-              <span class="chip">📦 Closures</span>
-              <span class="chip">🧱 OOP</span>
-              <span class="chip">⚡ Concurrency</span>
-              <span class="chip">🌐 Pyodide</span>
+              <span class="chip"><span data-icon="code" data-size="12"></span> Python</span>
+              <span class="chip"><span data-icon="folder" data-size="12"></span> AST Evaluator</span>
+              <span class="chip"><span data-icon="lock" data-size="12"></span> Lexical Scope</span>
+              <span class="chip"><span data-icon="cube" data-size="12"></span> Closures</span>
+              <span class="chip"><span data-icon="blocks" data-size="12"></span> OOP</span>
+              <span class="chip"><span data-icon="bolt" data-size="12"></span> Concurrency</span>
+              <span class="chip"><span data-icon="globe" data-size="12"></span> Pyodide</span>
             </div>
             <p style="font-size:12px; color:var(--muted);">
               장난으로 시작했지만 스펙만큼은 진심인 컴공 전공생의 인터프리터 실험실입니다.
@@ -175,21 +176,22 @@
 
       </main>
     </div>
-  </div>
 
-  <footer class="taskbar">
-    <div class="task-left">
-      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
-      <span class="mono" style="color:var(--muted);" id="task-label">Lustyx v1.2.1</span>
-    </div>
-    <div class="task-right">
-      <div class="task-clock" id="task-clock">00:00:00</div>
-    </div>
-  </footer>
+    <footer class="taskbar">
+      <div class="task-left">
+        <a class="btn-retro primary" href="../index.html"><span data-icon="home" data-size="12"></span> ZEUN Web</a>
+        <span class="mono" style="color:var(--muted);" id="task-label">/projects/lustyx.html</span>
+      </div>
+      <div class="task-right">
+        <div class="task-clock" id="task-clock">00:00:00</div>
+      </div>
+    </footer>
+  </div>
 
   <script src="../js/common.js"></script>
   <script>
     window.ZeunCommon.renderDirectoryTree("#folder-tree", { root: "..", current: "lustyx" });
+    window.ZeunCommon.initSfxToggle("#sfx-toggle-btn");
     function updateClock() {
       document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
     }
@@ -197,15 +199,11 @@
     setInterval(updateClock, 1000);
 
     // 다크모드 유지
-    const themeBtn = document.getElementById("theme-toggle-btn");
-    if (localStorage.getItem("zeun_theme") === "dark") {
-      document.body.classList.add("dark-mode");
-      themeBtn.textContent = "☀️ 라이트";
-    }
+    const themeBtn = window.ZeunCommon.initTheme("#theme-toggle-btn");
     themeBtn.addEventListener("click", () => {
       const isDark = document.body.classList.toggle("dark-mode");
-      localStorage.setItem("zeun_theme", isDark ? "dark" : "light");
-      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+      localStorage.setItem(window.ZeunCommon.STORAGE_THEME, isDark ? "dark" : "light");
+      window.ZeunCommon.setThemeBtnContent(themeBtn, isDark);
     });
 
     // 창 안에서 플레이그라운드 iframe 토글
@@ -216,13 +214,14 @@
 
     embedBtn.addEventListener("click", () => {
       embedOpen = !embedOpen;
+      window.ZeunCommon.playSfx("click");
       if (embedOpen) {
         if (!frame.src) frame.src = "https://zeun-b174.github.io/Lustyx/playground/";
         embedWrap.style.display = "block";
         embedBtn.textContent = "✖ 플레이그라운드 닫기";
       } else {
         embedWrap.style.display = "none";
-        embedBtn.textContent = "📺 이 창 안에서 플레이그라운드 열기";
+        embedBtn.innerHTML = `${window.ZeunCommon.icon("screen", 12)} 이 창 안에서 플레이그라운드 열기`;
       }
     });
 
@@ -236,6 +235,7 @@
     let excuseIdx = 0;
 
     document.getElementById("compile-excuse-btn").addEventListener("click", () => {
+      window.ZeunCommon.playSfx("key");
       const out = document.getElementById("terminal-out");
       const line = excuses[excuseIdx % excuses.length];
       excuseIdx++;
@@ -251,15 +251,16 @@
     const profBtn = document.getElementById("prof-btn");
     profBtn.addEventListener("click", () => {
       isProf = !isProf;
+      window.ZeunCommon.playSfx("click");
       profBtn.classList.toggle("active", isProf);
-      profBtn.textContent = isProf ? "🎓 교수님 ON" : "🎓 교수님 모드";
+      profBtn.innerHTML = `${window.ZeunCommon.icon("grad", 13)} ${isProf ? "교수님 ON" : "교수님 모드"}`;
 
       if (isProf) {
         embedOpen = false;
         embedWrap.style.display = "none";
-        embedBtn.textContent = "📺 이 창 안에서 플레이그라운드 열기";
-        document.getElementById("win-title").textContent = "📘 COMPILER_RESEARCH.pdf — Academic Report";
-        document.getElementById("side-emoji").textContent = "📘";
+        embedBtn.innerHTML = `${window.ZeunCommon.icon("screen", 12)} 이 창 안에서 플레이그라운드 열기`;
+        document.getElementById("win-title").innerHTML = `${window.ZeunCommon.icon("doc", 14)} Compiler Research — Academic Report`;
+        document.getElementById("side-emoji").innerHTML = window.ZeunCommon.icon("doc", 38);
         document.getElementById("page-heading").textContent = "Custom-DSL Interpreter";
         document.getElementById("ver-tag").textContent = "v1.2.1 · Research";
         document.getElementById("page-desc").textContent = "외부 파서 제너레이터에 의존하지 않고 순수 Python으로 어휘 분석, 구문 분석, AST 평가기 및 예외 처리를 구현한 프로그래밍 언어론 연구 프로젝트입니다.";
@@ -267,12 +268,12 @@
         document.getElementById("excuse-row").style.display = "none";
         document.getElementById("nav-lustyx-web").style.display = "none";
         document.getElementById("nav-play").style.display = "none";
-        document.getElementById("nav-lustyx-link").textContent = "├─ 📘 Compiler_Report.pdf";
+        document.getElementById("nav-lustyx-link").innerHTML = `${window.ZeunCommon.icon("doc", 13)} Compiler Report`;
         document.getElementById("addr-input").value = "https://zeun-b174.github.io/projects/compiler-research.html";
-        document.getElementById("task-label").textContent = "Compiler_Research_v1.2.1";
+        document.getElementById("task-label").textContent = "/projects/compiler-research.html";
       } else {
-        document.getElementById("win-title").textContent = "🧪 LUSTYX_MANUAL.txt — C:\\Users\\ZEUN-B174\\Projects\\Lustyx (Maximized)";
-        document.getElementById("side-emoji").textContent = "🧪";
+        document.getElementById("win-title").innerHTML = `${window.ZeunCommon.icon("flask", 14)} Lustyx (.lx) — ZEUN Web Browser`;
+        document.getElementById("side-emoji").innerHTML = window.ZeunCommon.icon("flask", 38);
         document.getElementById("page-heading").textContent = "Lustyx (.lx)";
         document.getElementById("ver-tag").textContent = "v1.2.1 · Esolang";
         document.getElementById("page-desc").textContent = "바이브코딩과 컴공 감성이 만나 탄생한 조금 수상한 난해한 언어 인터프리터. 의외로 진짜 풀스펙입니다.";
@@ -280,9 +281,9 @@
         document.getElementById("excuse-row").style.display = "grid";
         document.getElementById("nav-lustyx-web").style.display = "list-item";
         document.getElementById("nav-play").style.display = "list-item";
-        document.getElementById("nav-lustyx-link").textContent = "├─ 🧪 Lustyx_Manual.txt";
+        document.getElementById("nav-lustyx-link").innerHTML = `${window.ZeunCommon.icon("flask", 13)} Lustyx 가이드`;
         document.getElementById("addr-input").value = "https://zeun-b174.github.io/projects/lustyx.html";
-        document.getElementById("task-label").textContent = "Lustyx v1.2.1";
+        document.getElementById("task-label").textContent = "/projects/lustyx.html";
       }
     });
   </script>

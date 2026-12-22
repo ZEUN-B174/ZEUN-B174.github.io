@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZEUN_SCRATCH v0.01 | ZEUN_OS</title>
+  <title>허접한 블록코딩 | ZEUN Web</title>
   <link rel="icon" href="../assets/img/avatar.png" />
   <link rel="stylesheet" href="../css/style.css" />
   <style>
@@ -171,7 +171,7 @@
       color: #00ff88;
       border: 2px inset #444;
       padding: 10px;
-      font-family: "Courier New", Consolas, monospace;
+      font-family: "NeoDunggeunmo Code", "Galmuri11", Consolas, monospace;
       font-size: 11px;
       overflow-y: auto;
       min-height: 150px;
@@ -207,7 +207,7 @@
   <div id="surface-view">
     <!-- 상단 타이틀바 -->
     <div class="win-titlebar">
-      <span>🧱 ZEUN_SCRATCH_v0.01_진짜최종.exe — 매우 허접한 블록코딩 IDE</span>
+      <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="blocks" data-size="14"></span> 허접한 블록코딩 — ZEUN Web Browser</span>
       <div class="win-controls">
         <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
@@ -216,23 +216,24 @@
     <!-- 상단 메뉴바 -->
     <div class="win-menubar">
       <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-        <button class="btn-retro primary" id="run-btn">▶ 실행하기</button>
-        <button class="btn-retro" id="stop-btn">🛑 정지</button>
-        <button class="btn-retro" id="revive-btn">🔄 고양이 소생</button>
-        <button class="btn-retro" id="export-code-btn">💻 스파게티 코드 변환</button>
-        <button class="btn-retro" id="clear-script-btn">🗑️ 블록 싹 비우기</button>
+        <button class="btn-retro primary" id="run-btn"><span data-icon="play" data-size="12"></span> 실행하기</button>
+        <button class="btn-retro" id="stop-btn"><span data-icon="stop" data-size="12"></span> 정지</button>
+        <button class="btn-retro" id="revive-btn"><span data-icon="refresh" data-size="12"></span> 고양이 소생</button>
+        <button class="btn-retro" id="export-code-btn"><span data-icon="screen" data-size="12"></span> 스파게티 코드 변환</button>
+        <button class="btn-retro" id="clear-script-btn"><span data-icon="trash" data-size="12"></span> 블록 싹 비우기</button>
       </div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+        <button class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
+        <button class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
       </div>
     </div>
 
     <!-- 프리셋 & 주소 바 -->
     <div class="win-addressbar" style="flex-wrap:wrap;">
       <span class="mono" style="font-weight:700; color:var(--muted);">예제 프리셋:</span>
-      <button class="btn-retro preset-btn" data-preset="chaos">🌀 발광 고양이 쇼</button>
-      <button class="btn-retro preset-btn" data-preset="talk">📢 뻔뻔한 어쩔티비</button>
-      <button class="btn-retro preset-btn" data-preset="boom">💥 0.1초 자폭 시퀀스</button>
+      <button class="btn-retro preset-btn" data-preset="chaos"><span data-icon="vortex" data-size="12"></span> 발광 고양이 쇼</button>
+      <button class="btn-retro preset-btn" data-preset="talk"><span data-icon="chat" data-size="12"></span> 뻔뻔한 어쩔티비</button>
+      <button class="btn-retro preset-btn" data-preset="boom"><span data-icon="boom" data-size="12"></span> 0.1초 자폭 시퀀스</button>
       <span style="margin-left:auto; font-size:11px; color:var(--muted);">왼쪽 블록을 클릭하면 가운데에 삐뚤게 조립됩니다!</span>
     </div>
 
@@ -241,31 +242,31 @@
 
       <!-- [1] 블록 팔레트 -->
       <section class="win-inset ide-pane">
-        <div class="pane-section-title"><span>🧩 블록 팔레트 (클릭해서 추가)</span></div>
+        <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="blocks" data-size="13"></span> 블록 팔레트 (클릭해서 추가)</span></div>
         <div class="block-list">
-          <div class="code-block blk-motion palette-item" data-type="move"><span>🏃 오른쪽으로 대충 35px 밀기</span><span>+</span></div>
-          <div class="code-block blk-motion palette-item" data-type="jump"><span>🦘 갑자기 위로 폴짝 뛰기</span><span>+</span></div>
-          <div class="code-block blk-motion palette-item" data-type="spin"><span>🌀 이유 없이 90도 돌리기</span><span>+</span></div>
-          <div class="code-block blk-looks palette-item" data-type="fat"><span>🎈 뜬금없이 뚱뚱해지기</span><span>+</span></div>
-          <div class="code-block blk-looks palette-item" data-type="say"><span>💬 "어쩔티비" 뻔뻔하게 말하기</span><span>+</span></div>
-          <div class="code-block blk-sound palette-item" data-type="beep"><span>🎵 킹받는 8비트 삑 소리</span><span>+</span></div>
-          <div class="code-block blk-control palette-item" data-type="wait"><span>⏳ 0.6초 동안 멍때리기</span><span>+</span></div>
-          <div class="code-block blk-control palette-item" data-type="repeat"><span>🔁 바로 위 블록 대충 3번 반복</span><span>+</span></div>
-          <div class="code-block blk-cursed palette-item" data-type="bsod"><span>🎲 50% 확률로 가짜 블루스크린</span><span>+</span></div>
-          <div class="code-block blk-cursed palette-item" data-type="boom"><span>💥 아무 이유 없이 자폭하기</span><span>+</span></div>
+          <div class="code-block blk-motion palette-item" data-type="move"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="play" data-size="12"></span> 오른쪽으로 대충 35px 밀기</span><span>+</span></div>
+          <div class="code-block blk-motion palette-item" data-type="jump"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="bolt" data-size="12"></span> 갑자기 위로 폴짝 뛰기</span><span>+</span></div>
+          <div class="code-block blk-motion palette-item" data-type="spin"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="vortex" data-size="12"></span> 이유 없이 90도 돌리기</span><span>+</span></div>
+          <div class="code-block blk-looks palette-item" data-type="fat"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="bubble" data-size="12"></span> 뜬금없이 뚱뚱해지기</span><span>+</span></div>
+          <div class="code-block blk-looks palette-item" data-type="say"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="chat" data-size="12"></span> "어쩔티비" 뻔뻔하게 말하기</span><span>+</span></div>
+          <div class="code-block blk-sound palette-item" data-type="beep"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="music" data-size="12"></span> 킹받는 8비트 삑 소리</span><span>+</span></div>
+          <div class="code-block blk-control palette-item" data-type="wait"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="clock" data-size="12"></span> 0.6초 동안 멍때리기</span><span>+</span></div>
+          <div class="code-block blk-control palette-item" data-type="repeat"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="refresh" data-size="12"></span> 바로 위 블록 대충 3번 반복</span><span>+</span></div>
+          <div class="code-block blk-cursed palette-item" data-type="bsod"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="dice" data-size="12"></span> 50% 확률로 가짜 블루스크린</span><span>+</span></div>
+          <div class="code-block blk-cursed palette-item" data-type="boom"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="boom" data-size="12"></span> 아무 이유 없이 자폭하기</span><span>+</span></div>
         </div>
       </section>
 
       <!-- [2] 조립 작업대 -->
       <section class="win-inset ide-pane">
         <div class="pane-section-title">
-          <span>🛠️ 스크립트 조립대 (삐뚤어짐 주의)</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="code" data-size="13"></span> 스크립트 조립대 (삐뚤어짐 주의)</span>
           <span id="block-count-label">0개</span>
         </div>
         <div class="workspace-area" id="workspace">
           <!-- 고정 시작 모자 블록 -->
           <div class="code-block blk-event stacked-block" style="transform:rotate(-0.6deg);">
-            <span>🚩 대충 실행 버튼을 눌렀을 때</span>
+            <span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="flag" data-size="12"></span> 대충 실행 버튼을 눌렀을 때</span>
           </div>
           <div id="script-container" style="display:flex; flex-direction:column; gap:5px;"></div>
         </div>
@@ -274,7 +275,7 @@
       <!-- [3] 무대 + 억지 콘솔 -->
       <section class="win-inset ide-pane">
         <div class="pane-section-title">
-          <span>📺 허접한 무대 (STAGE)</span>
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="gamepad" data-size="13"></span> 허접한 무대 (STAGE)</span>
           <span id="cat-coords">X:0 Y:0</span>
         </div>
 
@@ -282,7 +283,7 @@
           <span class="stage-grid-label">MS_PAINT_CAT.svg</span>
           <div id="cat-actor">
             <div id="cat-bubble">어쩔티비</div>
-            <div id="cat-boom">💥</div>
+            <div id="cat-boom"><span data-icon="boom" data-size="48"></span></div>
             <!-- 발로 그린 듯한 허접한 고양이 SVG -->
             <svg id="cat-svg" width="96" height="96" viewBox="0 0 100 100">
               <!-- 귀 (일부러 짝짝이) -->
@@ -311,24 +312,25 @@
           </div>
         </div>
 
-        <div class="pane-section-title"><span>💻 억지 컴파일러 콘솔</span></div>
+        <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="terminal" data-size="13"></span> 억지 컴파일러 콘솔</span></div>
         <div class="console-box" id="console-out">[ZEUN_SCRATCH v0.01 준비 완료]
 블록을 대충 쌓고 [▶ 실행하기]를 눌러보세요.</div>
       </section>
 
     </div>
+
+    <footer class="taskbar">
+      <div class="task-left">
+        <a class="btn-retro primary" href="../index.html"><span data-icon="home" data-size="12"></span> ZEUN Web</a>
+        <span class="mono" style="color:var(--muted);">/games/blocks.html</span>
+      </div>
+      <div class="task-right">
+        <div class="task-clock" id="task-clock">00:00:00</div>
+      </div>
+    </footer>
   </div>
 
-  <footer class="taskbar">
-    <div class="task-left">
-      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
-      <span class="mono" style="color:var(--muted);">WEB_GAMES / ZEUN_SCRATCH.exe</span>
-    </div>
-    <div class="task-right">
-      <div class="task-clock" id="task-clock">00:00:00</div>
-    </div>
-  </footer>
-
+  <script src="../js/common.js"></script>
   <script>
     function updateClock() {
       document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
@@ -336,16 +338,13 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // 다크모드 유지
-    const themeBtn = document.getElementById("theme-toggle-btn");
-    if (localStorage.getItem("zeun_theme") === "dark") {
-      document.body.classList.add("dark-mode");
-      themeBtn.textContent = "☀️ 라이트";
-    }
+    // 다크모드 & 효과음 유지
+    window.ZeunCommon.initSfxToggle("#sfx-toggle-btn");
+    const themeBtn = window.ZeunCommon.initTheme("#theme-toggle-btn");
     themeBtn.addEventListener("click", () => {
       const isDark = document.body.classList.toggle("dark-mode");
-      localStorage.setItem("zeun_theme", isDark ? "dark" : "light");
-      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+      localStorage.setItem(window.ZeunCommon.STORAGE_THEME, isDark ? "dark" : "light");
+      window.ZeunCommon.setThemeBtnContent(themeBtn, isDark);
     });
 
     /* =========================================
@@ -362,6 +361,7 @@
     }
 
     function playAnnoyingBeep(freq = 740, dur = 0.14) {
+      if (!window.ZeunCommon.isSfxEnabled()) return;
       const ctx = getAudio();
       if (!ctx) return;
       const osc = ctx.createOscillator();
@@ -378,6 +378,7 @@
     }
 
     function playBoomSound() {
+      if (!window.ZeunCommon.isSfxEnabled()) return;
       const ctx = getAudio();
       if (!ctx) return;
       const osc = ctx.createOscillator();
@@ -397,16 +398,16 @@
        블록 데이터 & 작업대 렌더링
        ========================================= */
     const BLOCK_DEFS = {
-      move:   { cls: "blk-motion",  label: "🏃 오른쪽으로", defaultVal: "35", unit: "px 밀기", hasInput: true },
-      jump:   { cls: "blk-motion",  label: "🦘 갑자기 위로 폴짝 뛰기", hasInput: false },
-      spin:   { cls: "blk-motion",  label: "🌀 이유 없이", defaultVal: "90", unit: "도 돌리기", hasInput: true },
-      fat:    { cls: "blk-looks",   label: "🎈 뜬금없이 뚱뚱해지기", hasInput: false },
-      say:    { cls: "blk-looks",   label: "💬 말하기:", defaultVal: "어쩔티비", unit: "", hasInput: true, wide: true },
-      beep:   { cls: "blk-sound",   label: "🎵 킹받는 8비트 삑 소리", hasInput: false },
-      wait:   { cls: "blk-control", label: "⏳ 0.6초 멍때리기", hasInput: false },
-      repeat: { cls: "blk-control", label: "🔁 바로 위 블록 대충", defaultVal: "3", unit: "번 반복", hasInput: true },
-      bsod:   { cls: "blk-cursed",  label: "🎲 50% 확률 가짜 블루스크린", hasInput: false },
-      boom:   { cls: "blk-cursed",  label: "💥 아무 이유 없이 자폭하기", hasInput: false }
+      move:   { cls: "blk-motion",  icon: "play",    label: "오른쪽으로", defaultVal: "35", unit: "px 밀기", hasInput: true },
+      jump:   { cls: "blk-motion",  icon: "bolt",    label: "갑자기 위로 폴짝 뛰기", hasInput: false },
+      spin:   { cls: "blk-motion",  icon: "vortex",  label: "이유 없이", defaultVal: "90", unit: "도 돌리기", hasInput: true },
+      fat:    { cls: "blk-looks",   icon: "bubble",  label: "뜬금없이 뚱뚱해지기", hasInput: false },
+      say:    { cls: "blk-looks",   icon: "chat",    label: "말하기:", defaultVal: "어쩔티비", unit: "", hasInput: true, wide: true },
+      beep:   { cls: "blk-sound",   icon: "music",   label: "킹받는 8비트 삑 소리", hasInput: false },
+      wait:   { cls: "blk-control", icon: "clock",   label: "0.6초 멍때리기", hasInput: false },
+      repeat: { cls: "blk-control", icon: "refresh", label: "바로 위 블록 대충", defaultVal: "3", unit: "번 반복", hasInput: true },
+      bsod:   { cls: "blk-cursed",  icon: "dice",    label: "50% 확률 가짜 블루스크린", hasInput: false },
+      boom:   { cls: "blk-cursed",  icon: "boom",    label: "아무 이유 없이 자폭하기", hasInput: false }
     };
 
     let scriptBlocks = [];
@@ -445,7 +446,7 @@
 
         const left = document.createElement("div");
         left.style.cssText = "display:flex; align-items:center; gap:5px; flex-wrap:wrap;";
-        left.innerHTML = `<span>${def.label}</span>`;
+        left.innerHTML = `<span style="display:inline-flex; align-items:center; gap:5px;">${window.ZeunCommon.icon(def.icon, 12)} ${def.label}</span>`;
 
         if (def.hasInput) {
           const inp = document.createElement("input");
@@ -578,7 +579,7 @@
           catBubble.style.display = "none";
           updateCatVisual();
           playBoomSound();
-          logConsole("[BOOM] 💥 고양이가 아무 이유 없이 자폭했습니다! [고양이 소생]을 누르세요.");
+          logConsole("[BOOM] 고양이가 아무 이유 없이 자폭했습니다! [고양이 소생]을 누르세요.");
           break;
         }
       }

@@ -1,8 +1,12 @@
+@import url("https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css");
+@import url("https://cdn.jsdelivr.net/gh/neodgm/neodgm-webfont@latest/neodgm_code/style.css");
+
 /* =========================================
    ZEUN.B174 - Deep Web & Secret Hideout
    (zeun://b174.onion)
    ========================================= */
 :root {
+  color-scheme: dark;
   --dw-bg: #06060b;
   --dw-surface: #0e0d18;
   --dw-card: #121020;
@@ -26,10 +30,89 @@ body.deepweb-body {
     radial-gradient(rgba(168, 85, 247, 0.16) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 22px 22px;
   color: var(--dw-text);
-  font-family: "Courier New", "Pretendard", "Malgun Gothic", monospace;
+  font-family: "Galmuri11", "Courier New", Consolas, monospace;
   line-height: 1.6;
-  padding-bottom: 84px;
   overflow-x: hidden;
+}
+
+.px-svg {
+  display: inline-block;
+  vertical-align: -0.16em;
+  flex-shrink: 0;
+  shape-rendering: crispEdges;
+}
+
+/* 다크 네온 스크롤바 */
+body.deepweb-body,
+body.deepweb-body * {
+  scrollbar-color: #312954 #06060b;
+  scrollbar-width: thin;
+}
+body.deepweb-body::-webkit-scrollbar,
+body.deepweb-body *::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+body.deepweb-body::-webkit-scrollbar-track,
+body.deepweb-body *::-webkit-scrollbar-track {
+  background: #06060b;
+}
+body.deepweb-body::-webkit-scrollbar-thumb,
+body.deepweb-body *::-webkit-scrollbar-thumb {
+  background: #312954;
+  border: 1px solid #06060b;
+}
+body.deepweb-body::-webkit-scrollbar-thumb:hover,
+body.deepweb-body *::-webkit-scrollbar-thumb:hover {
+  background: #00ff9d;
+}
+
+/* 풀스크린 2단 어니언 브라우저 쉘 */
+#dw-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.dw-titlebar {
+  background: linear-gradient(90deg, #2a0e4f 0%, #133834 55%, #0a1f1c 100%);
+  color: #e9d5ff;
+  border-bottom: 1px solid rgba(0, 255, 157, 0.4);
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  user-select: none;
+  flex-shrink: 0;
+}
+.dw-title-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dw-ctrl-btn {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  background: #171329;
+  color: var(--dw-neon);
+  border: 1px solid var(--dw-neon);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+.dw-ctrl-btn:hover {
+  background: var(--dw-neon);
+  color: #050509;
 }
 
 /* 은은한 CRT 스캔라인 오버레이 */
@@ -47,20 +130,18 @@ body.deepweb-body {
   );
 }
 
-/* 어니언 브라우저 상단바 */
+/* 어니언 브라우저 URL 바 */
 .onion-bar {
-  position: sticky;
-  top: 0;
-  z-index: 400;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 8px 16px;
+  padding: 7px 14px;
   background: #0a0912;
   border-bottom: 2px solid var(--dw-border);
-  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+  flex-shrink: 0;
 }
 .onion-url-wrap {
   display: flex;
@@ -88,7 +169,7 @@ body.deepweb-body {
   border: 1px solid var(--dw-border);
   color: var(--dw-neon);
   padding: 4px 10px;
-  font-family: "Courier New", monospace;
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
   font-size: 12px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -139,11 +220,119 @@ body.deepweb-body {
 }
 .btn-dw:disabled { opacity: 0.42; cursor: not-allowed; }
 
-/* 메인 컨테이너 */
-.dw-container {
-  max-width: 920px;
-  margin: 22px auto;
-  padding: 0 16px;
+/* 2단 어니언 탐색기 레이아웃 */
+.dw-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 14px;
+  padding: 14px;
+  min-height: 0;
+  align-items: start;
+}
+.dw-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dw-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .dw-split { grid-template-columns: 1fr; }
+}
+
+.dw-profile-box {
+  background: var(--dw-surface);
+  border: 1px solid var(--dw-neon);
+  box-shadow: 0 0 20px rgba(0, 255, 157, 0.08);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+.dw-profile-box.hideout {
+  border-color: var(--dw-purple);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.14);
+}
+.dw-profile-box h1 {
+  font-size: 18px;
+  color: var(--dw-neon);
+  letter-spacing: 0.04em;
+}
+.dw-profile-box.hideout h1 { color: #e9d5ff; }
+.dw-profile-box p {
+  font-size: 12px;
+  color: var(--dw-muted);
+  line-height: 1.55;
+}
+.dw-stat-box {
+  width: 100%;
+  background: #07060d;
+  border: 1px solid var(--dw-border);
+  padding: 7px 10px;
+  text-align: left;
+  font-size: 11.5px;
+}
+.dw-stat-box > span {
+  display: block;
+  font-size: 10px;
+  color: var(--dw-muted);
+}
+.dw-stat-box strong { color: var(--dw-amber); }
+.dw-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+}
+.dw-nav-list .btn-dw { justify-content: center; }
+
+/* 하단 어니언 상태표시줄 (페이지 맨 아래 자연 배치) */
+.dw-taskbar {
+  position: static;
+  margin-top: auto;
+  flex-shrink: 0;
+  height: 44px;
+  background: #0a0912;
+  border-top: 2px solid var(--dw-border);
+  box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  z-index: 500;
+  font-size: 12px;
+}
+.dw-task-left, .dw-task-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dw-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 255, 157, 0.14);
+  color: var(--dw-neon);
+  border: 1px solid var(--dw-neon);
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.dw-clock {
+  padding: 3px 8px;
+  border: 1px solid var(--dw-border);
+  background: #050509;
+  color: var(--dw-neon);
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
+  font-weight: 700;
 }
 
 /* 전광판 티커 */
@@ -151,12 +340,12 @@ body.deepweb-body {
   background: #0d1f18;
   color: var(--dw-neon);
   border: 1px solid var(--dw-neon);
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
   font-weight: 800;
   font-size: 12px;
   padding: 6px 0;
   overflow: hidden;
   white-space: nowrap;
-  margin-bottom: 18px;
 }
 .retro-ticker span {
   display: inline-block;
@@ -218,7 +407,6 @@ body.deepweb-body {
   background: var(--dw-card);
   border: 1px solid var(--dw-border);
   padding: 16px;
-  margin-bottom: 14px;
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 .node-box.solved {
@@ -296,6 +484,7 @@ body.deepweb-body {
 }
 
 .log-text {
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
   font-size: 12px;
   color: var(--dw-amber);
   margin-top: 8px;
@@ -305,10 +494,9 @@ body.deepweb-body {
 /* 포털 열림 패널 */
 .portal-panel {
   text-align: center;
-  padding: 20px;
+  padding: 16px;
   background: #1a0d16;
   border: 2px solid #ef4444;
-  margin-top: 18px;
 }
 .portal-panel.ready {
   background: #091d17;
@@ -335,8 +523,7 @@ body.deepweb-body {
 .dw-panel {
   background: var(--dw-surface);
   border: 1px solid var(--dw-border);
-  padding: 18px;
-  margin-bottom: 18px;
+  padding: 16px;
 }
 .dw-panel-title {
   display: flex;
@@ -378,14 +565,14 @@ body.deepweb-body {
   background: #0a0912;
   border: 1px solid var(--dw-border);
   padding: 16px;
-  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  font-family: "Galmuri11", "Pretendard", "Malgun Gothic", sans-serif;
   font-size: 13.5px;
   line-height: 1.75;
   color: var(--dw-text);
 }
 .note-pane.active { display: block; }
 .note-pane h3 {
-  font-family: "Courier New", "Pretendard", monospace;
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
   color: #d8b4fe;
   font-size: 15px;
   margin-bottom: 8px;
@@ -433,12 +620,14 @@ body.deepweb-body {
   background: #050508;
   border: 1px solid var(--dw-neon);
   padding: 12px;
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
 }
 .dw-term-output {
   min-height: 150px;
   max-height: 240px;
   overflow-y: auto;
-  font-size: 12.5px;
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--dw-neon);
   white-space: pre-wrap;
@@ -453,13 +642,19 @@ body.deepweb-body {
   border-top: 1px dashed var(--dw-border);
   padding-top: 8px;
 }
-.dw-term-prompt { color: var(--dw-pink); font-weight: 800; font-size: 12.5px; white-space: nowrap; }
+.dw-term-prompt {
+  color: var(--dw-pink);
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+}
 .dw-term-input {
   flex: 1;
   background: transparent;
   border: none;
   color: var(--dw-neon);
-  font-family: inherit;
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
   font-size: 13px;
 }
 .dw-term-input:focus { outline: none; }
@@ -483,7 +678,7 @@ body.deepweb-body {
   gap: 10px;
 }
 .toy-card h3 { color: var(--dw-neon); font-size: 14px; }
-.toy-card p { font-size: 12px; color: var(--dw-muted); font-family: "Pretendard", sans-serif; }
+.toy-card p { font-size: 12px; color: var(--dw-muted); font-family: "Galmuri11", "Courier New", monospace; }
 
 /* 업적 요약 바 */
 .dw-ach-bar-bg {
@@ -501,9 +696,9 @@ body.deepweb-body {
 }
 .dw-ach-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 6px;
-  font-size: 11.5px;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  font-size: 11px;
 }
 .ach-slot {
   padding: 4px 8px;
@@ -526,24 +721,85 @@ body.deepweb-body {
   border: 2px outset #fff;
   box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
   z-index: 7000;
-  font-family: "Gulim", "Malgun Gothic", sans-serif;
+  font-family: "Galmuri11", "Gulim", "Malgun Gothic", sans-serif;
   font-size: 12px;
 }
 .fake-popup-bar {
   background: #000080;
   color: #fff;
-  padding: 4px 8px;
+  padding: 4px 6px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 6px;
   font-weight: bold;
 }
-.fake-popup-body { padding: 12px; text-align: center; }
+.fake-popup-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fp-close {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: #c0c0c0;
+  color: #000;
+  border: 2px solid #ffffff;
+  border-right-color: #404040;
+  border-bottom-color: #404040;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.fp-close:active {
+  border: 2px solid #404040;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  box-shadow: inset 1px 1px 0 #808080;
+}
+.fake-popup-body { padding: 14px 12px 12px; text-align: center; }
+.fp-ok {
+  background: #c0c0c0;
+  color: #000;
+  border: 2px solid #ffffff;
+  border-right-color: #404040;
+  border-bottom-color: #404040;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+  padding: 5px 16px;
+  min-width: 96px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fp-ok:hover { background: #cccccc; }
+.fp-ok:active {
+  border: 2px solid #404040;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  box-shadow: inset 1px 1px 0 #808080;
+  padding: 6px 15px 4px 17px;
+}
+.fp-ok:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
 
 /* 토스트 & 5성 플래시 & 컨페티 */
 #toast-container {
   position: fixed;
-  right: 16px;
-  top: 56px;
+  right: 18px;
+  bottom: 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -563,8 +819,8 @@ body.deepweb-body {
 }
 .toast strong { display: block; color: var(--dw-neon); margin-bottom: 2px; }
 @keyframes dwSlideIn {
-  from { transform: translateX(30px); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
 #gacha-flash {

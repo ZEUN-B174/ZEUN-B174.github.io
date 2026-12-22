@@ -12,7 +12,7 @@
     themeBtn.addEventListener("click", () => {
       const isDark = document.body.classList.toggle("dark-mode");
       localStorage.setItem(C.STORAGE_THEME, isDark ? "dark" : "light");
-      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+      themeBtn.innerHTML = isDark ? `${C.icon("sun", 13)} 라이트` : `${C.icon("moon", 13)} 다크`;
     });
   }
 
@@ -445,7 +445,7 @@
 
     elRevBtn.textContent = `⏪ 역재생: ${fx.reverse ? "ON" : "OFF"}`;
     elRevBtn.classList.toggle("active", fx.reverse);
-    elLoopBtn.textContent = `🔁 반복: ${fx.loop ? "ON" : "OFF"}`;
+    elLoopBtn.innerHTML = `${C.icon("refresh", 12)} 반복: ${fx.loop ? "ON" : "OFF"}`;
     elLoopBtn.classList.toggle("active", fx.loop);
   }
 
@@ -469,18 +469,18 @@
     elChaosPct.textContent = `${pct}%`;
 
     let label = "정상 음원 (아직 멀쩡함)";
-    if (pct >= 80) label = "💀 곡 완전 붕괴 (귀 보호 중)";
-    else if (pct >= 55) label = "🔥 심각한 음질 변이 진행 중";
-    else if (pct >= 30) label = "🌀 제법 맛있게 망가지는 중";
-    else if (pct >= 10) label = "✨ 살짝 양념 들어감";
-    elChaosLabel.textContent = label;
+    if (pct >= 80) label = `${C.icon("skull", 12)} 곡 완전 붕괴 (귀 보호 중)`;
+    else if (pct >= 55) label = `${C.icon("fire", 12)} 심각한 음질 변이 진행 중`;
+    else if (pct >= 30) label = `${C.icon("vortex", 12)} 제법 맛있게 망가지는 중`;
+    else if (pct >= 10) label = `${C.icon("sparkle", 12)} 살짝 양념 들어감`;
+    elChaosLabel.innerHTML = label;
 
     elVisWrap.classList.toggle("chaos-shake", isPlaying && pct >= 70);
     elHudStatus.textContent = `${isPlaying ? "PLAYING" : "IDLE"} · ${getEffectiveRate().toFixed(2)}x${fx.reverse ? " · REV" : ""}`;
 
     if (pct >= 80 && !mangleUnlocked) {
       mangleUnlocked = true;
-      C.unlockAchievement("mangle", "💀 자작곡의 원형을 알아볼 수 없게 파괴했습니다!");
+      C.unlockAchievement("mangle", `${C.icon("skull", 12)} 자작곡의 원형을 알아볼 수 없게 파괴했습니다!`);
     }
   }
 
@@ -597,7 +597,7 @@
       isLoading = false;
       loadFailed = true;
       updateTransportUI();
-      C.showToast("⚠️ 음원 로드 실패", "HTTP 서버/GitHub Pages에서 열거나 왼쪽 [📁 내 음원]으로 파일을 직접 넣어주세요!");
+      C.showToast(`${C.icon("warn", 12)} 음원 로드 실패`, "HTTP 서버/GitHub Pages에서 열거나 왼쪽 [내 음원]으로 파일을 직접 넣어주세요!");
     }
   }
 
@@ -624,13 +624,13 @@
       isLoading = false;
       loadFailed = false;
       updateTransportUI();
-      C.showToast("📁 커스텀 음원 로드 완료", `${file.name} — 풀 Web Audio DSP 활성화!`);
+      C.showToast(`${C.icon("folder", 12)} 커스텀 음원 로드 완료`, `${file.name} — 풀 Web Audio DSP 활성화!`);
       startSourceAt(0);
     } catch {
       isLoading = false;
       loadFailed = true;
       updateTransportUI();
-      C.showToast("⚠️ 파일 로드 실패", "지원되는 오디오 파일(MP3/WAV/OGG 등)인지 확인해 주세요.");
+      C.showToast(`${C.icon("warn", 12)} 파일 로드 실패`, "지원되는 오디오 파일(MP3/WAV/OGG 등)인지 확인해 주세요.");
     }
   }
 
@@ -780,10 +780,10 @@
         filterFreq: 320 + Math.floor(Math.random() * 4800),
         reverse: Math.random() > 0.45
       };
-      C.showToast("💀 곡 완전 붕괴!", "모든 DSP 파라미터가 폭주했습니다. (안전 리미터 작동 중)");
+      C.showToast(`${C.icon("skull", 12)} 곡 완전 붕괴!`, "모든 DSP 파라미터가 폭주했습니다. (안전 리미터 작동 중)");
       if (!mangleUnlocked) {
         mangleUnlocked = true;
-        C.unlockAchievement("mangle", "💀 곡 완전 붕괴 버튼을 눌러버렸습니다!");
+        C.unlockAchievement("mangle", `${C.icon("skull", 12)} 곡 완전 붕괴 버튼을 눌러버렸습니다!`);
       }
     } else {
       target = PRESETS[name] || PRESETS.normal;

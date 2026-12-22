@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>zeun://b174.onion/gate — DEEP WEB</title>
+  <title>b174.onion/gate — ZEUN Onion Browser</title>
   <link rel="icon" href="../assets/img/avatar.png" />
   <link rel="stylesheet" href="../css/deepweb.css" />
 </head>
@@ -12,89 +12,119 @@
   <div class="crt-overlay" aria-hidden="true"></div>
   <div id="toast-container"></div>
 
-  <!-- 어니언 브라우저 상단바 -->
-  <header class="onion-bar">
-    <div class="onion-url-wrap">
-      <span class="onion-badge">ONION</span>
-      <div class="onion-url">zeun://b174.onion/gate</div>
-    </div>
-    <div class="onion-actions">
-      <a class="btn-dw" href="../index.html">☀️ 표면 웹으로 탈출</a>
-    </div>
-  </header>
-
-  <main class="dw-container">
-    <div class="retro-ticker">
-      <span>★ [DEEP WEB NODE: B174] 표면 웹 너머에 도착했습니다 ★ 보안 노드 3개를 해제하면 제언의 비밀 아지트가 열립니다 ★ (혹시 F12 콘솔을 열어보셨나요?) ★</span>
+  <div id="dw-shell">
+    <!-- 어니언 브라우저 타이틀바 -->
+    <div class="dw-titlebar">
+      <span class="dw-title-left"><span data-icon="onion" data-size="14"></span> ZEUN Onion Browser — zeun://b174.onion/gate</span>
+      <a class="dw-ctrl-btn" href="../index.html" title="표면 웹으로 탈출">✕</a>
     </div>
 
-    <section class="dw-hero">
-      <h1>🕸️ B174.ONION — FIREWALL GATE</h1>
-      <p>표면 웹의 평범한 화면 뒤에는 이런 곳이 숨어 있었습니다.<br />보안 노드 3개를 돌파하고 제언의 비밀 아지트로 입장하세요.</p>
-      <div style="font-size:12px; color:var(--dw-amber); margin-top:8px;">
-        현재 경유 중인 탐사자: <strong id="fake-visitor-num">174</strong>명
+    <!-- URL 바 -->
+    <header class="onion-bar">
+      <div class="onion-url-wrap">
+        <span class="onion-badge">ONION</span>
+        <div class="onion-url">zeun://b174.onion/gate</div>
       </div>
-      <div class="route-hops">
-        <span class="hop-pill">SURFACE</span>
-        <span class="hop-pill">→ PROXY_0302</span>
-        <span class="hop-pill">→ IMAGINARY_SEA</span>
-        <span class="hop-pill active">→ B174.ONION/GATE</span>
+      <div class="onion-actions">
+        <button type="button" class="btn-dw" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
+        <a class="btn-dw" href="../index.html"><span data-icon="sun" data-size="13"></span> 표면 웹으로 탈출</a>
       </div>
-    </section>
+    </header>
 
-    <!-- NODE 01: 암호화된 블랙월 -->
-    <section class="node-box" id="box-1">
-      <div class="node-title">
-        <strong>[NODE 01] 암호화된 블랙월</strong>
-        <span id="status-1">🔒 잠김</span>
-      </div>
-      <div id="secret-wall">
-        <div id="hidden-clue">스캔된 패킷 메모: "제언 깃허브 뒤 숫자... 접근 키는 B174 다..."</div>
-        <div id="flashlight-beam"></div>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        <button type="button" class="btn-dw" id="toggle-light-btn">🔦 패킷 스캐너 켜기</button>
-        <input type="text" id="code-input" class="dw-input" placeholder="접근 키 입력" />
-        <button type="button" class="btn-dw primary" id="code-submit-btn">인증</button>
-      </div>
-      <div class="log-text" id="log-1"></div>
-    </section>
+    <!-- 2단 어니언 레이아웃 -->
+    <div class="dw-split">
+      <!-- 좌측 사이드바: 노드 상태 + 포털 제어 -->
+      <aside class="dw-left">
+        <section class="dw-profile-box">
+          <span data-icon="onion" data-size="38"></span>
+          <h1>B174.ONION</h1>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
+            <span class="hop-pill active">FIREWALL GATE</span>
+          </div>
+          <p>표면 웹 너머에 숨겨진 노드입니다. 보안 노드 3개를 돌파하면 비밀 아지트가 열립니다.</p>
+          <div class="dw-stat-box">
+            <span>ACTIVE EXPLORERS</span>
+            <strong><span id="fake-visitor-num">174</span>명 경유 중</strong>
+          </div>
+          <div class="route-hops" style="margin-top:4px;">
+            <span class="hop-pill">SURFACE</span>
+            <span class="hop-pill">→ PROXY_0302</span>
+            <span class="hop-pill">→ IMAGINARY_SEA</span>
+            <span class="hop-pill active">→ B174.ONION</span>
+          </div>
+        </section>
 
-    <!-- NODE 02: 도망치는 세션 토큰 -->
-    <section class="node-box" id="box-2">
-      <div class="node-title">
-        <strong>[NODE 02] 도망치는 세션 토큰</strong>
-        <span id="status-2">🔒 잠김</span>
-      </div>
-      <div id="key-arena">
-        <button type="button" class="btn-dw primary" id="runaway-key">🔑 세션 키</button>
-      </div>
-      <div class="log-text" id="log-2">저 세션 키를 잡아야 합니다. (키보드 Tab + Enter 는... 반칙인데)</div>
-    </section>
+        <!-- 포털 열림 제어판 (좌측 상시 표시) -->
+        <section class="portal-panel" id="exit-panel">
+          <div id="exit-progress" style="font-weight:800; font-size:12.5px; margin-bottom:10px;">해제된 보안 노드: 0 / 3</div>
+          <button type="button" class="btn-dw primary" id="exit-door-btn" disabled style="width:100%; justify-content:center; padding:9px 12px;">
+            <span data-icon="lock" data-size="12"></span> 아지트 포털이 잠겨 있습니다
+          </button>
+        </section>
+      </aside>
 
-    <!-- NODE 03: 128-bit 철벽 방화벽 & 별 수호자 -->
-    <section class="node-box" id="box-3">
-      <div class="node-title">
-        <strong>[NODE 03] 128-bit 철벽 방화벽 & ⭐ 별 수호자</strong>
-        <span id="status-3">🔒 잠김</span>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="btn-dw" id="knock-safe-btn">🔨 방화벽 핑 때리기</button>
-        <button type="button" class="btn-dw accent" id="feed-star-btn" disabled>⭐ 별 수호자에게 눅눅한 감자칩 먹이기</button>
-      </div>
-      <div class="log-text" id="log-3"></div>
-    </section>
+      <!-- 우측 메인: 전광판 + 보안 노드 3종 -->
+      <main class="dw-right">
+        <div class="retro-ticker">
+          <span>★ [DEEP WEB NODE: B174] 표면 웹 너머에 도착했습니다 ★ 보안 노드 3개를 해제하면 제언의 비밀 아지트가 열립니다 ★ (혹시 F12 콘솔을 열어보셨나요?) ★</span>
+        </div>
 
-    <!-- 포털 열림 -->
-    <section class="portal-panel" id="exit-panel">
-      <div id="exit-progress" style="font-weight:800; margin-bottom:10px;">해제된 보안 노드: 0 / 3</div>
-      <button type="button" class="btn-dw primary" id="exit-door-btn" disabled style="font-size:14px; padding:10px 20px;">
-        🔒 아지트 포털이 잠겨 있습니다
-      </button>
-    </section>
+        <!-- NODE 01: 암호화된 블랙월 -->
+        <section class="node-box" id="box-1">
+          <div class="node-title">
+            <strong style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="terminal" data-size="14"></span> [NODE 01] 암호화된 블랙월</strong>
+            <span id="status-1" style="display:inline-flex; align-items:center; gap:4px;"><span data-icon="lock" data-size="12"></span> 잠김</span>
+          </div>
+          <div id="secret-wall">
+            <div id="hidden-clue">스캔된 패킷 메모: "제언 깃허브 뒤 숫자... 접근 키는 B174 다..."</div>
+            <div id="flashlight-beam"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button type="button" class="btn-dw" id="toggle-light-btn"><span data-icon="sparkle" data-size="12"></span> 패킷 스캐너 켜기</button>
+            <input type="text" id="code-input" class="dw-input" placeholder="접근 키 입력" />
+            <button type="button" class="btn-dw primary" id="code-submit-btn">인증</button>
+          </div>
+          <div class="log-text" id="log-1"></div>
+        </section>
 
-    <button type="button" class="emergency-exit" id="emergency-exit-btn">(비상 연결 종료: 그냥 표면 웹으로 돌아가기)</button>
-  </main>
+        <!-- NODE 02: 도망치는 세션 토큰 -->
+        <section class="node-box" id="box-2">
+          <div class="node-title">
+            <strong style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="code" data-size="14"></span> [NODE 02] 도망치는 세션 토큰</strong>
+            <span id="status-2" style="display:inline-flex; align-items:center; gap:4px;"><span data-icon="lock" data-size="12"></span> 잠김</span>
+          </div>
+          <div id="key-arena">
+            <button type="button" class="btn-dw primary" id="runaway-key"><span data-icon="unlock" data-size="12"></span> 세션 키</button>
+          </div>
+          <div class="log-text" id="log-2">저 세션 키를 잡아야 합니다. (키보드 Tab + Enter 는... 반칙인데)</div>
+        </section>
+
+        <!-- NODE 03: 128-bit 철벽 방화벽 & 별 수호자 -->
+        <section class="node-box" id="box-3">
+          <div class="node-title">
+            <strong style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="sparkle" data-size="14"></span> [NODE 03] 128-bit 철벽 방화벽 &amp; 별 수호자</strong>
+            <span id="status-3" style="display:inline-flex; align-items:center; gap:4px;"><span data-icon="lock" data-size="12"></span> 잠김</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn-dw" id="knock-safe-btn"><span data-icon="terminal" data-size="12"></span> 방화벽 핑 때리기</button>
+            <button type="button" class="btn-dw accent" id="feed-star-btn" disabled><span data-icon="sparkle" data-size="12"></span> 별 수호자에게 눅눅한 감자칩 먹이기</button>
+          </div>
+          <div class="log-text" id="log-3"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 하단 상태표시줄 -->
+    <footer class="dw-taskbar">
+      <div class="dw-task-left">
+        <span class="dw-status-pill"><span data-icon="onion" data-size="12"></span> DEEP WEB · GATE</span>
+        <span style="color:var(--dw-muted); font-size:11.5px;">/deepweb/index.html</span>
+      </div>
+      <div class="dw-task-right">
+        <div class="dw-clock" id="task-clock">00:00:00</div>
+      </div>
+    </footer>
+  </div>
 
   <script src="../js/common.js"></script>
   <script src="../js/deepweb.js" data-page="gate"></script>

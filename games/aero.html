@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frutiger Aero 2008 | ZEUN_OS</title>
+  <title>Frutiger Aero 2008 | ZEUN Web</title>
   <link rel="icon" href="../assets/img/avatar.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" />
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     /* =========================================
@@ -58,7 +59,7 @@
     }
 
     body.aero-page {
-      font-family: "Segoe UI", "Pretendard", "Malgun Gothic", sans-serif;
+      font-family: "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
       background: var(--bg-sky);
       background-image: var(--bg-sky);
       background-attachment: fixed;
@@ -74,7 +75,7 @@
       position: relative;
       z-index: 2;
       background: transparent;
-      padding-bottom: 58px;
+      padding-bottom: 0;
     }
     .win-titlebar {
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 2px 10px rgba(0, 60, 120, 0.22);
@@ -258,8 +259,38 @@
     }
     .jelly-btn.active { box-shadow: 0 0 0 2px #fff, 0 0 14px #7be8ff; }
 
+    /* Vista 사이드바 가젯 2단 대시보드 */
+    .aero-dashboard {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(245px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .aero-tank-panel {
+      display: flex;
+      flex-direction: column;
+    }
+    .aero-gadgets {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .aero-orb-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @media (max-width: 1020px) {
+      .aero-dashboard { grid-template-columns: 1fr; }
+    }
+
     /* 유리 어항 캔버스 */
     .aquarium-frame {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
       border-radius: 12px;
       border: 2px solid rgba(255, 255, 255, 0.85);
       overflow: hidden;
@@ -267,10 +298,12 @@
       background: linear-gradient(180deg, #7be8ff 0%, #1cb5e0 45%, #006994 100%);
       position: relative;
       margin-bottom: 12px;
+      min-height: 360px;
     }
     #aquarium-canvas {
       width: 100%;
-      height: 310px;
+      height: 400px;
+      flex: 1;
       display: block;
       cursor: pointer;
     }
@@ -374,7 +407,7 @@
   <div id="surface-view">
     <!-- 상단 타이틀바 -->
     <div class="win-titlebar">
-      <span>🫧 AERO_2008.exe — C:\Users\ZEUN-B174\WebGames\aero.html</span>
+      <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="bubble" data-size="14"></span> Frutiger Aero 2008 — ZEUN Web Browser</span>
       <div class="win-controls">
         <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
@@ -383,19 +416,19 @@
     <!-- 메뉴바 -->
     <div class="win-menubar">
       <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-        <button class="jelly-btn glass theme-btn active" data-theme="">🌤️ 하늘&초원</button>
-        <button class="jelly-btn glass theme-btn" data-theme="theme-aqua">🌊 딥 아쿠아</button>
-        <button class="jelly-btn glass theme-btn" data-theme="theme-eco">🌿 에코 그린</button>
-        <button class="jelly-btn glass theme-btn" data-theme="theme-aurora">🌌 오로라</button>
+        <button class="jelly-btn glass theme-btn active" data-theme=""><span data-icon="sun" data-size="13"></span> 하늘&amp;초원</button>
+        <button class="jelly-btn glass theme-btn" data-theme="theme-aqua"><span data-icon="wave" data-size="13"></span> 딥 아쿠아</button>
+        <button class="jelly-btn glass theme-btn" data-theme="theme-eco"><span data-icon="leaf" data-size="13"></span> 에코 그린</button>
+        <button class="jelly-btn glass theme-btn" data-theme="theme-aurora"><span data-icon="planet" data-size="13"></span> 오로라</button>
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
-        <button class="jelly-btn green" id="sound-toggle-btn">🔊 효과음: ON</button>
+        <button class="jelly-btn green" id="sound-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음: ON</button>
       </div>
     </div>
 
     <!-- 주소창 -->
     <div class="win-addressbar">
-      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
       <input type="text" class="address-input" value="https://zeun-b174.github.io/games/aero.html" readonly />
     </div>
 
@@ -405,7 +438,7 @@
       <!-- 좌측 사이드바 -->
       <aside class="explorer-left">
         <section class="win-inset profile-box">
-          <div style="font-size:38px; margin-bottom:4px;">🫧</div>
+          <div style="margin-bottom:6px;"><span data-icon="bubble" data-size="38"></span></div>
           <div class="name-row"><h1>FRUTIGER AERO</h1></div>
           <div class="name-row" style="margin-bottom:8px;">
             <span class="pixel-tag">WEB_GAME 03</span>
@@ -421,76 +454,95 @@
         </section>
 
         <nav class="win-inset" style="flex:1;">
-          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="bookmark" data-size="12"></span> BOOKMARKS</span></div>
           <ul class="folder-tree" id="folder-tree"></ul>
         </nav>
       </aside>
 
-      <!-- 우측 메인 패널 -->
+      <!-- 우측 메인 패널: Vista 가젯 2단 대시보드 -->
       <main class="explorer-right">
-
-        <!-- 유리 어항 시뮬레이터 -->
-        <section class="win-inset">
-          <div class="pane-section-title">
-            <span>🐠 Desktop Aqua Glass Aquarium — live_tank.aero</span>
-            <span>🫧 터뜨린 비눗방울: <strong id="pop-count">0</strong>개</span>
-          </div>
-          <div class="aquarium-frame">
-            <div class="aquarium-hint">💡 어항 안을 클릭하면 그 위치에 먹이가 떨어집니다!</div>
-            <canvas id="aquarium-canvas" width="740" height="310"></canvas>
-          </div>
-
-          <div class="controls-wrap">
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button class="jelly-btn green" id="feed-btn">🍤 먹이 뿌리기</button>
-              <button class="jelly-btn" id="add-fish-btn">🐠 열대어 추가 (<span id="fish-count">5</span>)</button>
-              <button class="jelly-btn glass" id="air-btn">🫧 기포기: ON</button>
-              <button class="jelly-btn glass" id="spawn-bubbles-btn">✨ 방울 대방출</button>
+        <div class="aero-dashboard">
+          <!-- 좌측: 유리 어항 시뮬레이터 -->
+          <section class="win-inset aero-tank-panel">
+            <div class="pane-section-title">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="fish" data-size="13"></span> Desktop Aqua Glass Aquarium — live_tank.aero</span>
+              <span style="display:inline-flex; align-items:center; gap:4px;"><span data-icon="bubble" data-size="13"></span> 터뜨린 비눗방울: <strong id="pop-count">0</strong>개</span>
             </div>
-            <span style="font-size:12px; color:var(--text-sub); font-weight:600;">화면에 뜨는 비눗방울도 눌러서 터뜨려 보세요!</span>
-          </div>
-        </section>
+            <div class="aquarium-frame">
+              <div class="aquarium-hint"><span data-icon="bulb" data-size="12"></span> 어항 안을 클릭하면 그 위치에 먹이가 떨어집니다!</div>
+              <canvas id="aquarium-canvas" width="740" height="400"></canvas>
+            </div>
 
-        <!-- 하단 2열: 유리 시계 + 미래 오브 -->
-        <div class="bottom-split">
-          <section class="win-inset">
-            <div class="pane-section-title"><span>🕰️ Aero Glass Clock</span></div>
-            <div class="clock-wrap">
-              <div class="aero-clock">
-                <div class="clock-hand hand-hour" id="hand-hour"></div>
-                <div class="clock-hand hand-min" id="hand-min"></div>
-                <div class="clock-hand hand-sec" id="hand-sec"></div>
-                <div class="clock-dot"></div>
+            <div class="controls-wrap">
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button class="jelly-btn green" id="feed-btn"><span data-icon="chip" data-size="13"></span> 먹이 뿌리기</button>
+                <button class="jelly-btn" id="add-fish-btn"><span data-icon="fish" data-size="13"></span> 열대어 추가 (<span id="fish-count">5</span>)</button>
+                <button class="jelly-btn glass" id="air-btn"><span data-icon="bubble" data-size="13"></span> 기포기: ON</button>
+                <button class="jelly-btn glass" id="spawn-bubbles-btn"><span data-icon="sparkle" data-size="13"></span> 방울 대방출</button>
               </div>
-              <div id="digital-date" style="font-size:12px; font-weight:700; color:var(--text-sub);">2008년 감성 동기화 중...</div>
+              <span style="font-size:12px; color:var(--text-sub); font-weight:600;">화면에 뜨는 비눗방울도 눌러서 터뜨려 보세요!</span>
             </div>
           </section>
 
-          <section class="win-inset">
-            <div class="pane-section-title"><span>🔮 Future Vision Orb</span></div>
-            <div class="orb-stage">
-              <button class="aqua-orb" id="future-orb" title="클릭해 보세요!">🌍</button>
-              <div class="orb-quote" id="orb-quote">
-                구슬을 클릭하면 2008년에 상상했던 맑고 투명한 미래 메시지가 재생됩니다.
+          <!-- 우측: 유리 시계 + 미래 오브 세로 스택 -->
+          <div class="aero-gadgets">
+            <section class="win-inset">
+              <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="clock" data-size="13"></span> Aero Glass Clock</span></div>
+              <div class="clock-wrap">
+                <div class="aero-clock">
+                  <div class="clock-hand hand-hour" id="hand-hour"></div>
+                  <div class="clock-hand hand-min" id="hand-min"></div>
+                  <div class="clock-hand hand-sec" id="hand-sec"></div>
+                  <div class="clock-dot"></div>
+                </div>
+                <div id="digital-date" style="font-size:12px; font-weight:700; color:var(--text-sub);">2008년 감성 동기화 중...</div>
               </div>
-            </div>
-          </section>
+            </section>
+
+            <section class="win-inset aero-orb-panel">
+              <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="orb" data-size="13"></span> Future Vision Orb</span></div>
+              <div class="orb-stage" style="margin:auto 0;">
+                <button class="aqua-orb" id="future-orb" title="클릭해 보세요!" aria-label="Future Vision Orb">
+                  <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="aeroGlobeBg" cx="35%" cy="28%" r="72%">
+                        <stop offset="0%" stop-color="#e8ffff" />
+                        <stop offset="45%" stop-color="#22c7ff" />
+                        <stop offset="100%" stop-color="#0052a3" />
+                      </radialGradient>
+                      <linearGradient id="aeroLand" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#caff8a" />
+                        <stop offset="100%" stop-color="#19b83d" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="27" fill="url(#aeroGlobeBg)" stroke="rgba(255,255,255,0.85)" stroke-width="2" />
+                    <path d="M16 26c4-6 10-7 13-3 3 3-1 9 2 12 3 3 1 9-4 10-5 1-8-4-11-8-2-3-2-8 0-11z" fill="url(#aeroLand)" opacity="0.92" />
+                    <path d="M36 16c5-2 12 2 13 8 1 4-2 8-5 9-4 1-6-3-8-6-2-4-4-9 0-11z" fill="url(#aeroLand)" opacity="0.88" />
+                    <path d="M40 37c4-1 8 2 8 6 0 4-3 7-7 7-3 0-5-3-5-6 0-3 1-6 4-7z" fill="url(#aeroLand)" opacity="0.85" />
+                    <ellipse cx="24" cy="18" rx="12" ry="6" fill="rgba(255,255,255,0.58)" transform="rotate(-18 24 18)" />
+                  </svg>
+                </button>
+                <div class="orb-quote" id="orb-quote">
+                  구슬을 클릭하면 2008년에 상상했던 맑고 투명한 미래 메시지가 재생됩니다.
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
-
       </main>
     </div>
-  </div>
 
-  <!-- 하단 에어로 글래스 작업표시줄 -->
-  <footer class="taskbar">
-    <div class="task-left">
-      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
-      <span class="mono" style="color:#fff; text-shadow:0 1px 2px rgba(0,40,80,0.75); font-weight:700;">WEB_GAMES / AERO_2008.exe</span>
-    </div>
-    <div class="task-right">
-      <div class="task-clock" id="task-clock">00:00:00</div>
-    </div>
-  </footer>
+    <!-- 하단 에어로 글래스 작업표시줄 -->
+    <footer class="taskbar">
+      <div class="task-left">
+        <a class="btn-retro primary" href="../index.html"><span data-icon="home" data-size="12"></span> ZEUN Web</a>
+        <span class="mono" style="color:#fff; text-shadow:0 1px 2px rgba(0,40,80,0.75); font-weight:700;">/games/aero.html</span>
+      </div>
+      <div class="task-right">
+        <div class="task-clock" id="task-clock">00:00:00</div>
+      </div>
+    </footer>
+  </div>
 
   <script src="../js/common.js"></script>
   <script>
@@ -498,8 +550,12 @@
     /* =========================================
        1. Web Audio API — 맑은 아쿠아 효과음 합성기
        ========================================= */
-    let soundOn = true;
+    let soundOn = window.ZeunCommon.isSfxEnabled();
     let audioCtx = null;
+    const aeroSoundBtn = document.getElementById("sound-toggle-btn");
+    aeroSoundBtn.innerHTML = soundOn
+      ? `${window.ZeunCommon.icon("speaker", 13)} 효과음: ON`
+      : `${window.ZeunCommon.icon("mute", 13)} 효과음: OFF`;
 
     function getAudioCtx() {
       if (!audioCtx) {
@@ -546,9 +602,12 @@
       });
     }
 
-    document.getElementById("sound-toggle-btn").addEventListener("click", (e) => {
+    aeroSoundBtn.addEventListener("click", (e) => {
       soundOn = !soundOn;
-      e.target.textContent = soundOn ? "🔊 효과음: ON" : "🔇 효과음: OFF";
+      window.ZeunCommon.setSfxEnabled(soundOn);
+      e.currentTarget.innerHTML = soundOn
+        ? `${window.ZeunCommon.icon("speaker", 13)} 효과음: ON`
+        : `${window.ZeunCommon.icon("mute", 13)} 효과음: OFF`;
       if (soundOn) playBloop(480, 920);
     });
 
@@ -630,15 +689,16 @@
        4. 2008년 미래 오브
        ========================================= */
     const orbQuotes = [
-      "✨ \"2026년엔 모든 컴퓨터가 투명 유리판으로 되어 있을 거야!\"",
-      "🫧 \"플랫 디자인이 뭐죠? 버튼엔 무조건 반짝이는 젤리 광택이 들어가야 합니다.\"",
-      "🐠 \"모니터 속 열대어가 오늘도 당신의 평온한 웹 서핑을 응원합니다.\"",
-      "🌿 \"자연과 기술의 조화 — 초록 언덕과 파란 하늘, 그리고 유리 UI.\"",
-      "⚔️ \"잠깐, 방금 옆방에서 이집트 블랙 메탈 소리가 들린 것 같은데요...?\""
+      { icon: "sparkle", text: "\"2026년엔 모든 컴퓨터가 투명 유리판으로 되어 있을 거야!\"" },
+      { icon: "bubble", text: "\"플랫 디자인이 뭐죠? 버튼엔 무조건 반짝이는 젤리 광택이 들어가야 합니다.\"" },
+      { icon: "fish", text: "\"모니터 속 열대어가 오늘도 당신의 평온한 웹 서핑을 응원합니다.\"" },
+      { icon: "leaf", text: "\"자연과 기술의 조화 — 초록 언덕과 파란 하늘, 그리고 유리 UI.\"" },
+      { icon: "sword", text: "\"잠깐, 방금 옆방에서 이집트 블랙 메탈 소리가 들린 것 같은데요...?\"" }
     ];
     let orbIdx = 0;
     document.getElementById("future-orb").addEventListener("click", () => {
-      document.getElementById("orb-quote").textContent = orbQuotes[orbIdx % orbQuotes.length];
+      const q = orbQuotes[orbIdx % orbQuotes.length];
+      document.getElementById("orb-quote").innerHTML = `${window.ZeunCommon.icon(q.icon, 13)} ${q.text}`;
       orbIdx++;
       playAeroChord();
     });
@@ -677,6 +737,21 @@
       document.getElementById("fish-count").textContent = fishes.length;
     }
 
+    function resizeAquarium() {
+      const nextW = Math.max(300, Math.round(canvas.clientWidth || 740));
+      const nextH = Math.max(300, Math.round(canvas.clientHeight || 400));
+      if (canvas.width === nextW && canvas.height === nextH) return;
+      canvas.width = nextW;
+      canvas.height = nextH;
+      fishes.forEach((f) => {
+        f.x = Math.max(30, Math.min(canvas.width - 30, f.x));
+        f.y = Math.max(30, Math.min(canvas.height - 45, f.y));
+      });
+    }
+
+    resizeAquarium();
+    window.addEventListener("resize", resizeAquarium);
+
     for (let i = 0; i < 5; i++) addFish();
 
     function dropFood(x, y) {
@@ -709,7 +784,9 @@
 
     document.getElementById("air-btn").addEventListener("click", (e) => {
       airOn = !airOn;
-      e.target.textContent = airOn ? "🫧 기포기: ON" : "🫧 기포기: OFF";
+      e.currentTarget.innerHTML = airOn
+        ? `${window.ZeunCommon.icon("bubble", 13)} 기포기: ON`
+        : `${window.ZeunCommon.icon("bubble", 13)} 기포기: OFF`;
       playBloop(500, airOn ? 840 : 340, 0.1);
     });
 
@@ -753,7 +830,7 @@
       ctx.closePath();
       ctx.fill();
 
-      [70, 110, 620, 660].forEach((px, idx) => {
+      [0.10, 0.16, 0.84, 0.90].map((r) => Math.round(canvas.width * r)).forEach((px, idx) => {
         ctx.strokeStyle = idx % 2 === 0 ? "#22c55e" : "#4ade80";
         ctx.lineWidth = 6;
         ctx.lineCap = "round";

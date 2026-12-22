@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>자작곡 고문실 (ZEUN_MANGLE) | ZEUN_OS</title>
+  <title>자작곡 고문실 | ZEUN Web</title>
   <link rel="icon" href="../assets/img/avatar.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" />
   <link rel="stylesheet" href="../css/style.css" />
   <style>
     /* =========================================
@@ -29,6 +30,14 @@
     body {
       background-color: var(--desk-bg);
       color: var(--text);
+    }
+
+    .profile-box h1,
+    .vis-hud-badge,
+    #chaos-pct,
+    .dsp-val,
+    .pane-section-title {
+      font-family: "Orbitron", "Galmuri11", monospace;
     }
 
     .win-titlebar {
@@ -452,7 +461,7 @@
   <div id="surface-view">
     <!-- 상단 타이틀바 -->
     <div class="win-titlebar">
-      <span>🎛️ ZEUN_MANGLE.exe — C:\Users\ZEUN-B174\WebGames\mangle.html</span>
+      <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="mixer" data-size="14"></span> 자작곡 고문실 — ZEUN Web Browser</span>
       <div class="win-controls">
         <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
@@ -460,7 +469,7 @@
 
     <!-- 메뉴바 -->
     <div class="win-menubar">
-      <div class="mono" style="color:#00f5d4;"><strong>WEB_GAMES</strong> · ZEUN_MANGLE</div>
+      <div class="mono" style="color:#00f5d4;"><strong>WEB_GAMES</strong> · /games/mangle</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
         <span class="pixel-tag" style="border-color:#00f5d4; color:#00f5d4;">DSP · 48kHz</span>
       </div>
@@ -468,7 +477,7 @@
 
     <!-- 주소창 -->
     <div class="win-addressbar">
-      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
       <input type="text" class="address-input" value="https://zeun-b174.github.io/games/mangle.html" readonly />
     </div>
 
@@ -478,7 +487,7 @@
       <!-- 좌측 사이드바 -->
       <aside class="explorer-left">
         <section class="win-inset profile-box">
-          <div style="font-size:38px; margin-bottom:4px;">🎛️</div>
+          <div style="margin-bottom:6px;"><span data-icon="mixer" data-size="38"></span></div>
           <div class="name-row"><h1>자작곡 고문실</h1></div>
           <div class="name-row" style="margin-bottom:8px;">
             <span class="pixel-tag">WEB_GAME 05</span>
@@ -501,20 +510,20 @@
 
         <!-- 트랙 선택 -->
         <section class="win-inset">
-          <div class="pane-section-title"><span>🎵 TRACK_SELECT</span></div>
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> TRACK_SELECT</span></div>
           <div class="track-list">
             <button type="button" class="btn-retro track-btn current" data-track="0">01. Harlot in Phantasmagoria_v4</button>
             <button type="button" class="btn-retro track-btn" data-track="1">02. KILL YOURSELF_v3low</button>
           </div>
           <label class="drop-zone" id="drop-zone" for="custom-file-input">
-            📁 내 음원(MP3/WAV)을 여기로 드롭하거나 클릭해서 고문하기
+            <span data-icon="folder" data-size="13"></span> 내 음원(MP3/WAV)을 여기로 드롭하거나 클릭해서 고문하기
             <input type="file" id="custom-file-input" accept="audio/*" hidden />
           </label>
         </section>
 
         <!-- 디렉토리 -->
         <nav class="win-inset" style="flex:1;">
-          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="bookmark" data-size="12"></span> BOOKMARKS</span></div>
           <ul class="folder-tree" id="folder-tree"></ul>
         </nav>
       </aside>
@@ -525,7 +534,7 @@
         <!-- 파형 비주얼라이저 + 트랜스포트 -->
         <section class="win-inset">
           <div class="pane-section-title">
-            <span>📈 OSCILLOSCOPE & TRANSPORT</span>
+            <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="mixer" data-size="12"></span> OSCILLOSCOPE &amp; TRANSPORT</span>
             <span id="engine-mode-label">ENGINE: READY</span>
           </div>
 
@@ -547,10 +556,10 @@
             <button type="button" class="btn-retro primary" id="play-btn">▶ 재생</button>
             <button type="button" class="btn-retro" id="stop-btn">⏹ 정지</button>
             <button type="button" class="btn-retro" id="reverse-btn">⏪ 역재생: OFF</button>
-            <button type="button" class="btn-retro active" id="loop-btn">🔁 반복: ON</button>
-            <button type="button" class="btn-retro" id="jump-btn">🎲 랜덤 점프</button>
+            <button type="button" class="btn-retro active" id="loop-btn"><span data-icon="refresh" data-size="12"></span> 반복: ON</button>
+            <button type="button" class="btn-retro" id="jump-btn"><span data-icon="dice" data-size="12"></span> 랜덤 점프</button>
             <div class="vol-group">
-              <span>🔊</span>
+              <span data-icon="speaker" data-size="14"></span>
               <input type="range" id="vol-slider" min="0" max="1" step="0.01" value="0.6" />
               <span class="mono" id="vol-label">60%</span>
             </div>
@@ -563,27 +572,27 @@
           <div class="dj-left">
             <section class="win-inset">
               <div class="pane-section-title">
-                <span>🎹 LIVE_GLITCH_PADS</span>
+                <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="gamepad" data-size="12"></span> LIVE_GLITCH_PADS</span>
                 <span>HOLD</span>
               </div>
               <div class="pad-grid">
-                <button type="button" class="glitch-pad" id="pad-stutter">🔁 다다다 스터터<span>현재 구간 반복</span></button>
-                <button type="button" class="glitch-pad" id="pad-tapestop">📼 테이프 정지<span>재생 속도 급감속</span></button>
-                <button type="button" class="glitch-pad" id="pad-pitchup">📈 급발진 피치업<span>속도/피치 ×1.6</span></button>
-                <button type="button" class="glitch-pad" id="pad-overdrive">💥 귀테러 부스트<span>디스토션+크러셔 극한</span></button>
+                <button type="button" class="glitch-pad" id="pad-stutter"><span data-icon="refresh" data-size="13"></span> 다다다 스터터<span>현재 구간 반복</span></button>
+                <button type="button" class="glitch-pad" id="pad-tapestop"><span data-icon="tape" data-size="13"></span> 테이프 정지<span>재생 속도 급감속</span></button>
+                <button type="button" class="glitch-pad" id="pad-pitchup"><span data-icon="bolt" data-size="13"></span> 급발진 피치업<span>속도/피치 ×1.6</span></button>
+                <button type="button" class="glitch-pad" id="pad-overdrive"><span data-icon="boom" data-size="13"></span> 귀테러 부스트<span>디스토션+크러셔 극한</span></button>
               </div>
             </section>
 
             <section class="win-inset">
-              <div class="pane-section-title"><span>⚡ MEME_PRESETS.cfg</span></div>
+              <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="sparkle" data-size="12"></span> MEME_PRESETS.cfg</span></div>
               <div class="preset-grid">
-                <button type="button" class="btn-retro preset-btn" data-preset="normal">✨ 원곡 (초기화)</button>
-                <button type="button" class="btn-retro preset-btn" data-preset="vapor">🌙 새벽 3시 Slowed</button>
-                <button type="button" class="btn-retro preset-btn" data-preset="nightcore">⚡ 2009 나이트코어</button>
-                <button type="button" class="btn-retro preset-btn" data-preset="bathroom">🚿 옆방 화장실 음질</button>
-                <button type="button" class="btn-retro preset-btn" data-preset="phone">☎️ 90년대 전화기</button>
-                <button type="button" class="btn-retro preset-btn" data-preset="8d">🌀 8D 뇌세척</button>
-                <button type="button" class="btn-retro preset-btn chaos-btn" data-preset="chaos">💀 곡 완전 붕괴 (랜덤!)</button>
+                <button type="button" class="btn-retro preset-btn" data-preset="normal"><span data-icon="sparkle" data-size="12"></span> 원곡 (초기화)</button>
+                <button type="button" class="btn-retro preset-btn" data-preset="vapor"><span data-icon="moon" data-size="12"></span> 새벽 3시 Slowed</button>
+                <button type="button" class="btn-retro preset-btn" data-preset="nightcore"><span data-icon="bolt" data-size="12"></span> 2009 나이트코어</button>
+                <button type="button" class="btn-retro preset-btn" data-preset="bathroom"><span data-icon="wave" data-size="12"></span> 옆방 화장실 음질</button>
+                <button type="button" class="btn-retro preset-btn" data-preset="phone"><span data-icon="phone" data-size="12"></span> 90년대 전화기</button>
+                <button type="button" class="btn-retro preset-btn" data-preset="8d"><span data-icon="vortex" data-size="12"></span> 8D 뇌세척</button>
+                <button type="button" class="btn-retro preset-btn chaos-btn" data-preset="chaos"><span data-icon="skull" data-size="12"></span> 곡 완전 붕괴 (랜덤!)</button>
               </div>
             </section>
           </div>
@@ -591,12 +600,12 @@
           <!-- 우측: 7채널 세로 DJ 믹서 페이더 -->
           <section class="win-inset dj-mixer-panel">
             <div class="pane-section-title">
-              <span>🎛️ DSP_MIXER — 최종 리미터 ON</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="mixer" data-size="12"></span> DSP_MIXER — 최종 리미터 ON</span>
               <span>7-CH</span>
             </div>
 
             <div class="filter-mode-bar">
-              <span>🎛️ 필터 모드</span>
+              <span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="mixer" data-size="12"></span> 필터 모드</span>
               <select id="ctrl-filter-type" class="dsp-select">
                 <option value="off">OFF (원본)</option>
                 <option value="lowpass">Lowpass (화장실)</option>
@@ -611,7 +620,7 @@
                 <div class="fader-slot">
                   <input type="range" class="v-fader" id="ctrl-speed" min="0.25" max="2.50" step="0.01" value="1.00" />
                 </div>
-                <span class="fader-label">⚡<br />속도/피치</span>
+                <span class="fader-label"><span data-icon="bolt" data-size="13"></span><br />속도/피치</span>
               </div>
 
               <div class="fader-ch ch-pink">
@@ -619,7 +628,7 @@
                 <div class="fader-slot">
                   <input type="range" class="v-fader" id="ctrl-dist" min="0" max="100" step="1" value="0" />
                 </div>
-                <span class="fader-label">🔥<br />디스토션</span>
+                <span class="fader-label"><span data-icon="fire" data-size="13"></span><br />디스토션</span>
               </div>
 
               <div class="fader-ch ch-pink">
@@ -627,7 +636,7 @@
                 <div class="fader-slot">
                   <input type="range" class="v-fader" id="ctrl-crush" min="0" max="100" step="1" value="0" />
                 </div>
-                <span class="fader-label">👾<br />비트크러셔</span>
+                <span class="fader-label"><span data-icon="blocks" data-size="13"></span><br />비트크러셔</span>
               </div>
 
               <div class="fader-ch">
@@ -635,7 +644,7 @@
                 <div class="fader-slot">
                   <input type="range" class="v-fader" id="ctrl-reverb" min="0" max="100" step="1" value="0" />
                 </div>
-                <span class="fader-label">🌊<br />리버브</span>
+                <span class="fader-label"><span data-icon="wave" data-size="13"></span><br />리버브</span>
               </div>
 
               <div class="fader-ch">
@@ -643,7 +652,7 @@
                 <div class="fader-slot">
                   <input type="range" class="v-fader" id="ctrl-echo" min="0" max="85" step="1" value="0" />
                 </div>
-                <span class="fader-label">🔁<br />에코</span>
+                <span class="fader-label"><span data-icon="refresh" data-size="13"></span><br />에코</span>
               </div>
 
               <div class="fader-ch">
@@ -651,7 +660,7 @@
                 <div class="fader-slot">
                   <input type="range" class="v-fader" id="ctrl-pan" min="0" max="100" step="1" value="0" />
                 </div>
-                <span class="fader-label">🌀<br />8D 회전</span>
+                <span class="fader-label"><span data-icon="vortex" data-size="13"></span><br />8D 회전</span>
               </div>
 
               <div class="fader-ch ch-gold">
@@ -659,7 +668,7 @@
                 <div class="fader-slot">
                   <input type="range" class="v-fader" id="ctrl-filter-freq" min="180" max="12000" step="10" value="4000" />
                 </div>
-                <span class="fader-label">🎚️<br />컷오프</span>
+                <span class="fader-label"><span data-icon="mixer" data-size="13"></span><br />컷오프</span>
               </div>
             </div>
           </section>
@@ -667,17 +676,17 @@
 
       </main>
     </div>
-  </div>
 
-  <footer class="taskbar">
-    <div class="task-left">
-      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
-      <span class="mono" style="color:var(--muted);">WEB_GAMES / ZEUN_MANGLE.exe</span>
-    </div>
-    <div class="task-right">
-      <div class="task-clock" id="task-clock">00:00:00</div>
-    </div>
-  </footer>
+    <footer class="taskbar">
+      <div class="task-left">
+        <a class="btn-retro primary" href="../index.html"><span data-icon="home" data-size="12"></span> ZEUN Web</a>
+        <span class="mono" style="color:var(--muted);">/games/mangle.html</span>
+      </div>
+      <div class="task-right">
+        <div class="task-clock" id="task-clock">00:00:00</div>
+      </div>
+    </footer>
+  </div>
 
   <script src="../js/common.js"></script>
   <script src="../js/mangle.js"></script>
