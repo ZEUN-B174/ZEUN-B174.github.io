@@ -435,7 +435,7 @@
     elFilterFreq.value = String(fx.filterFreq);
     elVol.value = String(fx.volume);
 
-    elRevBtn.textContent = `⏪ 역재생: ${fx.reverse ? "ON" : "OFF"}`;
+    elRevBtn.innerHTML = `${C.icon("rewind", 12)} 역재생: ${fx.reverse ? "ON" : "OFF"}`;
     elRevBtn.classList.toggle("active", fx.reverse);
     elLoopBtn.innerHTML = `${C.icon("refresh", 12)} 반복: ${fx.loop ? "ON" : "OFF"}`;
     elLoopBtn.classList.toggle("active", fx.loop);
@@ -477,7 +477,7 @@
   }
 
   function updateTransportUI() {
-    elPlayBtn.textContent = isPlaying ? "⏸ 일시정지" : "▶ 재생";
+    elPlayBtn.innerHTML = isPlaying ? `${C.icon("pause", 12)} 일시정지` : `${C.icon("play", 12)} 재생`;
     elPlayBtn.classList.toggle("active", isPlaying);
     elHudTrack.textContent = currentTitle;
     if (isLoading) {

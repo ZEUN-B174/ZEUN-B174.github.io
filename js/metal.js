@@ -22,7 +22,7 @@
 
       trackCards.forEach((c) => {
         c.classList.remove("playing");
-        c.querySelector(".play-track-btn").textContent = "▶ 여기서 바로 재생";
+        c.querySelector(".play-track-btn").innerHTML = `${C.icon("play", 12)} 여기서 바로 재생`;
       });
 
       card.classList.add("playing");
@@ -40,7 +40,7 @@
     jukeboxWrap.style.display = "none";
     trackCards.forEach((c) => {
       c.classList.remove("playing");
-      c.querySelector(".play-track-btn").textContent = "▶ 여기서 바로 재생";
+      c.querySelector(".play-track-btn").innerHTML = `${C.icon("play", 12)} 여기서 바로 재생`;
     });
   });
 

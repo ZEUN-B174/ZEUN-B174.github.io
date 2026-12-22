@@ -20,7 +20,7 @@
     if (embedOpen) {
       if (!frame.src) frame.src = "https://zeun-b174.github.io/Lustyx/playground/";
       embedWrap.style.display = "block";
-      embedBtn.textContent = "✖ 플레이그라운드 닫기";
+      embedBtn.textContent = "✕ 플레이그라운드 닫기";
     } else {
       embedWrap.style.display = "none";
       embedBtn.innerHTML = `${C.icon("screen", 12)} 이 창 안에서 플레이그라운드 열기`;
