@@ -1,0 +1,7 @@
+# ZEUN Web - Surface Web only
+User-agent: *
+Allow: /
+# Nothing to see beyond the surface...
+Disallow: /deepweb/
+
+Sitemap: https://zeun-b174.github.io/sitemap.xml
