@@ -19,7 +19,8 @@
     bday: "3월 2일 축하해",
     deepweb: "딥 웹 탐사자",
     goldrock: "황금 돌멩이",
-    mangle: "음원 파괴자"
+    mangle: "음원 파괴자",
+    overload: "믹서 폭파범"
   };
 
   function storageGet(key, fallback) {

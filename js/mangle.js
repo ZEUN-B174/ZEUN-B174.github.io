@@ -63,6 +63,10 @@
   const elChaosFill = document.getElementById("chaos-meter-fill");
   const elChaosPct = document.getElementById("chaos-pct");
   const elChaosLabel = document.getElementById("chaos-label");
+  const elMeltdownOverlay = document.getElementById("meltdown-overlay");
+  const elRepairBtn = document.getElementById("repair-mixer-btn");
+  const elDjRack = document.getElementById("dj-rack");
+  const elTransportRow = document.getElementById("transport-row");
 
   const elSpeed = document.getElementById("ctrl-speed");
   const elDist = document.getElementById("ctrl-dist");
@@ -97,6 +101,14 @@
   let stutterTimer = null;
   let mangleUnlocked = false;
   let lastCurveSig = "";
+
+  // 과부하 폭☆8(Meltdown) 상태
+  const OVERHEAT_LIMIT = 5.0;
+  let overheatSec = 0;
+  let lastWarnStep = -1;
+  let isExploded = false;
+  let explosionParticles = [];
+  let explodeFlashAlpha = 0;
 
   function fmtTime(sec) {
     if (!isFinite(sec) || sec < 0) return "00:00";
@@ -471,6 +483,15 @@
   }
 
   function updateChaosMeter() {
+    if (isExploded) {
+      elChaosFill.style.setProperty("--chaos", "100%");
+      elChaosPct.textContent = "ERR";
+      elChaosLabel.innerHTML = `${C.icon("boom", 12)} 믹서가 폭☆8했습니다! 긴급 수리가 필요합니다.`;
+      elVisWrap.classList.remove("chaos-shake", "overheating");
+      elHudStatus.textContent = "MELTDOWN · SYSTEM DEAD";
+      return;
+    }
+
     const pct = computeChaos();
     elChaosFill.style.setProperty("--chaos", `${pct}%`);
     elChaosPct.textContent = `${pct}%`;
@@ -483,7 +504,9 @@
     elChaosLabel.innerHTML = label;
 
     elVisWrap.classList.toggle("chaos-shake", isPlaying && pct >= 70 && !C.prefersReducedMotion());
-    elHudStatus.textContent = `${isPlaying ? "PLAYING" : "IDLE"} · ${getEffectiveRate().toFixed(2)}x${fx.reverse ? " · REV" : ""}`;
+    if (overheatSec <= 0) {
+      elHudStatus.textContent = `${isPlaying ? "PLAYING" : "IDLE"} · ${getEffectiveRate().toFixed(2)}x${fx.reverse ? " · REV" : ""}`;
+    }
 
     if (pct >= 80 && !mangleUnlocked) {
       mangleUnlocked = true;
@@ -496,7 +519,9 @@
     elPlayBtn.classList.toggle("active", isPlaying);
     elPlayBtn.setAttribute("aria-pressed", String(isPlaying));
     elHudTrack.textContent = currentTitle;
-    if (isLoading) {
+    if (isExploded) {
+      elModeLabel.textContent = "ENGINE: MELTDOWN (폭☆8!)";
+    } else if (isLoading) {
       elModeLabel.textContent = "ENGINE: LOADING...";
     } else if (loadFailed) {
       elModeLabel.textContent = "ENGINE: LOAD FAILED (DROP FILE)";
@@ -504,6 +529,196 @@
       elModeLabel.textContent = "ENGINE: FULL WEB AUDIO DSP";
     }
     updateChaosMeter();
+  }
+
+  function playOverheatBeep(step) {
+    ensureAudioGraph();
+    if (!audioCtx || !nodes) return;
+    try {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(520 + step * 130, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.045, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+      osc.connect(gain);
+      gain.connect(nodes.limiterNode);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    } catch {
+      // ignore audio error
+    }
+  }
+
+  function playExplosionSound() {
+    ensureAudioGraph();
+    if (!audioCtx || !nodes) return;
+    try {
+      const now = audioCtx.currentTime;
+      const dest = nodes.limiterNode;
+
+      // 1) 저음 서브베이스 폭발 드롭
+      const sub = audioCtx.createOscillator();
+      const subGain = audioCtx.createGain();
+      sub.type = "sawtooth";
+      sub.frequency.setValueAtTime(140, now);
+      sub.frequency.exponentialRampToValueAtTime(24, now + 0.62);
+      const subLP = audioCtx.createBiquadFilter();
+      subLP.type = "lowpass";
+      subLP.frequency.setValueAtTime(420, now);
+      subLP.frequency.exponentialRampToValueAtTime(60, now + 0.62);
+      subGain.gain.setValueAtTime(0.32, now);
+      subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
+      sub.connect(subLP);
+      subLP.connect(subGain);
+      subGain.connect(dest);
+      sub.start(now);
+      sub.stop(now + 0.72);
+
+      // 2) 치직 화이트 노이즈 파열음
+      const noiseLen = Math.floor(audioCtx.sampleRate * 0.55);
+      const noiseBuf = audioCtx.createBuffer(1, noiseLen, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < noiseLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / noiseLen, 1.8);
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = noiseBuf;
+      const noiseLP = audioCtx.createBiquadFilter();
+      noiseLP.type = "bandpass";
+      noiseLP.frequency.setValueAtTime(900, now);
+      noiseLP.frequency.exponentialRampToValueAtTime(180, now + 0.5);
+      noiseLP.Q.value = 0.8;
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.35, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+      noise.connect(noiseLP);
+      noiseLP.connect(noiseGain);
+      noiseGain.connect(dest);
+      noise.start(now);
+
+      // 3) 짧은 전원 차단 스윕
+      const zap = audioCtx.createOscillator();
+      const zapGain = audioCtx.createGain();
+      zap.type = "square";
+      zap.frequency.setValueAtTime(780, now);
+      zap.frequency.exponentialRampToValueAtTime(90, now + 0.28);
+      zapGain.gain.setValueAtTime(0.08, now);
+      zapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+      zap.connect(zapGain);
+      zapGain.connect(dest);
+      zap.start(now);
+      zap.stop(now + 0.32);
+    } catch {
+      // ignore audio error
+    }
+  }
+
+  function playRepairSound() {
+    ensureAudioGraph();
+    if (!audioCtx || !nodes) return;
+    try {
+      const notes = [440, 587.33, 880];
+      notes.forEach((f, i) => {
+        const t = audioCtx.currentTime + i * 0.07;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.07, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        osc.connect(gain);
+        gain.connect(nodes.limiterNode);
+        osc.start(t);
+        osc.stop(t + 0.2);
+      });
+    } catch {
+      // ignore audio error
+    }
+  }
+
+  function spawnExplosionParticles() {
+    explosionParticles = [];
+    const colors = ["#ff2a85", "#facc15", "#f97316", "#ef4444", "#ffffff", "#00f5d4"];
+    const cx = visW / 2;
+    const cy = visH / 2;
+    for (let i = 0; i < 55; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 70 + Math.random() * 260;
+      const isSmoke = i >= 38;
+      explosionParticles.push({
+        x: cx + (Math.random() - 0.5) * 20,
+        y: cy + (Math.random() - 0.5) * 14,
+        vx: Math.cos(ang) * (isSmoke ? spd * 0.35 : spd),
+        vy: Math.sin(ang) * (isSmoke ? spd * 0.25 : spd) - (isSmoke ? 45 : 30),
+        size: isSmoke ? 10 + Math.random() * 14 : 3 + Math.random() * 6,
+        color: isSmoke ? "rgba(70, 58, 78, 0.72)" : colors[Math.floor(Math.random() * colors.length)],
+        life: isSmoke ? 1.4 + Math.random() * 0.9 : 0.65 + Math.random() * 0.75,
+        age: 0,
+        smoke: isSmoke
+      });
+    }
+  }
+
+  function triggerExplosion() {
+    if (isExploded) return;
+    isExploded = true;
+    overheatSec = 0;
+    lastWarnStep = -1;
+
+    // 모든 라이브 패드 강제 해제 + 재생 중단
+    stopStutter();
+    pads.tapestop = false;
+    pads.pitchup = false;
+    pads.overdrive = false;
+    document.querySelectorAll(".glitch-pad.held").forEach((b) => b.classList.remove("held"));
+    stopPlayback();
+
+    playExplosionSound();
+    spawnExplosionParticles();
+    if (!C.prefersReducedMotion()) {
+      explodeFlashAlpha = 0.88;
+      document.body.classList.add("shaking");
+      setTimeout(() => document.body.classList.remove("shaking"), 420);
+    }
+
+    elVisWrap.classList.remove("overheating", "chaos-shake");
+    elVisWrap.classList.add("exploded");
+    elVisWrap.style.setProperty("--overheat", "0%");
+    if (elDjRack) elDjRack.classList.add("exploded-locked");
+    if (elTransportRow) elTransportRow.classList.add("exploded-locked");
+    if (elMeltdownOverlay) elMeltdownOverlay.hidden = false;
+
+    updateTransportUI();
+    C.unlockAchievement("overload", `${C.icon("boom", 12)} 파괴도 100%를 5초 버텨 믹서를 폭☆8시켰습니다!`);
+    if (elRepairBtn) elRepairBtn.focus();
+  }
+
+  function repairMixer() {
+    if (!isExploded) return;
+    isExploded = false;
+    overheatSec = 0;
+    lastWarnStep = -1;
+    explosionParticles = [];
+    explodeFlashAlpha = 0;
+
+    elVisWrap.classList.remove("exploded", "overheating", "chaos-shake");
+    elVisWrap.style.setProperty("--overheat", "0%");
+    if (elDjRack) elDjRack.classList.remove("exploded-locked");
+    if (elTransportRow) elTransportRow.classList.remove("exploded-locked");
+    if (elMeltdownOverlay) elMeltdownOverlay.hidden = true;
+
+    applyPreset("normal");
+    playRepairSound();
+    updateTransportUI();
+    C.showToast(`${C.icon("wrench", 12)} 믹서 긴급 수리 완료`, "탄 냄새는 좀 나지만 모든 페이더를 정상 복구했습니다.");
+  }
+
+  if (elRepairBtn) {
+    elRepairBtn.addEventListener("click", repairMixer);
   }
 
   function stopSourceNode() {
@@ -673,8 +888,14 @@
     }
   }
 
+  function warnNeedRepair() {
+    C.playSfx("error");
+    C.showToast(`${C.icon("boom", 12)} 믹서 고장 상태`, "먼저 [믹서 긴급 수리] 버튼을 눌러주세요!");
+  }
+
   // 트랜스포트 이벤트
   elPlayBtn.addEventListener("click", () => {
+    if (isExploded) { warnNeedRepair(); return; }
     if (isLoading) return;
     if (isPlaying) {
       pausePlayback();
@@ -751,6 +972,7 @@
   // 트랙 선택 버튼
   trackBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
+      if (isExploded) { warnNeedRepair(); return; }
       const idx = Number(btn.dataset.track);
       loadBuiltinTrack(idx, true);
     });
@@ -760,6 +982,7 @@
   const fileInput = document.getElementById("custom-file-input");
   const dropZone = document.getElementById("drop-zone");
   fileInput.addEventListener("change", () => {
+    if (isExploded) { fileInput.value = ""; warnNeedRepair(); return; }
     const file = fileInput.files && fileInput.files[0];
     fileInput.value = "";
     if (file) loadCustomFile(file);
@@ -767,6 +990,7 @@
   dropZone.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
+      if (isExploded) { warnNeedRepair(); return; }
       fileInput.click();
     }
   });
@@ -778,6 +1002,7 @@
   dropZone.addEventListener("drop", (e) => {
     e.preventDefault();
     dropZone.classList.remove("dragover");
+    if (isExploded) { warnNeedRepair(); return; }
     if (e.dataTransfer.files && e.dataTransfer.files[0]) loadCustomFile(e.dataTransfer.files[0]);
   });
 
@@ -997,6 +1222,82 @@
     const w = visW;
     const h = visH;
     const chaos = computeChaos();
+
+    // 과부하 100% 5초 카운트다운 / 폭발 상태 처리
+    if (!isExploded) {
+      if (isPlaying && chaos >= 100) {
+        overheatSec += animDt;
+        const pctOver = Math.min(100, (overheatSec / OVERHEAT_LIMIT) * 100);
+        elVisWrap.classList.add("overheating");
+        elVisWrap.style.setProperty("--overheat", `${pctOver.toFixed(1)}%`);
+        const remain = Math.max(0, OVERHEAT_LIMIT - overheatSec);
+        elHudStatus.textContent = `OVERHEAT · ${remain.toFixed(1)}s!!`;
+
+        const warnStep = Math.floor(overheatSec);
+        if (warnStep > lastWarnStep && warnStep >= 1 && warnStep < OVERHEAT_LIMIT) {
+          lastWarnStep = warnStep;
+          playOverheatBeep(warnStep);
+        }
+        if (overheatSec >= OVERHEAT_LIMIT) {
+          triggerExplosion();
+        }
+      } else if (overheatSec > 0) {
+        overheatSec = Math.max(0, overheatSec - animDt * 1.8);
+        const pctOver = Math.min(100, (overheatSec / OVERHEAT_LIMIT) * 100);
+        elVisWrap.style.setProperty("--overheat", `${pctOver.toFixed(1)}%`);
+        if (overheatSec <= 0) {
+          lastWarnStep = -1;
+          elVisWrap.classList.remove("overheating");
+          elHudStatus.textContent = `${isPlaying ? "PLAYING" : "IDLE"} · ${getEffectiveRate().toFixed(2)}x${fx.reverse ? " · REV" : ""}`;
+        } else {
+          elHudStatus.textContent = `COOLING · ${pctOver.toFixed(0)}%`;
+        }
+      }
+    }
+
+    if (isExploded) {
+      ctx2d.fillStyle = "rgba(18, 6, 10, 0.35)";
+      ctx2d.fillRect(0, 0, w, h);
+
+      // 치지직 정적 노이즈
+      const noiseCount = C.prefersReducedMotion() ? 18 : 65;
+      for (let i = 0; i < noiseCount; i++) {
+        const nx = Math.random() * w;
+        const ny = Math.random() * h;
+        const nw = 2 + Math.random() * 14;
+        ctx2d.fillStyle = Math.random() > 0.85
+          ? "rgba(255, 42, 133, 0.35)"
+          : "rgba(220, 210, 240, 0.14)";
+        ctx2d.fillRect(nx, ny, nw, 2);
+      }
+
+      // 픽셀 불꽃 / 연기 파티클
+      for (let i = explosionParticles.length - 1; i >= 0; i--) {
+        const p = explosionParticles[i];
+        p.age += animDt;
+        if (p.age >= p.life) {
+          explosionParticles.splice(i, 1);
+          continue;
+        }
+        p.x += p.vx * animDt;
+        p.y += p.vy * animDt;
+        p.vy += (p.smoke ? -25 : 220) * animDt;
+        const alpha = 1 - p.age / p.life;
+        ctx2d.save();
+        ctx2d.globalAlpha = Math.max(0, alpha);
+        ctx2d.fillStyle = p.color;
+        ctx2d.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        ctx2d.restore();
+      }
+
+      // 폭발 순간 플래시
+      if (explodeFlashAlpha > 0.01) {
+        ctx2d.fillStyle = `rgba(255, 220, 150, ${explodeFlashAlpha.toFixed(3)})`;
+        ctx2d.fillRect(0, 0, w, h);
+        explodeFlashAlpha *= Math.pow(0.06, animDt);
+      }
+      return;
+    }
 
     ctx2d.fillStyle = chaos >= 75 ? "rgba(22, 5, 18, 0.38)" : "rgba(8, 6, 18, 0.45)";
     ctx2d.fillRect(0, 0, w, h);

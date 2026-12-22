@@ -113,6 +113,13 @@
               <span class="vis-hud-badge" id="hud-track">Harlot in Phantasmagoria_v4</span>
               <span class="vis-hud-badge pink" id="hud-status">IDLE · 1.00x</span>
             </div>
+            <div class="overheat-bar" aria-hidden="true"><div class="overheat-bar-fill"></div></div>
+            <div class="meltdown-overlay" id="meltdown-overlay" role="alert" hidden>
+              <span data-icon="boom" data-size="28"></span>
+              <div class="meltdown-title">MIXER MELTDOWN — 폭☆8!!</div>
+              <p class="meltdown-desc">파괴도 100% 과부하를 버티지 못하고 믹서가 터졌습니다.</p>
+              <button type="button" class="btn-retro primary" id="repair-mixer-btn"><span data-icon="wrench" data-size="13"></span> 믹서 긴급 수리</button>
+            </div>
           </div>
 
           <div class="seek-row">
@@ -121,7 +128,7 @@
             <span id="dur-time">00:00</span>
           </div>
 
-          <div class="transport-row">
+          <div class="transport-row" id="transport-row">
             <button type="button" class="btn-retro primary" id="play-btn" aria-pressed="false"><span data-icon="play" data-size="12"></span> 재생</button>
             <button type="button" class="btn-retro" id="stop-btn"><span data-icon="stop" data-size="12"></span> 정지</button>
             <button type="button" class="btn-retro" id="reverse-btn" aria-pressed="false"><span data-icon="rewind" data-size="12"></span> 역재생: OFF</button>
@@ -136,7 +143,7 @@
         </section>
 
         <!-- 하단 2열 DJ 랙 -->
-        <div class="dj-rack">
+        <div class="dj-rack" id="dj-rack">
           <!-- 좌측: 2×2 글리치 패드 + 프리셋 -->
           <div class="dj-left">
             <section class="win-inset">
