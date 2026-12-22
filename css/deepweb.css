@@ -190,6 +190,7 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1.25;
   cursor: pointer;
   white-space: nowrap;
   transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
