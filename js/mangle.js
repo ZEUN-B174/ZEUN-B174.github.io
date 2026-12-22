@@ -415,6 +415,17 @@
     updateChaosMeter();
   }
 
+  function syncRangeFill(input) {
+    if (!input) return;
+    const min = parseFloat(input.min);
+    const max = parseFloat(input.max);
+    const val = parseFloat(input.value);
+    const pct = Number.isFinite(min) && Number.isFinite(max) && max > min && Number.isFinite(val)
+      ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100))
+      : 0;
+    input.style.setProperty("--fill", `${pct.toFixed(1)}%`);
+  }
+
   function updateReadouts() {
     document.getElementById("val-speed").textContent = `${fx.speed.toFixed(2)}x`;
     document.getElementById("val-dist").textContent = `${fx.dist}%`;
@@ -434,6 +445,8 @@
     elFilterType.value = fx.filterType;
     elFilterFreq.value = String(fx.filterFreq);
     elVol.value = String(fx.volume);
+
+    [elSpeed, elDist, elCrush, elReverb, elEcho, elPan, elFilterFreq, elVol, elSeek].forEach(syncRangeFill);
 
     elRevBtn.innerHTML = `${C.icon("rewind", 12)} 역재생: ${fx.reverse ? "ON" : "OFF"}`;
     elRevBtn.classList.toggle("active", fx.reverse);
@@ -552,6 +565,7 @@
     pausePlayback();
     playhead = 0;
     elSeek.value = "0";
+    syncRangeFill(elSeek);
     elCur.textContent = "00:00";
     updateTransportUI();
   }
@@ -700,12 +714,14 @@
     } else {
       playhead = target;
       elSeek.value = String((target / duration) * 100);
+      syncRangeFill(elSeek);
       elCur.textContent = fmtTime(target);
     }
   });
 
   elSeek.addEventListener("input", () => {
     seeking = true;
+    syncRangeFill(elSeek);
     if (duration > 0) {
       elCur.textContent = fmtTime((parseFloat(elSeek.value) / 100) * duration);
     }
@@ -965,6 +981,7 @@
       }
       if (!seeking) {
         elSeek.value = String((playhead / duration) * 100);
+        syncRangeFill(elSeek);
         elCur.textContent = fmtTime(playhead);
       }
     }

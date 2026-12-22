@@ -180,7 +180,10 @@ body {
   font-size: 12px;
   font-weight: 400;
 }
-.seek-row input[type="range"] { flex: 1; accent-color: #00f5d4; cursor: pointer; }
+.seek-row input[type="range"] {
+  flex: 1;
+  --slider-color: #00f5d4;
+}
 
 .transport-row {
   display: flex;
@@ -196,8 +199,92 @@ body {
   font-size: 12px;
   font-weight: 700;
 }
-.vol-group input[type="range"] { width: 92px; accent-color: var(--accent); cursor: pointer; }
+.vol-group input[type="range"] {
+  width: 96px;
+  --slider-color: var(--accent);
+}
 @media (max-width: 640px) { .vol-group { margin-left: 0; width: 100%; } .vol-group input[type="range"] { flex: 1; } }
+
+/* 가로 슬라이더 (시크바 & 마스터 볼륨) - DJ 콘솔 스타일 */
+.seek-row input[type="range"],
+.vol-group input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+.seek-row input[type="range"]:focus-visible,
+.vol-group input[type="range"]:focus-visible {
+  outline: 2px solid var(--slider-color);
+  outline-offset: 2px;
+}
+.seek-row input[type="range"]::-webkit-slider-runnable-track,
+.vol-group input[type="range"]::-webkit-slider-runnable-track {
+  height: 18px;
+  background-color: transparent;
+  background-image:
+    linear-gradient(to right, var(--slider-color) 0%, var(--slider-color) var(--fill, 0%), #070510 var(--fill, 0%), #070510 100%),
+    linear-gradient(#352b5e, #352b5e);
+  background-size: 100% 4px, 100% 6px;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+}
+.seek-row input[type="range"]::-moz-range-track,
+.vol-group input[type="range"]::-moz-range-track {
+  height: 18px;
+  background-color: transparent;
+  background-image:
+    linear-gradient(to right, var(--slider-color) 0%, var(--slider-color) var(--fill, 0%), #070510 var(--fill, 0%), #070510 100%),
+    linear-gradient(#352b5e, #352b5e);
+  background-size: 100% 4px, 100% 6px;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+}
+.seek-row input[type="range"]::-webkit-slider-thumb,
+.vol-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 18px;
+  margin-top: 0;
+  border-radius: 2px;
+  border: 1px solid #7d70b8;
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 1px), var(--slider-color) calc(50% - 1px), var(--slider-color) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(180deg, #4b4178 0%, #241d42 52%, #140f29 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.seek-row input[type="range"]::-moz-range-thumb,
+.vol-group input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  border: 1px solid #7d70b8;
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 1px), var(--slider-color) calc(50% - 1px), var(--slider-color) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(180deg, #4b4178 0%, #241d42 52%, #140f29 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.seek-row input[type="range"]:hover::-webkit-slider-thumb,
+.seek-row input[type="range"]:active::-webkit-slider-thumb,
+.vol-group input[type="range"]:hover::-webkit-slider-thumb,
+.vol-group input[type="range"]:active::-webkit-slider-thumb {
+  border-color: var(--slider-color);
+  box-shadow: 0 0 10px var(--slider-color), 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+.seek-row input[type="range"]:hover::-moz-range-thumb,
+.seek-row input[type="range"]:active::-moz-range-thumb,
+.vol-group input[type="range"]:hover::-moz-range-thumb,
+.vol-group input[type="range"]:active::-moz-range-thumb {
+  border-color: var(--slider-color);
+  box-shadow: 0 0 10px var(--slider-color), 0 2px 6px rgba(0, 0, 0, 0.7);
+}
 
 .track-list {
   display: flex;
@@ -367,6 +454,7 @@ body {
   .fader-bank { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .fader-ch {
+  --fader-color: #00f5d4;
   background: #090614;
   border: 1px solid #32275c;
   padding: 8px 4px 10px;
@@ -393,17 +481,82 @@ body {
   padding: 10px 0;
 }
 .v-fader {
+  -webkit-appearance: none;
+  appearance: none;
   writing-mode: vertical-lr;
   direction: rtl;
-  width: 24px;
+  width: 28px;
   height: 100%;
-  accent-color: #00f5d4;
+  background: transparent;
   cursor: ns-resize;
   margin: 0;
 }
-.fader-ch.ch-pink .v-fader { accent-color: #ff2a85; }
+.v-fader:focus-visible {
+  outline: 2px solid var(--fader-color);
+  outline-offset: 2px;
+}
+.v-fader::-webkit-slider-runnable-track {
+  width: 28px;
+  height: 100%;
+  background-color: transparent;
+  background-image:
+    linear-gradient(to top, var(--fader-color) 0%, var(--fader-color) var(--fill, 0%), #05040b var(--fill, 0%), #05040b 100%),
+    linear-gradient(#352b5e, #352b5e);
+  background-size: 6px 100%, 8px 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+}
+.v-fader::-moz-range-track {
+  width: 28px;
+  height: 100%;
+  background-color: transparent;
+  background-image:
+    linear-gradient(to top, var(--fader-color) 0%, var(--fader-color) var(--fill, 0%), #05040b var(--fill, 0%), #05040b 100%),
+    linear-gradient(#352b5e, #352b5e);
+  background-size: 6px 100%, 8px 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+}
+.v-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 16px;
+  margin-left: 0;
+  border-radius: 2px;
+  border: 1px solid #7d70b8;
+  background-image:
+    linear-gradient(to bottom, transparent calc(50% - 1px), var(--fader-color) calc(50% - 1px), var(--fader-color) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(180deg, #4b4178 0%, #241d42 35%, #16102d 50%, #241d42 65%, #140f29 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.v-fader::-moz-range-thumb {
+  width: 26px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid #7d70b8;
+  background-image:
+    linear-gradient(to bottom, transparent calc(50% - 1px), var(--fader-color) calc(50% - 1px), var(--fader-color) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(180deg, #4b4178 0%, #241d42 35%, #16102d 50%, #241d42 65%, #140f29 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+.v-fader:hover::-webkit-slider-thumb,
+.v-fader:active::-webkit-slider-thumb {
+  border-color: var(--fader-color);
+  box-shadow: 0 0 12px var(--fader-color), 0 3px 8px rgba(0, 0, 0, 0.85);
+}
+.v-fader:hover::-moz-range-thumb,
+.v-fader:active::-moz-range-thumb {
+  border-color: var(--fader-color);
+  box-shadow: 0 0 12px var(--fader-color), 0 3px 8px rgba(0, 0, 0, 0.85);
+}
+.fader-ch.ch-pink { --fader-color: #ff2a85; }
 .fader-ch.ch-pink .dsp-val { color: #ff7ab8; }
-.fader-ch.ch-gold .v-fader { accent-color: #facc15; }
+.fader-ch.ch-gold { --fader-color: #facc15; }
 .fader-ch.ch-gold .dsp-val { color: #fde047; }
 .fader-label {
   font-size: 11px;
