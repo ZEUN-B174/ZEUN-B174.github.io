@@ -1,0 +1,384 @@
+/* =========================================
+   FRUTIGER AERO 2008 GLASS SKIN (on ZEUN_OS)
+   ========================================= */
+:root, body.aero-page {
+  --bg-sky: linear-gradient(180deg, #0078d7 0%, #24c6f5 46%, #88e8ff 64%, #5cd85a 66%, #1f9e3a 100%);
+  --glass-bg: rgba(255, 255, 255, 0.36);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --text-main: #063554;
+  --text-sub: #0b5170;
+  --accent-grad: linear-gradient(180deg, #7be8ff 0%, #15a9ee 49%, #0082d1 51%, #1cc6ff 100%);
+  --green-grad: linear-gradient(180deg, #b8ff7a 0%, #4ed936 49%, #27ae24 51%, #62ec4b 100%);
+
+  /* ZEUN_OS 공용 변수 에어로 글래스 오버라이드 */
+  --desk-bg: #1cb5e0;
+  --win-bg: rgba(255, 255, 255, 0.34);
+  --win-panel: rgba(255, 255, 255, 0.38);
+  --text: #063554;
+  --muted: #0b5170;
+  --accent: #0082d1;
+  --accent-2: #7be8ff;
+  --border-light: rgba(255, 255, 255, 0.9);
+  --border-dark: rgba(0, 110, 175, 0.35);
+  --border-deep: rgba(255, 255, 255, 0.82);
+  --title-grad: linear-gradient(180deg, #6ee7ff 0%, #14a6ed 48%, #0076c4 52%, #1cc6ff 100%);
+}
+
+body.theme-aqua {
+  --bg-sky: linear-gradient(180deg, #003e7e 0%, #0095d9 45%, #37e2f5 78%, #006994 100%);
+  --text-main: #032c47;
+  --text-sub: #06486b;
+  --text: #032c47;
+  --muted: #06486b;
+}
+body.theme-eco {
+  --bg-sky: linear-gradient(180deg, #38bdf8 0%, #7ee8fa 42%, #80ff72 72%, #15803d 100%);
+  --text-main: #06402b;
+  --text-sub: #14532d;
+  --text: #06402b;
+  --muted: #14532d;
+}
+body.theme-aurora {
+  --bg-sky: linear-gradient(135deg, #042f4b 0%, #0d7377 35%, #14ffec 65%, #005792 100%);
+  --glass-bg: rgba(220, 250, 255, 0.28);
+  --win-panel: rgba(220, 250, 255, 0.32);
+  --text-main: #042538;
+  --text-sub: #073b52;
+  --text: #042538;
+  --muted: #073b52;
+}
+
+body.aero-page {
+  font-family: "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  background: var(--bg-sky);
+  background-image: var(--bg-sky);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  transition: background 0.5s ease;
+}
+
+/* ZEUN_OS 탐색기 뼈대 위에 에어로 글래스 스킨 적용 */
+#surface-view {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  padding-bottom: 0;
+}
+.win-titlebar {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 2px 10px rgba(0, 60, 120, 0.22);
+  text-shadow: 0 1px 2px rgba(0, 50, 100, 0.45);
+}
+.win-ctrl-btn {
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(200,238,255,0.6));
+  border: 1px solid rgba(255,255,255,0.9);
+  color: #033b5c;
+}
+.win-menubar, .win-addressbar {
+  background: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+}
+.address-input {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 110, 175, 0.3);
+  border-radius: 999px;
+  color: #033b5c;
+}
+.win-inset {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px rgba(0, 50, 95, 0.2);
+}
+.pane-section-title {
+  color: var(--text-main);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
+}
+.info-box {
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 10px;
+}
+.pixel-tag {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  color: #0066ad;
+}
+.folder-tree a {
+  border-radius: 8px;
+  color: var(--text-main);
+}
+.folder-tree a:hover, .folder-tree a.current {
+  background: var(--accent-grad);
+  border-color: rgba(255, 255, 255, 0.88);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 50, 100, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+}
+.folder-tree .tree-group-label { color: var(--text-sub); }
+.btn-retro {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(215,245,255,0.45) 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.9), 0 3px 8px rgba(0,70,130,0.2);
+  color: #053859;
+}
+.btn-retro.primary {
+  background: var(--accent-grad);
+  color: #fff;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.9), 0 3px 8px rgba(0,70,130,0.28);
+  text-shadow: 0 1px 2px rgba(0, 50, 100, 0.5);
+}
+.taskbar {
+  z-index: 100;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(160,225,255,0.45) 48%, rgba(20,120,190,0.55) 50%, rgba(40,170,230,0.62) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 -4px 16px rgba(0, 50, 100, 0.25);
+}
+.task-clock {
+  color: #fff;
+  font-size: 12px;
+  text-shadow: 0 1px 3px rgba(0, 40, 80, 0.8);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 60, 110, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+/* 햇살 보케 빛망울 장식 */
+.bokeh-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.18) 55%, transparent 72%);
+  filter: blur(2px);
+}
+
+/* 떠다니는 비눗방울 레이어 */
+#bubble-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+.soap-bubble {
+  position: absolute;
+  bottom: -80px;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.35) 22%, rgba(125,230,255,0.18) 60%, rgba(180,255,220,0.38) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset -4px -6px 12px rgba(0, 180, 255, 0.25), 0 4px 12px rgba(0, 120, 200, 0.15);
+  animation: floatUp linear forwards;
+  transition: transform 0.12s ease;
+}
+.soap-bubble:hover { transform: scale(1.12); }
+@keyframes floatUp {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.95; }
+  90% { opacity: 0.9; }
+  100% { transform: translateY(-115vh) translateX(var(--drift, 30px)); opacity: 0; }
+}
+
+.pop-ring {
+  position: fixed;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  pointer-events: none;
+  z-index: 20;
+  animation: popExpand 0.35s ease-out forwards;
+}
+@keyframes popExpand {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* 광택 젤리 버튼 (프루티거 에어로 핵심!) */
+.jelly-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: var(--accent-grad);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.9),
+    0 3px 8px rgba(0, 70, 130, 0.28);
+  text-shadow: 0 1px 2px rgba(0, 50, 100, 0.5);
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.jelly-btn:hover { filter: brightness(1.09); transform: translateY(-1px); }
+.jelly-btn:active { transform: translateY(1px); filter: brightness(0.96); }
+.jelly-btn.green { background: var(--green-grad); text-shadow: 0 1px 2px rgba(10, 80, 15, 0.55); }
+.jelly-btn.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.45) 50%, rgba(215,245,255,0.35) 51%, rgba(255,255,255,0.55) 100%);
+  color: #053859;
+  text-shadow: 0 1px 1px rgba(255,255,255,0.9);
+}
+.jelly-btn.active { box-shadow: 0 0 0 2px #fff, 0 0 14px #7be8ff; }
+
+/* Vista 사이드바 가젯 2단 대시보드 */
+.aero-dashboard {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(245px, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.aero-tank-panel {
+  display: flex;
+  flex-direction: column;
+}
+.aero-gadgets {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.aero-orb-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+@media (max-width: 1020px) {
+  .aero-dashboard { grid-template-columns: 1fr; }
+}
+
+/* 유리 어항 캔버스 */
+.aquarium-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(0, 120, 190, 0.35), 0 6px 18px rgba(0, 60, 110, 0.2);
+  background: linear-gradient(180deg, #7be8ff 0%, #1cb5e0 45%, #006994 100%);
+  position: relative;
+  margin-bottom: 12px;
+  min-height: 360px;
+}
+#aquarium-canvas {
+  width: 100%;
+  height: 400px;
+  flex: 1;
+  display: block;
+  cursor: pointer;
+}
+.aquarium-hint {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #033b5c;
+  pointer-events: none;
+}
+
+.controls-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 투명 아날로그 시계 */
+.clock-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.aero-clock {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.92), rgba(180,240,255,0.42) 60%, rgba(0,150,220,0.35) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 4px 10px rgba(255,255,255,0.85), 0 6px 16px rgba(0,70,120,0.22);
+}
+.clock-hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: bottom center;
+  border-radius: 999px;
+}
+.hand-hour { width: 4px; height: 34px; background: #044a75; margin-left: -2px; }
+.hand-min  { width: 3px; height: 46px; background: #0078d7; margin-left: -1.5px; }
+.hand-sec  { width: 2px; height: 52px; background: #22c55e; margin-left: -1px; }
+.clock-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #0078d7;
+  transform: translate(-50%, -50%);
+}
+
+/* 광택 미래 구슬 오브 */
+.orb-stage { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.aqua-orb {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 26%, transparent 45%),
+    radial-gradient(circle at 50% 65%, #7eff8d 0%, #17c8ff 55%, #0066cc 100%);
+  box-shadow: 0 8px 22px rgba(0, 140, 220, 0.45), inset 0 -6px 14px rgba(0, 80, 160, 0.4);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.aqua-orb:hover { transform: scale(1.08); }
+.aqua-orb:active { transform: scale(0.92); }
+.orb-quote {
+  font-size: 12px;
+  line-height: 1.5;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 58px;
+  width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .soap-bubble, .pop-ring { animation: none; }
+}

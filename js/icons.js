@@ -155,5 +155,7 @@ window.ZeunIcons = {
   rewind:
     '<rect x="6" y="2" width="2" height="12" fill="#0284c7"/><rect x="4" y="4" width="2" height="8" fill="#38bdf8"/><rect x="2" y="6" width="2" height="4" fill="#7dd3fc"/><rect x="1" y="7" width="1" height="2" fill="#bae6fd"/><rect x="5" y="4" width="1" height="2" fill="#bae6fd"/><rect x="13" y="2" width="2" height="12" fill="#0284c7"/><rect x="11" y="4" width="2" height="8" fill="#38bdf8"/><rect x="9" y="6" width="2" height="4" fill="#7dd3fc"/><rect x="8" y="7" width="1" height="2" fill="#bae6fd"/><rect x="12" y="4" width="1" height="2" fill="#bae6fd"/>',
   pause:
-    '<rect x="3" y="2" width="4" height="12" fill="#b45309"/><rect x="4" y="3" width="2" height="10" fill="#facc15"/><rect x="4" y="3" width="1" height="8" fill="#fef08a"/><rect x="9" y="2" width="4" height="12" fill="#b45309"/><rect x="10" y="3" width="2" height="10" fill="#facc15"/><rect x="10" y="3" width="1" height="8" fill="#fef08a"/>'
+    '<rect x="3" y="2" width="4" height="12" fill="#b45309"/><rect x="4" y="3" width="2" height="10" fill="#facc15"/><rect x="4" y="3" width="1" height="8" fill="#fef08a"/><rect x="9" y="2" width="4" height="12" fill="#b45309"/><rect x="10" y="3" width="2" height="10" fill="#facc15"/><rect x="10" y="3" width="1" height="8" fill="#fef08a"/>',
+  back:
+    '<rect x="6" y="3" width="2" height="10" fill="#0284c7"/><rect x="4" y="5" width="2" height="6" fill="#0ea5e9"/><rect x="2" y="7" width="2" height="2" fill="#bae6fd"/><rect x="8" y="6" width="6" height="4" fill="#38bdf8"/><rect x="8" y="6" width="6" height="1" fill="#bae6fd"/><rect x="8" y="9" width="6" height="1" fill="#0284c7"/><rect x="6" y="3" width="1" height="3" fill="#7dd3fc"/>'
 };

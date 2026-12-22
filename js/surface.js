@@ -125,8 +125,10 @@
     const isVibe = mode === "vibe";
 
     profBtn.classList.toggle("active", isProf);
+    profBtn.setAttribute("aria-pressed", String(isProf));
     profBtn.innerHTML = `${C.icon("grad", 13)} ${isProf ? "교수님 ON" : "교수님 모드"}`;
     vibeChip.classList.toggle("active", isVibe);
+    vibeChip.setAttribute("aria-pressed", String(isVibe));
     document.body.classList.toggle("vibe-mode", isVibe);
 
     staminaBtn.disabled = isProf;
@@ -288,7 +290,9 @@
 
   themeBtn.addEventListener("click", (e) => {
     if (isRoutingToDeepWeb) return;
-    const isDark = document.body.classList.toggle("dark-mode");
+    const isDark = !document.body.classList.contains("dark-mode");
+    document.documentElement.classList.toggle("dark-mode", isDark);
+    document.body.classList.toggle("dark-mode", isDark);
     C.storageSet(C.STORAGE_THEME, isDark ? "dark" : "light");
     C.setThemeBtnContent(themeBtn, isDark);
 
@@ -303,8 +307,8 @@
     }
     if (themeClicks >= 6) {
       themeClicks = 0;
-      updateBlackoutBeam(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
       setBlackout(true);
+      updateBlackoutBeam(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2);
       C.playSfx("poweroff");
       unlockAndSync("bulb", `${C.icon("bolt", 13)} 펑! 전구가 나갔습니다! 손전등으로 어둠 속 두꺼비집과 야광 단서를 찾으세요.`);
     } else {
@@ -367,8 +371,10 @@
       const ang = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.2;
       spawnSpinParticle(cx, cy, ang, 1.4);
     }
-    document.body.classList.add("shaking");
-    setTimeout(() => document.body.classList.remove("shaking"), 280);
+    if (!C.prefersReducedMotion()) {
+      document.body.classList.add("shaking");
+      setTimeout(() => document.body.classList.remove("shaking"), 280);
+    }
   }
 
   function stepSpin(ts) {
@@ -457,6 +463,13 @@
     rpmBadge.classList.remove("show", "overdrive");
   }
 
+  avatarImg.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      avatarImg.click();
+    }
+  });
+
   avatarImg.addEventListener("click", () => {
     if (isRoutingToDeepWeb) return;
     if (settling) {
@@ -524,9 +537,11 @@
     isKonamiFever = on;
     document.body.classList.toggle("konami-mode", on);
     if (on) {
-      const flash = document.getElementById("gacha-flash");
-      flash.classList.add("boom");
-      setTimeout(() => flash.classList.remove("boom"), 700);
+      if (!C.prefersReducedMotion()) {
+        const flash = document.getElementById("gacha-flash");
+        flash.classList.add("boom");
+        setTimeout(() => flash.classList.remove("boom"), 700);
+      }
       C.spawnConfetti(55);
       C.playSfx("gacha");
 
@@ -589,7 +604,9 @@
     isRoutingToDeepWeb = true;
     setBlackout(false);
     C.playSfx("breach");
-    document.body.classList.add("shaking");
+    if (!C.prefersReducedMotion()) {
+      document.body.classList.add("shaking");
+    }
     document.querySelectorAll(".fallable").forEach((el, idx) => {
       setTimeout(() => {
         el.style.filter = "hue-rotate(120deg) contrast(1.4)";

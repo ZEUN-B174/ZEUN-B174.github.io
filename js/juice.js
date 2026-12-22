@@ -192,7 +192,7 @@
     grid.innerHTML = RECIPES.map((r, idx) => {
       const isFound = found.includes(r.id);
       return `
-        <div class="dex-item ${isFound ? "found" : ""}" data-id="${r.id}">
+        <div class="dex-item ${isFound ? "found" : ""}" data-id="${r.id}"${isFound ? ' role="button" tabindex="0"' : ""}>
           <strong>${String(idx + 1).padStart(2, "0")}. ${isFound ? `${cafeIcon(r.icon, 15)} ${r.name}` : "??? (미발견)"}</strong>
           <span>${isFound ? r.label : "재료를 조합해 보세요"}</span>
         </div>
@@ -200,9 +200,16 @@
     }).join("");
 
     grid.querySelectorAll(".dex-item.found").forEach((el) => {
-      el.addEventListener("click", () => {
+      const openItem = () => {
         const r = RECIPES.find((item) => item.id === el.dataset.id);
         if (r) showResult(`${cafeIcon(r.icon, 20)} ${r.name}`, r.label, r.desc);
+      };
+      el.addEventListener("click", openItem);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openItem();
+        }
       });
     });
   }
@@ -246,9 +253,13 @@
   function clearCup() {
     selected.clear();
     magicOn = false;
-    document.querySelectorAll(".ing-btn").forEach((b) => b.classList.remove("selected"));
+    document.querySelectorAll(".ing-btn").forEach((b) => {
+      b.classList.remove("selected");
+      b.setAttribute("aria-pressed", "false");
+    });
     const mBtn = document.getElementById("magic-toggle-btn");
     mBtn.classList.remove("selected");
+    mBtn.setAttribute("aria-pressed", "false");
     mBtn.innerHTML = `${C.icon("sparkle", 13)} 비율 마법 걸기: OFF`;
     updateCupVisual();
   }
@@ -294,9 +305,11 @@
       if (selected.has(key)) {
         selected.delete(key);
         btn.classList.remove("selected");
+        btn.setAttribute("aria-pressed", "false");
       } else {
         selected.add(key);
         btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", "true");
       }
       updateCupVisual();
     });
@@ -307,6 +320,7 @@
     magicOn = !magicOn;
     C.playSfx(magicOn ? "magic" : "click");
     e.currentTarget.classList.toggle("selected", magicOn);
+    e.currentTarget.setAttribute("aria-pressed", String(magicOn));
     e.currentTarget.innerHTML = magicOn
       ? `${C.icon("sparkle", 13)} 비율 마법 걸기: ON`
       : `${C.icon("sparkle", 13)} 비율 마법 걸기: OFF`;
@@ -389,19 +403,25 @@
   const orderPanel = document.getElementById("order-panel");
 
   freeBtn.addEventListener("click", () => {
+    if (isBlending) return;
     C.playSfx("click");
     isOrderMode = false;
     freeBtn.classList.add("active");
+    freeBtn.setAttribute("aria-pressed", "true");
     orderBtn.classList.remove("active");
+    orderBtn.setAttribute("aria-pressed", "false");
     orderPanel.style.display = "none";
     document.getElementById("mix-btn").innerHTML = `${C.icon("vortex", 12)} 주스 만들기!`;
   });
 
   orderBtn.addEventListener("click", () => {
+    if (isBlending) return;
     C.playSfx("bell");
     isOrderMode = true;
     orderBtn.classList.add("active");
+    orderBtn.setAttribute("aria-pressed", "true");
     freeBtn.classList.remove("active");
+    freeBtn.setAttribute("aria-pressed", "false");
     orderPanel.style.display = "block";
     document.getElementById("mix-btn").innerHTML = `${C.icon("bell", 12)} 손님에게 서빙!`;
     clearCup();
@@ -409,12 +429,14 @@
   });
 
   document.getElementById("skip-order-btn").addEventListener("click", () => {
+    if (isBlending) return;
     C.playSfx("click");
     clearCup();
     pickNewOrder();
   });
 
   document.getElementById("reset-dex-btn").addEventListener("click", () => {
+    if (isBlending) return;
     C.playSfx("click");
     C.storageRemove(DEX_KEY);
     renderDex();

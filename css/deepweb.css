@@ -21,6 +21,32 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+.skip-link {
+  position: fixed;
+  top: -48px;
+  left: 10px;
+  z-index: 11000;
+  background: #050509;
+  color: var(--dw-neon);
+  border: 2px solid var(--dw-neon);
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.55);
+}
+.skip-link:focus { top: 10px; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--dw-neon);
+  outline-offset: 2px;
+}
+
 body.deepweb-body {
   min-height: 100vh;
   background-color: var(--dw-bg);
@@ -98,8 +124,8 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   white-space: nowrap;
 }
 .dw-ctrl-btn {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   display: grid;
   place-items: center;
   text-decoration: none;
@@ -333,7 +359,7 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   background: #050509;
   color: var(--dw-neon);
   font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 /* 전광판 티커 */
@@ -342,7 +368,7 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   color: var(--dw-neon);
   border: 1px solid var(--dw-neon);
   font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
-  font-weight: 800;
+  font-weight: 400;
   font-size: 12px;
   padding: 6px 0;
   overflow: hidden;
@@ -445,7 +471,8 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   font-size: 12px;
   width: 150px;
 }
-.dw-input:focus { outline: none; border-color: var(--dw-neon); }
+.dw-input:focus { border-color: var(--dw-neon); }
+.dw-input:focus-visible { outline: 2px solid var(--dw-neon); outline-offset: 1px; }
 
 #key-arena {
   position: relative;
@@ -611,7 +638,7 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
 .dw-term-prompt {
   color: var(--dw-pink);
   font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
-  font-weight: 800;
+  font-weight: 400;
   font-size: 13px;
   white-space: nowrap;
 }
@@ -623,7 +650,7 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
   font-size: 13px;
 }
-.dw-term-input:focus { outline: none; }
+.dw-term-input:focus-visible { outline: 2px solid var(--dw-neon); outline-offset: 1px; }
 
 /* 장난감 창고 3종 */
 .toy-grid {
@@ -814,4 +841,18 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   0% { transform: translateY(0) rotate(0deg); opacity: 1; }
   85% { opacity: 1; }
   100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-ticker span {
+    animation: none;
+    padding-left: 12px;
+  }
+  .confetti-piece {
+    display: none;
+    animation: none !important;
+  }
+  #gacha-flash {
+    transition: none !important;
+  }
 }

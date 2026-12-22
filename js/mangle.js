@@ -437,8 +437,10 @@
 
     elRevBtn.innerHTML = `${C.icon("rewind", 12)} 역재생: ${fx.reverse ? "ON" : "OFF"}`;
     elRevBtn.classList.toggle("active", fx.reverse);
+    elRevBtn.setAttribute("aria-pressed", String(fx.reverse));
     elLoopBtn.innerHTML = `${C.icon("refresh", 12)} 반복: ${fx.loop ? "ON" : "OFF"}`;
     elLoopBtn.classList.toggle("active", fx.loop);
+    elLoopBtn.setAttribute("aria-pressed", String(fx.loop));
   }
 
   function computeChaos() {
@@ -467,7 +469,7 @@
     else if (pct >= 10) label = `${C.icon("sparkle", 12)} 살짝 양념 들어감`;
     elChaosLabel.innerHTML = label;
 
-    elVisWrap.classList.toggle("chaos-shake", isPlaying && pct >= 70);
+    elVisWrap.classList.toggle("chaos-shake", isPlaying && pct >= 70 && !C.prefersReducedMotion());
     elHudStatus.textContent = `${isPlaying ? "PLAYING" : "IDLE"} · ${getEffectiveRate().toFixed(2)}x${fx.reverse ? " · REV" : ""}`;
 
     if (pct >= 80 && !mangleUnlocked) {
@@ -479,6 +481,7 @@
   function updateTransportUI() {
     elPlayBtn.innerHTML = isPlaying ? `${C.icon("pause", 12)} 일시정지` : `${C.icon("play", 12)} 재생`;
     elPlayBtn.classList.toggle("active", isPlaying);
+    elPlayBtn.setAttribute("aria-pressed", String(isPlaying));
     elHudTrack.textContent = currentTitle;
     if (isLoading) {
       elModeLabel.textContent = "ENGINE: LOADING...";
@@ -718,6 +721,11 @@
     }
     seeking = false;
   });
+  ["pointerup", "mouseup", "touchend", "blur"].forEach((ev) => {
+    elSeek.addEventListener(ev, () => {
+      seeking = false;
+    });
+  });
 
   elVol.addEventListener("input", () => {
     fx.volume = parseFloat(elVol.value);
@@ -736,7 +744,15 @@
   const fileInput = document.getElementById("custom-file-input");
   const dropZone = document.getElementById("drop-zone");
   fileInput.addEventListener("change", () => {
-    if (fileInput.files && fileInput.files[0]) loadCustomFile(fileInput.files[0]);
+    const file = fileInput.files && fileInput.files[0];
+    fileInput.value = "";
+    if (file) loadCustomFile(file);
+  });
+  dropZone.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      fileInput.click();
+    }
   });
   dropZone.addEventListener("dragover", (e) => {
     e.preventDefault();
@@ -905,11 +921,31 @@
     }
   );
 
-  // 비주얼라이저 (예전 레트로 디자인 + 로그 스케일 96밴드) & 플레이헤드 적분 & 8D 패닝 루프
+  // 비주얼라이저 (HiDPI 대응 + 로그 스케일 96밴드) & 플레이헤드 적분 & 8D 패닝 루프
   const BAR_COUNT = 96;
   const freqData = new Uint8Array(2048);
   const waveData = new Uint8Array(2048);
   const smoothedBars = new Float32Array(BAR_COUNT);
+  let visW = 760;
+  let visH = 155;
+
+  function resizeVisCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const nextW = Math.max(240, Math.round(rect.width || 760));
+    const nextH = Math.max(100, Math.round(rect.height || 155));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    visW = nextW;
+    visH = nextH;
+    const bw = Math.round(nextW * dpr);
+    const bh = Math.round(nextH * dpr);
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+    }
+    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeVisCanvas();
+  window.addEventListener("resize", resizeVisCanvas);
 
   function renderFrame(nowMs) {
     requestAnimationFrame(renderFrame);
@@ -941,8 +977,8 @@
     }
 
     // 캔버스 렌더링 (예전 반투명 잔상 배경)
-    const w = canvas.width;
-    const h = canvas.height;
+    const w = visW;
+    const h = visH;
     const chaos = computeChaos();
 
     ctx2d.fillStyle = chaos >= 75 ? "rgba(22, 5, 18, 0.38)" : "rgba(8, 6, 18, 0.45)";

@@ -21,9 +21,11 @@
       if (!frame.src) frame.src = "https://zeun-b174.github.io/Lustyx/playground/";
       embedWrap.style.display = "block";
       embedBtn.textContent = "✕ 플레이그라운드 닫기";
+      embedBtn.setAttribute("aria-expanded", "true");
     } else {
       embedWrap.style.display = "none";
       embedBtn.innerHTML = `${C.icon("screen", 12)} 이 창 안에서 플레이그라운드 열기`;
+      embedBtn.setAttribute("aria-expanded", "false");
     }
   });
 
@@ -55,12 +57,14 @@
     isProf = !isProf;
     C.playSfx("click");
     profBtn.classList.toggle("active", isProf);
+    profBtn.setAttribute("aria-pressed", String(isProf));
     profBtn.innerHTML = `${C.icon("grad", 13)} ${isProf ? "교수님 ON" : "교수님 모드"}`;
 
     if (isProf) {
       embedOpen = false;
       embedWrap.style.display = "none";
       embedBtn.innerHTML = `${C.icon("screen", 12)} 이 창 안에서 플레이그라운드 열기`;
+      embedBtn.setAttribute("aria-expanded", "false");
       document.getElementById("win-title").innerHTML = `${C.icon("doc", 14)} Compiler Research — Academic Report`;
       document.getElementById("side-emoji").innerHTML = C.icon("doc", 38);
       document.getElementById("page-heading").textContent = "Custom-DSL Interpreter";

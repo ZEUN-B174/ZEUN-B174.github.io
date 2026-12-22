@@ -5,75 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>XEWNISTAN | ZEUN Web</title>
   <link rel="icon" href="../assets/img/avatar.png" />
+  <meta name="description" content="자각몽 기계 드림링크로 허수의 바다를 탐사하는 Ren'Py 기반 턴제 로그라이트 게임 XEWNISTAN 소개 및 미니 체험." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEUN Web" />
+  <meta property="og:title" content="XEWNISTAN | ZEUN Web" />
+  <meta property="og:description" content="자각몽 기계 드림링크로 허수의 바다를 탐사하는 Ren'Py 기반 턴제 로그라이트 게임 XEWNISTAN 소개 및 미니 체험." />
+  <meta property="og:image" content="https://zeun-b174.github.io/assets/img/avatar.png" />
+  <meta name="twitter:card" content="summary" />
+  <script>try{if(localStorage.getItem("zeun_theme")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
   <link rel="stylesheet" href="../css/style.css" />
-  <style>
-    .dream-shell { transition: filter 0.4s ease; }
-    .bars-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    @media (max-width: 640px) { .bars-grid { grid-template-columns: 1fr; } }
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .stat-bar-wrap {
-      height: 15px;
-      background: #141122;
-      border: 2px inset var(--border-dark);
-      overflow: hidden;
-    }
-    .mp-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #3b82f6, #06b6d4);
-      transition: width 0.35s ease, background 0.35s ease;
-    }
-    .san-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #6c5ce7, #c084fc);
-      transition: width 0.35s ease, background 0.35s ease;
-    }
-    .encounter-box {
-      background: var(--win-bg);
-      border: 2px inset var(--border-dark);
-      padding: 14px;
-      margin-bottom: 12px;
-      min-height: 92px;
-    }
-    .encounter-title { font-weight: 800; color: var(--accent); margin-bottom: 4px; font-size: 14px; }
-    .encounter-text { font-size: 13px; color: var(--text); }
-    .check-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
-    .check-list li { padding: 6px 10px; background: var(--win-bg); border: 1px solid var(--border-dark); }
-  </style>
+  <link rel="stylesheet" href="../css/xewnistan.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <div id="surface-view" class="dream-shell">
     <div class="win-titlebar">
       <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="planet" data-size="14"></span> XEWNISTAN — ZEUN Web Browser</span>
       <div class="win-controls">
-        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" aria-label="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
     </div>
 
     <div class="win-menubar">
       <div class="mono"><strong>PROJECTS</strong> · /projects/xewnistan</div>
       <div style="display:flex; gap:6px;">
-        <button class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
-        <button class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
+        <button type="button" class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
+        <button type="button" class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
       </div>
     </div>
 
     <div class="win-addressbar">
-      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
-      <input type="text" class="address-input" value="https://zeun-b174.github.io/projects/xewnistan.html" readonly />
+      <div class="browser-nav-btns">
+        <button type="button" class="btn-retro browser-nav-btn" data-nav-back="../index.html" title="뒤로가기" aria-label="이전 페이지로 뒤로가기"><span data-icon="back" data-size="13"></span></button>
+        <a class="btn-retro browser-nav-btn" href="../index.html" title="홈으로" aria-label="홈으로 이동"><span data-icon="home" data-size="13"></span></a>
+      </div>
+      <span class="mono" style="color:var(--muted);">URL</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/projects/xewnistan.html" aria-label="현재 페이지 URL" readonly />
       <a class="btn-retro primary" href="https://github.com/ZEUN-B174/XEWNISTAN" target="_blank" rel="noopener"><span data-icon="github" data-size="12"></span> GitHub</a>
     </div>
 
@@ -105,7 +73,7 @@
       </aside>
 
       <!-- 우측 메인 영역 -->
-      <main class="explorer-right">
+      <main class="explorer-right" id="main-content">
 
         <section class="win-inset">
           <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="doc" data-size="12"></span> 주요 특징</span><span>DESIGN DOC</span></div>
@@ -152,7 +120,7 @@
             </div>
           </div>
 
-          <div class="encounter-box">
+          <div class="encounter-box" aria-live="polite">
             <div class="encounter-title" id="enc-title"><span data-icon="moon" data-size="13"></span> 드림링크 베타 테스트 대기 중...</div>
             <p class="encounter-text" id="enc-text">
               정신력이 0이 되면 악몽에 패배해 게임오버(자각몽 레벨 상승)되며, 이성치가 낮아질수록 화면과 선택지가 변질됩니다!
@@ -160,8 +128,8 @@
           </div>
 
           <div id="choice-area" style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button class="btn-retro primary" id="next-node-btn"><span data-icon="vortex" data-size="12"></span> 다음 꿈 노드 탐사</button>
-            <button class="btn-retro" id="wake-btn"><span data-icon="coffee" data-size="12"></span> 드림링크 초기화</button>
+            <button type="button" class="btn-retro primary" id="next-node-btn"><span data-icon="vortex" data-size="12"></span> 다음 꿈 노드 탐사</button>
+            <button type="button" class="btn-retro" id="wake-btn"><span data-icon="coffee" data-size="12"></span> 드림링크 초기화</button>
           </div>
         </section>
 

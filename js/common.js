@@ -86,21 +86,27 @@
     setInterval(tick, 1000);
   }
 
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
   function setThemeBtnContent(btn, isDark) {
     if (!btn) return;
     btn.innerHTML = isDark ? `${icon("sun", 13)} 라이트` : `${icon("moon", 13)} 다크`;
+    btn.setAttribute("aria-pressed", String(Boolean(isDark)));
   }
 
   function initTheme(btnSelector, opts) {
     const btn = document.querySelector(btnSelector || "#theme-toggle-btn");
     const isDark = storageGet(STORAGE_THEME) === "dark";
-    if (isDark) {
-      document.body.classList.add("dark-mode");
-    }
+    document.documentElement.classList.toggle("dark-mode", isDark);
+    document.body.classList.toggle("dark-mode", isDark);
     setThemeBtnContent(btn, isDark);
     if (opts && opts.bindClick && btn) {
       btn.addEventListener("click", () => {
-        const nextDark = document.body.classList.toggle("dark-mode");
+        const nextDark = !document.body.classList.contains("dark-mode");
+        document.documentElement.classList.toggle("dark-mode", nextDark);
+        document.body.classList.toggle("dark-mode", nextDark);
         storageSet(STORAGE_THEME, nextDark ? "dark" : "light");
         setThemeBtnContent(btn, nextDark);
         playSfx("click");
@@ -116,6 +122,9 @@
       c.id = "toast-container";
       document.body.appendChild(c);
     }
+    if (!c.hasAttribute("role")) c.setAttribute("role", "status");
+    if (!c.hasAttribute("aria-live")) c.setAttribute("aria-live", "polite");
+    if (!c.hasAttribute("aria-atomic")) c.setAttribute("aria-atomic", "false");
     return c;
   }
 
@@ -180,7 +189,7 @@
     const cfg = opts || {};
     const root = cfg.root || ".";
     const current = cfg.current || "";
-    const cur = (key) => (current === key ? ' class="current"' : "");
+    const cur = (key) => (current === key ? ' class="current" aria-current="page"' : "");
 
     el.innerHTML = [
       `<li><a href="${root}/index.html"${cur("index")}>${icon("home", 13)} 홈 (Surface)</a></li>`,
@@ -220,6 +229,7 @@
   }
 
   function spawnConfetti(count) {
+    if (prefersReducedMotion()) return;
     const total = count || 42;
     const colors = ["#ff7eb3", "#ffd166", "#7bdff2", "#a29bfe", "#00ff9d", "#ff6b6b"];
     for (let i = 0; i < total; i++) {
@@ -248,6 +258,7 @@
     btn.innerHTML = enabled
       ? `${icon("speaker", 13)} 효과음 ON`
       : `${icon("mute", 13)} 효과음 OFF`;
+    btn.setAttribute("aria-pressed", String(Boolean(enabled)));
   }
 
   function setSfxEnabled(on) {
@@ -391,10 +402,46 @@
     }
   }
 
+  function initNavBack(scope) {
+    const root = scope || document;
+    root.querySelectorAll("[data-nav-back]").forEach((btn) => {
+      if (btn.dataset.navBackBound === "1") return;
+      btn.dataset.navBackBound = "1";
+      btn.addEventListener("click", () => {
+        playSfx("click");
+        const fallback = btn.getAttribute("data-nav-back") || "../index.html";
+        let canGoBack = false;
+        if (window.history.length > 1 && document.referrer) {
+          try {
+            const ref = new URL(document.referrer);
+            const cur = window.location;
+            const sameSite = cur.protocol === "file:"
+              ? ref.protocol === "file:"
+              : ref.origin === cur.origin;
+            if (sameSite && ref.href !== cur.href) {
+              canGoBack = true;
+            }
+          } catch {
+            canGoBack = false;
+          }
+        }
+        if (canGoBack) {
+          window.history.back();
+        } else {
+          window.location.href = fallback;
+        }
+      });
+    });
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => hydrateIcons());
+    document.addEventListener("DOMContentLoaded", () => {
+      hydrateIcons();
+      initNavBack();
+    });
   } else {
     hydrateIcons();
+    initNavBack();
   }
 
   window.ZeunCommon = {
@@ -413,6 +460,7 @@
     setThemeBtnContent,
     initClock,
     initTheme,
+    initNavBack,
     isSfxEnabled,
     setSfxEnabled,
     initSfxToggle,
@@ -425,6 +473,7 @@
     renderDirectoryTree,
     isBirthdayToday,
     getDaysUntilBirthday,
+    prefersReducedMotion,
     spawnConfetti
   };
 })();

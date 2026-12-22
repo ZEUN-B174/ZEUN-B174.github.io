@@ -1,0 +1,189 @@
+.ide-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 270px 1fr 330px;
+  gap: 12px;
+  padding: 12px;
+  min-height: 0;
+}
+@media (max-width: 1020px) { .ide-grid { grid-template-columns: 1fr; } }
+
+.ide-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 420px;
+}
+
+/* 블록 공통 스타일 (스크래치 짝퉁!) */
+.block-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+
+.code-block {
+  position: relative;
+  padding: 8px 11px;
+  border-radius: 6px;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 2px 3px 0 rgba(0, 0, 0, 0.22);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: transform 0.12s ease, outline 0.12s ease;
+}
+.code-block.palette-item { cursor: pointer; width: 100%; font-family: inherit; text-align: left; }
+.code-block.palette-item:hover { filter: brightness(1.08); transform: translateX(3px); }
+
+/* 블록 카테고리 색 */
+.blk-event   { background: #f59e0b; border-radius: 14px 14px 4px 4px; }
+.blk-motion  { background: #3b82f6; }
+.blk-looks   { background: #9333ea; }
+.blk-sound   { background: #ec4899; }
+.blk-control { background: #eab308; color: #1e1b2e; text-shadow: none; }
+.blk-cursed  { background: #dc2626; }
+
+.blk-input {
+  background: #fff;
+  color: #111;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
+  font-size: 11px;
+  font-weight: 400;
+  width: 68px;
+}
+.blk-input.wide { width: 96px; }
+
+/* 조립된 스크립트 블록 */
+.workspace-area {
+  flex: 1;
+  background: var(--win-bg);
+  background-image: radial-gradient(var(--border-dark) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 2px inset var(--border-dark);
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stacked-block {
+  max-width: 440px;
+}
+.stacked-block.running {
+  outline: 3px solid #fde047;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.8);
+  transform: scale(1.03) !important;
+  z-index: 5;
+}
+
+.blk-actions { display: flex; gap: 3px; flex-shrink: 0; }
+.blk-mini-btn {
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.85);
+  color: #111;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 2px 5px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* 무대(Stage) & 발그림 고양이 */
+.stage-box {
+  position: relative;
+  height: 245px;
+  background: #ffffff;
+  border: 2px inset var(--border-dark);
+  overflow: hidden;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+:root.dark-mode .stage-box, body.dark-mode .stage-box { background: #1e1b2e; }
+:root.dark-mode #cat-svg line,
+body.dark-mode #cat-svg line,
+:root.dark-mode #cat-svg polygon,
+body.dark-mode #cat-svg polygon,
+:root.dark-mode #cat-svg ellipse,
+body.dark-mode #cat-svg ellipse { stroke: #f4f1ff; }
+
+.stage-grid-label {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 10px;
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
+  color: var(--muted);
+}
+
+#cat-actor {
+  position: relative;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#cat-bubble {
+  position: absolute;
+  top: -38px;
+  background: #fff;
+  color: #111;
+  border: 2px solid #111;
+  border-radius: 10px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  display: none;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+#cat-boom {
+  display: none;
+  font-size: 62px;
+  line-height: 1;
+}
+
+/* 억지 콘솔 & 스파게티 코드 출력 */
+.console-box {
+  flex: 1;
+  background: #0d0b14;
+  color: #00ff88;
+  border: 2px inset #444;
+  padding: 10px;
+  font-family: "NeoDunggeunmo Code", "Galmuri11", Consolas, monospace;
+  font-size: 11px;
+  overflow-y: auto;
+  min-height: 150px;
+  max-height: 240px;
+  white-space: pre-wrap;
+}
+
+/* 가짜 블루스크린 오버레이 */
+#fake-bsod {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0078d7;
+  color: #fff;
+  z-index: 10000;
+  padding: 48px 32px;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  cursor: pointer;
+}
+#fake-bsod h1 { font-size: 72px; font-weight: 300; margin-bottom: 16px; }
+#fake-bsod p { font-size: 18px; max-width: 620px; line-height: 1.6; }

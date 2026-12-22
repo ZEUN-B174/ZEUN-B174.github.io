@@ -5,14 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZEUN Web | 제언</title>
   <link rel="icon" href="./assets/img/avatar.png" />
+  <meta name="description" content="컴퓨터공학을 전공하는 제언(ZEUN)의 레트로 브라우저 포트폴리오. 웹 게임 5종, XEWNISTAN, Lustyx, 그리고 숨겨진 딥 웹 아지트." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEUN Web" />
+  <meta property="og:title" content="ZEUN Web | 제언" />
+  <meta property="og:description" content="컴퓨터공학을 전공하는 제언(ZEUN)의 레트로 브라우저 포트폴리오. 웹 게임 5종, XEWNISTAN, Lustyx, 그리고 숨겨진 딥 웹 아지트." />
+  <meta property="og:image" content="https://zeun-b174.github.io/assets/img/avatar.png" />
+  <meta name="twitter:card" content="summary" />
+  <script>try{if(localStorage.getItem("zeun_theme")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <div id="blackout-overlay"></div>
-  <button id="breaker-btn">[<span data-icon="bolt" data-size="13"></span> 두꺼비집: OFF]</button>
+  <button type="button" id="breaker-btn" aria-label="두꺼비집 켜기">[<span data-icon="bolt" data-size="13"></span> 두꺼비집: OFF]</button>
   <div id="gacha-flash"></div>
-  <div id="toast-container"></div>
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
 
   <!-- =========================================
        레트로 웹 브라우저 (표면 웹)
@@ -23,8 +32,8 @@
     <div id="birthday-banner" class="fallable">
       <span><span data-icon="cake" data-size="14"></span> HAPPY BIRTHDAY ZEUN! 오늘은 제언(03.02)의 생일입니다!</span>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-retro primary" id="blow-candles-btn"><span data-icon="sparkle" data-size="13"></span> 생일 촛불 끄기</button>
-        <button class="btn-retro" id="close-bday-banner-btn">닫기</button>
+        <button type="button" class="btn-retro primary" id="blow-candles-btn"><span data-icon="sparkle" data-size="13"></span> 생일 촛불 끄기</button>
+        <button type="button" class="btn-retro" id="close-bday-banner-btn">닫기</button>
       </div>
     </div>
 
@@ -32,9 +41,9 @@
     <div class="win-titlebar fallable">
       <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="globe" data-size="14"></span> ZEUN Web Browser — https://zeun-b174.github.io/</span>
       <div class="win-controls">
-        <button class="win-ctrl-btn" id="fake-min-btn" title="최소화">_</button>
-        <button class="win-ctrl-btn" id="fake-max-btn" title="최대화">□</button>
-        <button class="win-ctrl-btn" id="fake-close-btn" title="닫기">✕</button>
+        <button type="button" class="win-ctrl-btn" id="fake-min-btn" title="최소화" aria-label="최소화">_</button>
+        <button type="button" class="win-ctrl-btn" id="fake-max-btn" title="최대화" aria-label="최대화">□</button>
+        <button type="button" class="win-ctrl-btn" id="fake-close-btn" title="닫기" aria-label="닫기">✕</button>
       </div>
     </div>
 
@@ -43,17 +52,17 @@
       <div class="mono"><strong>SURFACE</strong> · /</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
         <button type="button" class="btn-retro" id="konami-badge" title="클릭해서 피버 모드 해제"><span data-icon="star" data-size="12"></span> 5★ CHEAT ON</button>
-        <button class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
-        <button class="btn-retro" id="prof-mode-btn"><span data-icon="grad" data-size="13"></span> 교수님 모드</button>
-        <button class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
+        <button type="button" class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
+        <button type="button" class="btn-retro" id="prof-mode-btn" aria-pressed="false"><span data-icon="grad" data-size="13"></span> 교수님 모드</button>
+        <button type="button" class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
       </div>
     </div>
 
     <!-- 주소창 -->
     <div class="win-addressbar fallable">
-      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
-      <input type="text" class="address-input" id="fake-url-input" value="https://zeun-b174.github.io/" />
-      <button class="btn-retro" id="fake-go-btn">이동</button>
+      <span class="mono" style="color:var(--muted);">URL</span>
+      <input type="text" class="address-input" id="fake-url-input" value="https://zeun-b174.github.io/" aria-label="브라우저 주소창" />
+      <button type="button" class="btn-retro" id="fake-go-btn">이동</button>
     </div>
 
     <!-- 메인 2단 레이아웃 -->
@@ -72,6 +81,9 @@
               src="./assets/img/avatar.png"
               onerror="this.onerror=null; this.src='https://github.com/ZEUN-B174.png';"
               alt="ZEUN 프로필"
+              role="button"
+              tabindex="0"
+              aria-label="제언 프로필 아바타 회전시키기"
             />
             <div id="rpm-badge" class="rpm-badge">0 RPM</div>
           </div>
@@ -111,13 +123,13 @@
           <div style="display:flex; flex-direction:column; gap:6px;">
             <a class="btn-retro" href="./deepweb/index.html" style="justify-content:center;"><span data-icon="lock" data-size="13"></span> 딥 웹 방화벽 (재도전)</a>
             <a class="btn-retro primary" href="./deepweb/hideout.html" style="justify-content:center;"><span data-icon="unlock" data-size="13"></span> 비밀 아지트 직통</a>
-            <button class="btn-retro" id="reset-save-btn" style="justify-content:center;"><span data-icon="refresh" data-size="13"></span> 기록 초기화</button>
+            <button type="button" class="btn-retro" id="reset-save-btn" style="justify-content:center;"><span data-icon="refresh" data-size="13"></span> 기록 초기화</button>
           </div>
         </section>
       </aside>
 
       <!-- [우측 메인] 상태 + 5열 게임 카트리지 + 프로젝트 2열 + 취미/사이트 로그 -->
-      <main class="explorer-right">
+      <main class="explorer-right" id="main-content">
 
         <!-- B안: neofetch 터미널 프로필 카드 -->
         <section class="win-inset neofetch-panel fallable">
@@ -285,7 +297,7 @@
                 <span class="chip"><span data-icon="music" data-size="12"></span> 작곡</span>
                 <span class="chip"><span data-icon="train" data-size="12"></span> 붕괴: 스타레일</span>
                 <span class="chip"><span data-icon="sparkle" data-size="12"></span> 서브컬처 게임</span>
-                <button type="button" class="chip interactive" id="vibe-chip"><span data-icon="terminal" data-size="12"></span> Vibe Coding(?)</button>
+                <button type="button" class="chip interactive" id="vibe-chip" aria-pressed="false"><span data-icon="terminal" data-size="12"></span> Vibe Coding(?)</button>
               </div>
             </section>
 
@@ -311,10 +323,10 @@
     <!-- 하단 브라우저 푸터 -->
     <footer class="taskbar fallable" id="taskbar">
       <div class="task-left">
-        <span id="copyright-trigger">© 2026 ZEUN</span>
+        <button type="button" id="copyright-trigger">© 2026 ZEUN</button>
       </div>
       <div class="task-right">
-        <button id="trashcan-btn" title="수상한 휴지통"><span data-icon="trash" data-size="15"></span></button>
+        <button type="button" id="trashcan-btn" title="수상한 휴지통" aria-label="수상한 휴지통"><span data-icon="trash" data-size="15"></span></button>
         <div class="task-clock" id="task-clock">00:00:00</div>
       </div>
     </footer>

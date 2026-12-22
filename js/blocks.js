@@ -104,6 +104,7 @@
         const inp = document.createElement("input");
         inp.className = `blk-input ${def.wide ? "wide" : ""}`;
         inp.value = blk.val;
+        inp.setAttribute("aria-label", `${def.label} 값 입력`);
         inp.addEventListener("input", () => { blk.val = inp.value; });
         left.appendChild(inp);
         if (def.unit) {
@@ -116,9 +117,9 @@
       const actions = document.createElement("div");
       actions.className = "blk-actions";
       actions.innerHTML = `
-        <button class="blk-mini-btn" title="위로">▲</button>
-        <button class="blk-mini-btn" title="아래로">▼</button>
-        <button class="blk-mini-btn" title="삭제">✕</button>
+        <button type="button" class="blk-mini-btn" title="위로" aria-label="위로 이동">▲</button>
+        <button type="button" class="blk-mini-btn" title="아래로" aria-label="아래로 이동">▼</button>
+        <button type="button" class="blk-mini-btn" title="삭제" aria-label="블록 삭제">✕</button>
       `;
       const [upBtn, downBtn, delBtn] = actions.querySelectorAll("button");
       upBtn.addEventListener("click", () => {
@@ -182,6 +183,11 @@
   }
 
   bsodEl.addEventListener("click", dismissBsod);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && bsodEl.style.display === "block") {
+      dismissBsod();
+    }
+  });
 
   function updateCatVisual() {
     catActor.style.transform = `translate(${cat.x}px, ${cat.y}px) rotate(${cat.rot}deg) scale(${cat.sx}, ${cat.sy})`;

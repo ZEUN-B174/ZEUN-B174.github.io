@@ -1,0 +1,300 @@
+/* =========================================
+   PASTEL FRUIT CAFE SKIN (with Midnight Berry Bar dark mode)
+   ========================================= */
+:root {
+  --desk-bg: #fff2f6;
+  --desk-grid: rgba(255, 118, 168, 0.16);
+  --win-bg: #fff7f9;
+  --win-panel: #fffdf9;
+  --text: #4a2335;
+  --muted: #8c5970;
+  --accent: #ec4899;
+  --accent-2: #f9a8d4;
+  --border-light: #ffffff;
+  --border-dark: #d9a3b8;
+  --border-deep: #7a3452;
+  --title-grad: linear-gradient(90deg, #ff6b9d, #ff9e7d);
+}
+:root.dark-mode, body.dark-mode {
+  --desk-bg: #160c1f;
+  --desk-grid: rgba(255, 107, 157, 0.12);
+  --win-bg: #22132e;
+  --win-panel: #1b0f26;
+  --text: #fff0f7;
+  --muted: #d1a3bb;
+  --accent: #ff6b9d;
+  --accent-2: #c084fc;
+  --border-light: #4d2c63;
+  --border-dark: #100817;
+  --border-deep: #09040d;
+  --title-grad: linear-gradient(90deg, #701a4e, #a21caf);
+}
+
+body {
+  background-color: var(--desk-bg);
+  background-image:
+    radial-gradient(var(--desk-grid) 2px, transparent 2px);
+  background-size: 20px 20px;
+  font-family: "Gowun Dodum", "Galmuri11", sans-serif;
+}
+#surface-view {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 179, 209, 0.28), transparent 36%),
+    radial-gradient(circle at 88% 85%, rgba(255, 224, 178, 0.28), transparent 38%),
+    var(--win-bg);
+}
+:root.dark-mode #surface-view, body.dark-mode #surface-view {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 107, 157, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 85%, rgba(168, 85, 247, 0.14), transparent 38%),
+    var(--win-bg);
+}
+
+.explorer-split .win-inset {
+  border-radius: 14px;
+  border: 2px solid var(--border-dark);
+  box-shadow: 0 4px 12px rgba(122, 52, 82, 0.08);
+}
+.profile-box h1,
+.result-name,
+.cafe-title-font,
+.ing-btn,
+.magic-btn,
+#mix-btn {
+  font-family: "Jua", "Gowun Dodum", sans-serif;
+  letter-spacing: 0.01em;
+}
+.profile-box h1 { color: var(--accent); font-size: 21px; }
+.pixel-tag {
+  border-radius: 999px;
+  border-color: var(--accent-2);
+  background: rgba(236, 72, 153, 0.1);
+  color: var(--accent);
+  font-family: "Jua", "Gowun Dodum", sans-serif;
+}
+.btn-retro {
+  border-radius: 10px;
+}
+.cafe-svg {
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 780px) { .lab-grid { grid-template-columns: 1fr; } }
+
+/* 유리컵 시각화 (빨대 + 광택 + 얼음) */
+.cup-stage {
+  background: var(--win-bg);
+  border: 2px dashed var(--border-dark);
+  border-radius: 14px;
+  padding: 26px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cup-wrapper {
+  position: relative;
+  padding-top: 22px;
+}
+.cup-straw {
+  position: absolute;
+  top: 0;
+  right: 26px;
+  width: 11px;
+  height: 110px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffffff 0px,
+    #ffffff 6px,
+    #ff6b9d 6px,
+    #ff6b9d 12px
+  );
+  border: 2px solid var(--border-deep);
+  border-radius: 4px;
+  transform: rotate(11deg);
+  transform-origin: bottom center;
+  z-index: 1;
+}
+
+.glass-cup {
+  position: relative;
+  z-index: 2;
+  width: 122px;
+  height: 152px;
+  border: 4px solid var(--border-deep);
+  border-top: none;
+  border-radius: 0 0 24px 24px;
+  background: rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 14px rgba(122, 52, 82, 0.12),
+    0 8px 18px rgba(122, 52, 82, 0.15);
+}
+.glass-cup::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 16px;
+  left: 12px;
+  width: 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.12));
+  pointer-events: none;
+  z-index: 4;
+}
+.cup-ice {
+  position: absolute;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.42);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+  z-index: 3;
+}
+.cup-ice.i1 { width: 24px; height: 22px; top: 14px; left: 26px; transform: rotate(-14deg); }
+.cup-ice.i2 { width: 22px; height: 20px; top: 28px; right: 24px; transform: rotate(18deg); }
+
+.glass-cup.blending { animation: shake 0.25s infinite; }
+
+.cup-liquid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: #ff85b3;
+  transition: height 0.35s ease, background 0.4s ease;
+}
+
+.cup-liquid.magic {
+  background-size: 200% 200% !important;
+  animation: magicFlow 2.4s ease infinite;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
+}
+@keyframes magicFlow {
+  0% { filter: hue-rotate(0deg) brightness(1.05); }
+  50% { filter: hue-rotate(70deg) brightness(1.2); }
+  100% { filter: hue-rotate(0deg) brightness(1.05); }
+}
+
+.choco-chips {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+  background-image:
+    linear-gradient(118deg, transparent 44%, rgba(56, 29, 20, 0.88) 44%, rgba(56, 29, 20, 0.88) 54%, transparent 54%),
+    linear-gradient(62deg, transparent 46%, rgba(82, 43, 30, 0.78) 46%, rgba(82, 43, 30, 0.78) 53%, transparent 53%),
+    linear-gradient(142deg, transparent 47%, rgba(36, 18, 12, 0.75) 47%, rgba(36, 18, 12, 0.75) 53%, transparent 53%);
+  background-size: 28px 26px, 34px 30px, 24px 24px;
+  background-position: 4px 10px, 16px 4px, 10px 18px;
+  opacity: 0.72;
+}
+.cup-liquid.has-mint .choco-chips { display: block; }
+.cup-liquid.has-mint::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 11px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.68), rgba(255,255,255,0));
+  pointer-events: none;
+}
+
+.magic-aura {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 16px;
+  display: none;
+  z-index: 5;
+}
+.glass-cup.magic-on .magic-aura { display: block; }
+
+/* 재료 버튼 */
+.ing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ing-btn {
+  justify-content: center;
+  padding: 10px 10px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.ing-btn.selected {
+  background: linear-gradient(180deg, #ff6b9d, #ec4899);
+  color: #fff;
+  border-color: #9d174d;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.45);
+}
+
+.magic-btn {
+  border-radius: 12px;
+  font-size: 14px;
+}
+.magic-btn.selected {
+  background: linear-gradient(90deg, #9333ea, #ec4899);
+  color: #fff;
+  border-color: #581c87;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.4);
+}
+
+/* 결과 카드 */
+.result-box {
+  background: var(--win-bg);
+  border: 2px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 14px;
+  min-height: 108px;
+}
+.result-name { font-size: 19px; font-weight: 400; color: var(--accent); margin-bottom: 4px; }
+.result-tag { font-size: 11.5px; margin-bottom: 8px; display: inline-block; }
+.result-desc { font-size: 13.5px; color: var(--text); }
+
+/* 주문 모드 박스 */
+#order-panel {
+  display: none;
+  background: var(--win-bg);
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+/* 도감 그리드 */
+.dex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+.dex-item {
+  background: var(--win-bg);
+  border: 1.5px solid var(--border-dark);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.dex-item.found {
+  border-color: var(--accent);
+  color: var(--text);
+  cursor: pointer;
+}
+.dex-item.found:hover { filter: brightness(1.03); transform: translateY(-1px); }
+.dex-item strong { display: block; font-size: 13px; font-family: "Jua", "Gowun Dodum", sans-serif; font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-cup.blending, .cup-liquid.magic { animation: none !important; }
+}

@@ -5,18 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>b174.onion/gate — ZEUN Onion Browser</title>
   <link rel="icon" href="../assets/img/avatar.png" />
+  <meta name="description" content="표면 웹 너머 b174.onion 방화벽 게이트. 보안 노드 3개를 돌파해 제언의 비밀 아지트에 입장하세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEUN Web" />
+  <meta property="og:title" content="b174.onion/gate — ZEUN Onion Browser" />
+  <meta property="og:description" content="표면 웹 너머 b174.onion 방화벽 게이트. 보안 노드 3개를 돌파해 제언의 비밀 아지트에 입장하세요." />
+  <meta property="og:image" content="https://zeun-b174.github.io/assets/img/avatar.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="../css/deepweb.css" />
 </head>
 <body class="deepweb-body">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <div class="crt-overlay" aria-hidden="true"></div>
-  <div id="toast-container"></div>
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
 
   <div id="dw-shell">
     <!-- 어니언 브라우저 타이틀바 -->
     <div class="dw-titlebar">
       <span class="dw-title-left"><span data-icon="onion" data-size="14"></span> ZEUN Onion Browser — zeun://b174.onion/gate</span>
-      <a class="dw-ctrl-btn" href="../index.html" title="표면 웹으로 탈출">✕</a>
+      <a class="dw-ctrl-btn" href="../index.html" title="표면 웹으로 탈출" aria-label="표면 웹으로 탈출">✕</a>
     </div>
 
     <!-- URL 바 -->
@@ -56,7 +64,7 @@
 
         <!-- 포털 열림 제어판 (좌측 상시 표시) -->
         <section class="portal-panel" id="exit-panel">
-          <div id="exit-progress" style="font-weight:800; font-size:12.5px; margin-bottom:10px;">해제된 보안 노드: 0 / 3</div>
+          <div id="exit-progress" aria-live="polite" style="font-weight:800; font-size:12.5px; margin-bottom:10px;">해제된 보안 노드: 0 / 3</div>
           <button type="button" class="btn-dw primary" id="exit-door-btn" disabled style="width:100%; justify-content:center; padding:9px 12px;">
             <span data-icon="lock" data-size="12"></span> 아지트 포털이 잠겨 있습니다
           </button>
@@ -64,7 +72,7 @@
       </aside>
 
       <!-- 우측 메인: 전광판 + 보안 노드 3종 -->
-      <main class="dw-right">
+      <main class="dw-right" id="main-content">
         <div class="retro-ticker">
           <span>★ [DEEP WEB NODE: B174] 표면 웹 너머에 도착했습니다 ★ 보안 노드 3개를 해제하면 제언의 비밀 아지트가 열립니다 ★ (혹시 F12 콘솔을 열어보셨나요?) ★</span>
         </div>
@@ -80,11 +88,11 @@
             <div id="flashlight-beam"></div>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <button type="button" class="btn-dw" id="toggle-light-btn"><span data-icon="sparkle" data-size="12"></span> 패킷 스캐너 켜기</button>
-            <input type="text" id="code-input" class="dw-input" placeholder="접근 키 입력" />
+            <button type="button" class="btn-dw" id="toggle-light-btn" aria-pressed="false"><span data-icon="sparkle" data-size="12"></span> 패킷 스캐너 켜기</button>
+            <input type="text" id="code-input" class="dw-input" placeholder="접근 키 입력" aria-label="블랙월 접근 키 입력" />
             <button type="button" class="btn-dw primary" id="code-submit-btn">인증</button>
           </div>
-          <div class="log-text" id="log-1"></div>
+          <div class="log-text" id="log-1" aria-live="polite"></div>
         </section>
 
         <!-- NODE 02: 도망치는 세션 토큰 -->
@@ -96,7 +104,7 @@
           <div id="key-arena">
             <button type="button" class="btn-dw primary" id="runaway-key"><span data-icon="unlock" data-size="12"></span> 세션 키</button>
           </div>
-          <div class="log-text" id="log-2">저 세션 키를 잡아야 합니다. (키보드 Tab + Enter 는... 반칙인데)</div>
+          <div class="log-text" id="log-2" aria-live="polite">저 세션 키를 잡아야 합니다. (키보드 Tab + Enter 는... 반칙인데)</div>
         </section>
 
         <!-- NODE 03: 128-bit 철벽 방화벽 & 별 수호자 -->
@@ -109,7 +117,7 @@
             <button type="button" class="btn-dw" id="knock-safe-btn"><span data-icon="terminal" data-size="12"></span> 방화벽 핑 때리기</button>
             <button type="button" class="btn-dw accent" id="feed-star-btn" disabled><span data-icon="sparkle" data-size="12"></span> 별 수호자에게 눅눅한 감자칩 먹이기</button>
           </div>
-          <div class="log-text" id="log-3"></div>
+          <div class="log-text" id="log-3" aria-live="polite"></div>
         </section>
       </main>
     </div>

@@ -5,395 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Frutiger Aero 2008 | ZEUN Web</title>
   <link rel="icon" href="../assets/img/avatar.png" />
+  <meta name="description" content="맑고 투명한 2008 프루티거 에어로 감성. 유리 어항 열대어 먹이주기, 비눗방울, 아쿠아 효과음." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEUN Web" />
+  <meta property="og:title" content="Frutiger Aero 2008 | ZEUN Web" />
+  <meta property="og:description" content="맑고 투명한 2008 프루티거 에어로 감성. 유리 어항 열대어 먹이주기, 비눗방울, 아쿠아 효과음." />
+  <meta property="og:image" content="https://zeun-b174.github.io/assets/img/avatar.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700;800&display=swap" />
   <link rel="stylesheet" href="../css/style.css" />
-  <style>
-    /* =========================================
-       FRUTIGER AERO 2008 GLASS SKIN (on ZEUN_OS)
-       ========================================= */
-    :root, body.aero-page {
-      --bg-sky: linear-gradient(180deg, #0078d7 0%, #24c6f5 46%, #88e8ff 64%, #5cd85a 66%, #1f9e3a 100%);
-      --glass-bg: rgba(255, 255, 255, 0.36);
-      --glass-border: rgba(255, 255, 255, 0.8);
-      --text-main: #063554;
-      --text-sub: #0b5170;
-      --accent-grad: linear-gradient(180deg, #7be8ff 0%, #15a9ee 49%, #0082d1 51%, #1cc6ff 100%);
-      --green-grad: linear-gradient(180deg, #b8ff7a 0%, #4ed936 49%, #27ae24 51%, #62ec4b 100%);
-
-      /* ZEUN_OS 공용 변수 에어로 글래스 오버라이드 */
-      --desk-bg: #1cb5e0;
-      --win-bg: rgba(255, 255, 255, 0.34);
-      --win-panel: rgba(255, 255, 255, 0.38);
-      --text: #063554;
-      --muted: #0b5170;
-      --accent: #0082d1;
-      --accent-2: #7be8ff;
-      --border-light: rgba(255, 255, 255, 0.9);
-      --border-dark: rgba(0, 110, 175, 0.35);
-      --border-deep: rgba(255, 255, 255, 0.82);
-      --title-grad: linear-gradient(180deg, #6ee7ff 0%, #14a6ed 48%, #0076c4 52%, #1cc6ff 100%);
-    }
-
-    body.theme-aqua {
-      --bg-sky: linear-gradient(180deg, #003e7e 0%, #0095d9 45%, #37e2f5 78%, #006994 100%);
-      --text-main: #032c47;
-      --text-sub: #06486b;
-      --text: #032c47;
-      --muted: #06486b;
-    }
-    body.theme-eco {
-      --bg-sky: linear-gradient(180deg, #38bdf8 0%, #7ee8fa 42%, #80ff72 72%, #15803d 100%);
-      --text-main: #06402b;
-      --text-sub: #14532d;
-      --text: #06402b;
-      --muted: #14532d;
-    }
-    body.theme-aurora {
-      --bg-sky: linear-gradient(135deg, #042f4b 0%, #0d7377 35%, #14ffec 65%, #005792 100%);
-      --glass-bg: rgba(220, 250, 255, 0.28);
-      --win-panel: rgba(220, 250, 255, 0.32);
-      --text-main: #042538;
-      --text-sub: #073b52;
-      --text: #042538;
-      --muted: #073b52;
-    }
-
-    body.aero-page {
-      font-family: "Segoe UI", "Noto Sans KR", "Malgun Gothic", sans-serif;
-      background: var(--bg-sky);
-      background-image: var(--bg-sky);
-      background-attachment: fixed;
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-      transition: background 0.5s ease;
-    }
-
-    /* ZEUN_OS 탐색기 뼈대 위에 에어로 글래스 스킨 적용 */
-    #surface-view {
-      position: relative;
-      z-index: 2;
-      background: transparent;
-      padding-bottom: 0;
-    }
-    .win-titlebar {
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 2px 10px rgba(0, 60, 120, 0.22);
-      text-shadow: 0 1px 2px rgba(0, 50, 100, 0.45);
-    }
-    .win-ctrl-btn {
-      border-radius: 6px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(200,238,255,0.6));
-      border: 1px solid rgba(255,255,255,0.9);
-      color: #033b5c;
-    }
-    .win-menubar, .win-addressbar {
-      background: rgba(255, 255, 255, 0.34);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.65);
-    }
-    .address-input {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(0, 110, 175, 0.3);
-      border-radius: 999px;
-      color: #033b5c;
-    }
-    .win-inset {
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid var(--glass-border);
-      border-radius: 14px;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 8px 24px rgba(0, 50, 95, 0.2);
-    }
-    .pane-section-title {
-      color: var(--text-main);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
-    }
-    .info-box {
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      border-radius: 10px;
-    }
-    .pixel-tag {
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.68);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      color: #0066ad;
-    }
-    .folder-tree a {
-      border-radius: 8px;
-      color: var(--text-main);
-      font-weight: 600;
-    }
-    .folder-tree a:hover, .folder-tree a.current {
-      background: var(--accent-grad);
-      border-color: rgba(255, 255, 255, 0.88);
-      color: #fff;
-      text-shadow: 0 1px 2px rgba(0, 50, 100, 0.45);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
-    }
-    .folder-tree .tree-group-label { color: var(--text-sub); }
-    .btn-retro {
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      background: linear-gradient(180deg, rgba(255,255,255,0.82) 0%, rgba(215,245,255,0.45) 100%);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.9), 0 3px 8px rgba(0,70,130,0.2);
-      color: #053859;
-    }
-    .btn-retro.primary {
-      background: var(--accent-grad);
-      color: #fff;
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.9), 0 3px 8px rgba(0,70,130,0.28);
-      text-shadow: 0 1px 2px rgba(0, 50, 100, 0.5);
-    }
-    .taskbar {
-      z-index: 100;
-      height: 46px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(160,225,255,0.45) 48%, rgba(20,120,190,0.55) 50%, rgba(40,170,230,0.62) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 -4px 16px rgba(0, 50, 100, 0.25);
-    }
-    .task-clock {
-      color: #fff;
-      font-weight: 700;
-      font-size: 12px;
-      text-shadow: 0 1px 3px rgba(0, 40, 80, 0.8);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 60, 110, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-    }
-
-    /* 햇살 보케 빛망울 장식 */
-    .bokeh-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .bokeh {
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.18) 55%, transparent 72%);
-      filter: blur(2px);
-    }
-
-    /* 떠다니는 비눗방울 레이어 */
-    #bubble-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 30;
-      overflow: hidden;
-    }
-    .soap-bubble {
-      position: absolute;
-      bottom: -80px;
-      border-radius: 50%;
-      pointer-events: auto;
-      cursor: pointer;
-      background:
-        radial-gradient(circle at 30% 28%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.35) 22%, rgba(125,230,255,0.18) 60%, rgba(180,255,220,0.38) 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.78);
-      box-shadow: inset -4px -6px 12px rgba(0, 180, 255, 0.25), 0 4px 12px rgba(0, 120, 200, 0.15);
-      animation: floatUp linear forwards;
-      transition: transform 0.12s ease;
-    }
-    .soap-bubble:hover { transform: scale(1.12); }
-    @keyframes floatUp {
-      0% { transform: translateY(0) translateX(0); opacity: 0; }
-      10% { opacity: 0.95; }
-      90% { opacity: 0.9; }
-      100% { transform: translateY(-115vh) translateX(var(--drift, 30px)); opacity: 0; }
-    }
-
-    .pop-ring {
-      position: fixed;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      pointer-events: none;
-      z-index: 20;
-      animation: popExpand 0.35s ease-out forwards;
-    }
-    @keyframes popExpand {
-      0% { transform: scale(0.6); opacity: 1; }
-      100% { transform: scale(1.8); opacity: 0; }
-    }
-
-    /* 광택 젤리 버튼 (프루티거 에어로 핵심!) */
-    .jelly-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      color: #fff;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: var(--accent-grad);
-      box-shadow:
-        inset 0 1px 1px rgba(255,255,255,0.9),
-        0 3px 8px rgba(0, 70, 130, 0.28);
-      text-shadow: 0 1px 2px rgba(0, 50, 100, 0.5);
-      cursor: pointer;
-      transition: transform 0.12s ease, filter 0.15s ease;
-    }
-    .jelly-btn:hover { filter: brightness(1.09); transform: translateY(-1px); }
-    .jelly-btn:active { transform: translateY(1px); filter: brightness(0.96); }
-    .jelly-btn.green { background: var(--green-grad); text-shadow: 0 1px 2px rgba(10, 80, 15, 0.55); }
-    .jelly-btn.glass {
-      background: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.45) 50%, rgba(215,245,255,0.35) 51%, rgba(255,255,255,0.55) 100%);
-      color: #053859;
-      text-shadow: 0 1px 1px rgba(255,255,255,0.9);
-    }
-    .jelly-btn.active { box-shadow: 0 0 0 2px #fff, 0 0 14px #7be8ff; }
-
-    /* Vista 사이드바 가젯 2단 대시보드 */
-    .aero-dashboard {
-      flex: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.65fr) minmax(245px, 1fr);
-      gap: 14px;
-      align-items: stretch;
-    }
-    .aero-tank-panel {
-      display: flex;
-      flex-direction: column;
-    }
-    .aero-gadgets {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .aero-orb-panel {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    @media (max-width: 1020px) {
-      .aero-dashboard { grid-template-columns: 1fr; }
-    }
-
-    /* 유리 어항 캔버스 */
-    .aquarium-frame {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      border-radius: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      overflow: hidden;
-      box-shadow: inset 0 0 24px rgba(0, 120, 190, 0.35), 0 6px 18px rgba(0, 60, 110, 0.2);
-      background: linear-gradient(180deg, #7be8ff 0%, #1cb5e0 45%, #006994 100%);
-      position: relative;
-      margin-bottom: 12px;
-      min-height: 360px;
-    }
-    #aquarium-canvas {
-      width: 100%;
-      height: 400px;
-      flex: 1;
-      display: block;
-      cursor: pointer;
-    }
-    .aquarium-hint {
-      position: absolute;
-      top: 10px;
-      left: 12px;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(6px);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #033b5c;
-      pointer-events: none;
-    }
-
-    .controls-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* 투명 아날로그 시계 */
-    .clock-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .aero-clock {
-      position: relative;
-      width: 128px;
-      height: 128px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.92), rgba(180,240,255,0.42) 60%, rgba(0,150,220,0.35) 100%);
-      border: 3px solid rgba(255, 255, 255, 0.9);
-      box-shadow: inset 0 4px 10px rgba(255,255,255,0.85), 0 6px 16px rgba(0,70,120,0.22);
-    }
-    .clock-hand {
-      position: absolute;
-      left: 50%;
-      bottom: 50%;
-      transform-origin: bottom center;
-      border-radius: 999px;
-    }
-    .hand-hour { width: 4px; height: 34px; background: #044a75; margin-left: -2px; }
-    .hand-min  { width: 3px; height: 46px; background: #0078d7; margin-left: -1.5px; }
-    .hand-sec  { width: 2px; height: 52px; background: #22c55e; margin-left: -1px; }
-    .clock-dot {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #fff;
-      border: 2px solid #0078d7;
-      transform: translate(-50%, -50%);
-    }
-
-    /* 광택 미래 구슬 오브 */
-    .orb-stage { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
-    .aqua-orb {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      background:
-        radial-gradient(circle at 32% 24%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.35) 26%, transparent 45%),
-        radial-gradient(circle at 50% 65%, #7eff8d 0%, #17c8ff 55%, #0066cc 100%);
-      box-shadow: 0 8px 22px rgba(0, 140, 220, 0.45), inset 0 -6px 14px rgba(0, 80, 160, 0.4);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 32px;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .aqua-orb:hover { transform: scale(1.08); }
-    .aqua-orb:active { transform: scale(0.92); }
-    .orb-quote {
-      font-size: 12px;
-      line-height: 1.5;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      border-radius: 10px;
-      padding: 10px;
-      min-height: 58px;
-      width: 100%;
-    }
-  </style>
+  <link rel="stylesheet" href="../css/aero.css" />
 </head>
 <body class="aero-page">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <!-- 햇살 보케 & 비눗방울 배경 -->
   <div class="bokeh-layer">
@@ -409,27 +33,31 @@
     <div class="win-titlebar">
       <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="bubble" data-size="14"></span> Frutiger Aero 2008 — ZEUN Web Browser</span>
       <div class="win-controls">
-        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" aria-label="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
     </div>
 
     <!-- 메뉴바 -->
     <div class="win-menubar">
       <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-        <button class="jelly-btn glass theme-btn active" data-theme=""><span data-icon="sun" data-size="13"></span> 하늘&amp;초원</button>
-        <button class="jelly-btn glass theme-btn" data-theme="theme-aqua"><span data-icon="wave" data-size="13"></span> 딥 아쿠아</button>
-        <button class="jelly-btn glass theme-btn" data-theme="theme-eco"><span data-icon="leaf" data-size="13"></span> 에코 그린</button>
-        <button class="jelly-btn glass theme-btn" data-theme="theme-aurora"><span data-icon="planet" data-size="13"></span> 오로라</button>
+        <button type="button" class="jelly-btn glass theme-btn active" data-theme="" aria-pressed="true"><span data-icon="sun" data-size="13"></span> 하늘&amp;초원</button>
+        <button type="button" class="jelly-btn glass theme-btn" data-theme="theme-aqua" aria-pressed="false"><span data-icon="wave" data-size="13"></span> 딥 아쿠아</button>
+        <button type="button" class="jelly-btn glass theme-btn" data-theme="theme-eco" aria-pressed="false"><span data-icon="leaf" data-size="13"></span> 에코 그린</button>
+        <button type="button" class="jelly-btn glass theme-btn" data-theme="theme-aurora" aria-pressed="false"><span data-icon="planet" data-size="13"></span> 오로라</button>
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
-        <button class="jelly-btn green" id="sound-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음: ON</button>
+        <button type="button" class="jelly-btn green" id="sound-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
       </div>
     </div>
 
     <!-- 주소창 -->
     <div class="win-addressbar">
-      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
-      <input type="text" class="address-input" value="https://zeun-b174.github.io/games/aero.html" readonly />
+      <div class="browser-nav-btns">
+        <button type="button" class="btn-retro browser-nav-btn" data-nav-back="../index.html" title="뒤로가기" aria-label="이전 페이지로 뒤로가기"><span data-icon="back" data-size="13"></span></button>
+        <a class="btn-retro browser-nav-btn" href="../index.html" title="홈으로" aria-label="홈으로 이동"><span data-icon="home" data-size="13"></span></a>
+      </div>
+      <span class="mono" style="color:var(--muted);">URL</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/games/aero.html" aria-label="현재 페이지 URL" readonly />
     </div>
 
     <!-- 2단 탐색기 본문 -->
@@ -460,7 +88,7 @@
       </aside>
 
       <!-- 우측 메인 패널: Vista 가젯 2단 대시보드 -->
-      <main class="explorer-right">
+      <main class="explorer-right" id="main-content">
         <div class="aero-dashboard">
           <!-- 좌측: 유리 어항 시뮬레이터 -->
           <section class="win-inset aero-tank-panel">
@@ -470,17 +98,17 @@
             </div>
             <div class="aquarium-frame">
               <div class="aquarium-hint"><span data-icon="bulb" data-size="12"></span> 어항 안을 클릭하면 그 위치에 먹이가 떨어집니다!</div>
-              <canvas id="aquarium-canvas" width="740" height="400"></canvas>
+              <canvas id="aquarium-canvas" width="740" height="400" aria-label="열대어 유리 어항"></canvas>
             </div>
 
             <div class="controls-wrap">
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button class="jelly-btn green" id="feed-btn"><span data-icon="chip" data-size="13"></span> 먹이 뿌리기</button>
-                <button class="jelly-btn" id="add-fish-btn"><span data-icon="fish" data-size="13"></span> 열대어 추가 (<span id="fish-count">5</span>)</button>
-                <button class="jelly-btn glass" id="air-btn"><span data-icon="bubble" data-size="13"></span> 기포기: ON</button>
-                <button class="jelly-btn glass" id="spawn-bubbles-btn"><span data-icon="sparkle" data-size="13"></span> 방울 대방출</button>
+                <button type="button" class="jelly-btn green" id="feed-btn"><span data-icon="chip" data-size="13"></span> 먹이 뿌리기</button>
+                <button type="button" class="jelly-btn" id="add-fish-btn"><span data-icon="fish" data-size="13"></span> 열대어 추가 (<span id="fish-count">5</span>)</button>
+                <button type="button" class="jelly-btn glass" id="air-btn" aria-pressed="true"><span data-icon="bubble" data-size="13"></span> 기포기: ON</button>
+                <button type="button" class="jelly-btn glass" id="spawn-bubbles-btn"><span data-icon="sparkle" data-size="13"></span> 방울 대방출</button>
               </div>
-              <span style="font-size:12px; color:var(--text-sub); font-weight:600;">화면에 뜨는 비눗방울도 눌러서 터뜨려 보세요!</span>
+              <span style="font-size:12px; color:var(--text-sub);">화면에 뜨는 비눗방울도 눌러서 터뜨려 보세요!</span>
             </div>
           </section>
 
@@ -502,7 +130,7 @@
             <section class="win-inset aero-orb-panel">
               <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="orb" data-size="13"></span> Future Vision Orb</span></div>
               <div class="orb-stage" style="margin:auto 0;">
-                <button class="aqua-orb" id="future-orb" title="클릭해 보세요!" aria-label="Future Vision Orb">
+                <button type="button" class="aqua-orb" id="future-orb" title="클릭해 보세요!" aria-label="Future Vision Orb">
                   <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
                     <defs>
                       <radialGradient id="aeroGlobeBg" cx="35%" cy="28%" r="72%">
@@ -522,7 +150,7 @@
                     <ellipse cx="24" cy="18" rx="12" ry="6" fill="rgba(255,255,255,0.58)" transform="rotate(-18 24 18)" />
                   </svg>
                 </button>
-                <div class="orb-quote" id="orb-quote">
+                <div class="orb-quote" id="orb-quote" aria-live="polite">
                   구슬을 클릭하면 2008년에 상상했던 맑고 투명한 미래 메시지가 재생됩니다.
                 </div>
               </div>
@@ -536,7 +164,7 @@
     <footer class="taskbar">
       <div class="task-left">
         <a class="btn-retro primary" href="../index.html"><span data-icon="home" data-size="12"></span> ZEUN Web</a>
-        <span class="mono" style="color:#fff; text-shadow:0 1px 2px rgba(0,40,80,0.75); font-weight:700;">/games/aero.html</span>
+        <span class="mono" style="color:#fff; background:rgba(0,45,85,0.42); padding:2px 8px; border-radius:999px; text-shadow:0 1px 2px rgba(0,40,80,0.75);">/games/aero.html</span>
       </div>
       <div class="task-right">
         <div class="task-clock" id="task-clock">00:00:00</div>

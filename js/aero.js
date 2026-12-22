@@ -10,8 +10,9 @@
   const aeroSoundBtn = document.getElementById("sound-toggle-btn");
   function syncSoundBtn() {
     aeroSoundBtn.innerHTML = soundOn
-      ? `${C.icon("speaker", 13)} 효과음: ON`
-      : `${C.icon("mute", 13)} 효과음: OFF`;
+      ? `${C.icon("speaker", 13)} 효과음 ON`
+      : `${C.icon("mute", 13)} 효과음 OFF`;
+    aeroSoundBtn.setAttribute("aria-pressed", String(soundOn));
   }
   syncSoundBtn();
 
@@ -63,8 +64,12 @@
     btn.addEventListener("click", () => {
       document.body.classList.remove("theme-aqua", "theme-eco", "theme-aurora");
       if (btn.dataset.theme) document.body.classList.add(btn.dataset.theme);
-      document.querySelectorAll(".theme-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".theme-btn").forEach((b) => {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
       btn.classList.add("active");
+      btn.setAttribute("aria-pressed", "true");
       playAeroChord();
     });
   });
@@ -89,7 +94,7 @@
   let popCount = 0;
 
   function createSoapBubble(force) {
-    if (!force && (document.hidden || bubbleLayer.childElementCount >= 24)) return;
+    if (!force && (document.hidden || C.prefersReducedMotion() || bubbleLayer.childElementCount >= 24)) return;
     const b = document.createElement("div");
     b.className = "soap-bubble";
     const size = 28 + Math.random() * 44;
@@ -165,6 +170,8 @@
   let airOn = true;
   let tick = 0;
   let lastTs = 0;
+  let tankW = 740;
+  let tankH = 400;
 
   function syncFishBtn() {
     if (fishes.length >= MAX_FISH) {
@@ -179,8 +186,8 @@
   function addFish(x, y) {
     const p = fishPalettes[Math.floor(Math.random() * fishPalettes.length)];
     fishes.push({
-      x: x ?? 80 + Math.random() * (canvas.width - 160),
-      y: y ?? 50 + Math.random() * (canvas.height - 110),
+      x: x ?? 80 + Math.random() * (tankW - 160),
+      y: y ?? 50 + Math.random() * (tankH - 110),
       vx: (Math.random() > 0.5 ? 1 : -1) * (0.9 + Math.random() * 1.1),
       vy: (Math.random() - 0.5) * 0.4,
       size: 16 + Math.random() * 9,
@@ -193,12 +200,19 @@
   function resizeAquarium() {
     const nextW = Math.max(300, Math.round(canvas.clientWidth || 740));
     const nextH = Math.max(300, Math.round(canvas.clientHeight || 400));
-    if (canvas.width === nextW && canvas.height === nextH) return;
-    canvas.width = nextW;
-    canvas.height = nextH;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const bw = Math.round(nextW * dpr);
+    const bh = Math.round(nextH * dpr);
+    tankW = nextW;
+    tankH = nextH;
+    if (canvas.width !== bw || canvas.height !== bh) {
+      canvas.width = bw;
+      canvas.height = bh;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     fishes.forEach((f) => {
-      f.x = Math.max(30, Math.min(canvas.width - 30, f.x));
-      f.y = Math.max(30, Math.min(canvas.height - 45, f.y));
+      f.x = Math.max(30, Math.min(tankW - 30, f.x));
+      f.y = Math.max(30, Math.min(tankH - 45, f.y));
     });
   }
 
@@ -220,13 +234,13 @@
 
   canvas.addEventListener("click", (e) => {
     const rect = canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
-    const sy = (e.clientY - rect.top) * (canvas.height / rect.height);
+    const sx = (e.clientX - rect.left) * (tankW / rect.width);
+    const sy = (e.clientY - rect.top) * (tankH / rect.height);
     dropFood(sx, sy);
   });
 
   document.getElementById("feed-btn").addEventListener("click", () => {
-    dropFood(120 + Math.random() * (canvas.width - 240), 28);
+    dropFood(120 + Math.random() * (tankW - 240), 28);
   });
 
   addFishBtn.addEventListener("click", () => {
@@ -237,6 +251,7 @@
 
   document.getElementById("air-btn").addEventListener("click", (e) => {
     airOn = !airOn;
+    e.currentTarget.setAttribute("aria-pressed", String(airOn));
     e.currentTarget.innerHTML = airOn
       ? `${C.icon("bubble", 13)} 기포기: ON`
       : `${C.icon("bubble", 13)} 기포기: OFF`;
@@ -248,30 +263,32 @@
     lastTs = ts || 0;
     const step = dt * 60;
 
+    const w = tankW;
+    const h = tankH;
     tick += 0.04 * step;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, w, h);
 
     // 수중 배경 그라데이션
-    const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
     bg.addColorStop(0, "#7ee8ff");
     bg.addColorStop(0.45, "#14b5e0");
     bg.addColorStop(1, "#005c8a");
     ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillRect(0, 0, w, h);
 
     // 햇살 빛줄기
     ctx.save();
     for (let i = 0; i < 4; i++) {
       const sx = 90 + i * 185 + Math.sin(tick * 0.6 + i) * 18;
-      const ray = ctx.createLinearGradient(sx, 0, sx + 40, canvas.height);
+      const ray = ctx.createLinearGradient(sx, 0, sx + 40, h);
       ray.addColorStop(0, "rgba(255,255,255,0.28)");
       ray.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = ray;
       ctx.beginPath();
       ctx.moveTo(sx, 0);
       ctx.lineTo(sx + 65, 0);
-      ctx.lineTo(sx + 130, canvas.height);
-      ctx.lineTo(sx + 25, canvas.height);
+      ctx.lineTo(sx + 130, h);
+      ctx.lineTo(sx + 25, h);
       ctx.closePath();
       ctx.fill();
     }
@@ -280,26 +297,26 @@
     // 바닥 모래 & 흔들리는 수초
     ctx.fillStyle = "rgba(245, 232, 195, 0.85)";
     ctx.beginPath();
-    ctx.moveTo(0, canvas.height);
-    ctx.quadraticCurveTo(canvas.width * 0.3, canvas.height - 26, canvas.width * 0.6, canvas.height - 14);
-    ctx.quadraticCurveTo(canvas.width * 0.85, canvas.height - 4, canvas.width, canvas.height - 20);
-    ctx.lineTo(canvas.width, canvas.height);
+    ctx.moveTo(0, h);
+    ctx.quadraticCurveTo(w * 0.3, h - 26, w * 0.6, h - 14);
+    ctx.quadraticCurveTo(w * 0.85, h - 4, w, h - 20);
+    ctx.lineTo(w, h);
     ctx.closePath();
     ctx.fill();
 
-    [0.10, 0.16, 0.84, 0.90].map((r) => Math.round(canvas.width * r)).forEach((px, idx) => {
+    [0.10, 0.16, 0.84, 0.90].map((r) => Math.round(w * r)).forEach((px, idx) => {
       ctx.strokeStyle = idx % 2 === 0 ? "#22c55e" : "#4ade80";
       ctx.lineWidth = 6;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(px, canvas.height - 10);
-      ctx.quadraticCurveTo(px + Math.sin(tick + idx) * 14, canvas.height - 55, px + Math.cos(tick + idx) * 10, canvas.height - 95);
+      ctx.moveTo(px, h - 10);
+      ctx.quadraticCurveTo(px + Math.sin(tick + idx) * 14, h - 55, px + Math.cos(tick + idx) * 10, h - 95);
       ctx.stroke();
     });
 
     // 기포기 (프레임 독립 확률)
     if (airOn && Math.random() < 1 - Math.pow(0.75, step)) {
-      tankBubbles.push({ x: 85 + (Math.random() - 0.5) * 16, y: canvas.height - 18, r: 2 + Math.random() * 4, vy: 1 + Math.random() * 1.2 });
+      tankBubbles.push({ x: 85 + (Math.random() - 0.5) * 16, y: h - 18, r: 2 + Math.random() * 4, vy: 1 + Math.random() * 1.2 });
     }
     tankBubbles = tankBubbles.filter((b) => b.y > -10);
     tankBubbles.forEach((b) => {
@@ -315,7 +332,7 @@
     });
 
     // 먹이 업데이트 & 그리기
-    foods = foods.filter((f) => f.y < canvas.height - 14);
+    foods = foods.filter((f) => f.y < h - 14);
     foods.forEach((f) => {
       f.y += f.vy * step;
       ctx.beginPath();
@@ -353,9 +370,9 @@
       fish.y += (fish.vy + Math.sin(tick * 1.5 + fish.phase) * 0.2) * step;
 
       if (fish.x < 30) { fish.x = 30; fish.vx = Math.abs(fish.vx); }
-      if (fish.x > canvas.width - 30) { fish.x = canvas.width - 30; fish.vx = -Math.abs(fish.vx); }
+      if (fish.x > w - 30) { fish.x = w - 30; fish.vx = -Math.abs(fish.vx); }
       if (fish.y < 28) { fish.y = 28; fish.vy = Math.abs(fish.vy); }
-      if (fish.y > canvas.height - 40) { fish.y = canvas.height - 40; fish.vy = -Math.abs(fish.vy); }
+      if (fish.y > h - 40) { fish.y = h - 40; fish.vy = -Math.abs(fish.vy); }
 
       ctx.save();
       ctx.translate(fish.x, fish.y);

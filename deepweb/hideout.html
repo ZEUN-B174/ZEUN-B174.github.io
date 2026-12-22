@@ -5,19 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>b174.onion/hideout — ZEUN Onion Browser</title>
   <link rel="icon" href="../assets/img/avatar.png" />
+  <meta name="description" content="제언(ZEUN)의 숨겨진 비밀 아지트. 아지트 메모, 인터랙티브 터미널, 03.02 타임캡슐, 수상한 장난감 창고." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEUN Web" />
+  <meta property="og:title" content="b174.onion/hideout — ZEUN Onion Browser" />
+  <meta property="og:description" content="제언(ZEUN)의 숨겨진 비밀 아지트. 아지트 메모, 인터랙티브 터미널, 03.02 타임캡슐, 수상한 장난감 창고." />
+  <meta property="og:image" content="https://zeun-b174.github.io/assets/img/avatar.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="../css/deepweb.css" />
 </head>
 <body class="deepweb-body">
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <div class="crt-overlay" aria-hidden="true"></div>
   <div id="gacha-flash"></div>
-  <div id="toast-container"></div>
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
 
   <div id="dw-shell">
     <!-- 어니언 브라우저 타이틀바 -->
     <div class="dw-titlebar">
       <span class="dw-title-left"><span data-icon="onion" data-size="14"></span> ZEUN Onion Browser — zeun://b174.onion/hideout</span>
-      <a class="dw-ctrl-btn" href="../index.html" title="표면 웹으로 복귀">✕</a>
+      <a class="dw-ctrl-btn" href="../index.html" title="표면 웹으로 복귀" aria-label="표면 웹으로 복귀">✕</a>
     </div>
 
     <!-- URL 바 -->
@@ -64,7 +72,7 @@
       </aside>
 
       <!-- 우측 메인: 비밀 아카이브 + 터미널 + 장난감 창고 -->
-      <main class="dw-right">
+      <main class="dw-right" id="main-content">
         <!-- [1] 비밀 아카이브 (탭 3개) -->
         <section class="dw-panel">
           <div class="dw-panel-title">
@@ -72,20 +80,20 @@
             <span>DECRYPTED</span>
           </div>
 
-          <div class="note-tabs">
-            <button type="button" class="note-tab active" data-tab="memo"><span data-icon="scroll" data-size="12"></span> 아지트 메모</button>
-            <button type="button" class="note-tab" data-tab="sound"><span data-icon="music" data-size="12"></span> 창작 &amp; 사운드 룸</button>
-            <button type="button" class="note-tab" data-tab="capsule"><span data-icon="cake" data-size="12"></span> 03.02 타임캡슐</button>
+          <div class="note-tabs" role="tablist" aria-label="비밀 아카이브">
+            <button type="button" class="note-tab active" role="tab" id="tab-memo" aria-selected="true" aria-controls="pane-memo" data-tab="memo"><span data-icon="scroll" data-size="12"></span> 아지트 메모</button>
+            <button type="button" class="note-tab" role="tab" id="tab-sound" aria-selected="false" aria-controls="pane-sound" data-tab="sound"><span data-icon="music" data-size="12"></span> 창작 &amp; 사운드 룸</button>
+            <button type="button" class="note-tab" role="tab" id="tab-capsule" aria-selected="false" aria-controls="pane-capsule" data-tab="capsule"><span data-icon="cake" data-size="12"></span> 03.02 타임캡슐</button>
           </div>
 
-          <div class="note-pane active" id="pane-memo">
+          <div class="note-pane active" id="pane-memo" role="tabpanel" aria-labelledby="tab-memo">
             <h3>// 어서오세요, 제언의 비밀 아지트입니다</h3>
             <p>겉으로 보기엔 웹 게임 5개랑 프로젝트 2개 올려둔 평범한 컴공 대학생 웹사이트지만, 사실 이렇게 숨겨진 딥 웹 페이지가 하나 더 있으면 재밌겠다 싶어서 만들었습니다.</p>
             <p>표면 웹의 게임들은 메인 화면 5열 카트리지로 끌어올렸고, 자작곡 2곡은 <strong>자작곡 고문실</strong>에서 실시간으로 변형하며 들을 수 있습니다. 여기 아지트에는 메모, 터미널, 이상한 장난감 창고를 남겨뒀습니다.</p>
             <p style="color:var(--dw-muted); font-size:12.5px;">— 제언</p>
           </div>
 
-          <div class="note-pane" id="pane-sound">
+          <div class="note-pane" id="pane-sound" role="tabpanel" aria-labelledby="tab-sound">
             <h3>// ZEUN Original Tracks &amp; Random Thoughts</h3>
             <p>그림 그리다가, 작곡하다가, 스타레일 일퀘 돌다가, 문득 정신 차리면 XEWNISTAN이나 이상한 esolang을 만지고 있습니다. 예전에 만든 자작곡 두 곡은 자작곡 고문실에서 마음껏 비틀어 들을 수 있습니다.</p>
             <div class="sound-card-grid">
@@ -106,7 +114,7 @@
             </div>
           </div>
 
-          <div class="note-pane" id="pane-capsule">
+          <div class="note-pane" id="pane-capsule" role="tabpanel" aria-labelledby="tab-capsule">
             <h3>// BIRTHDAY_CAPSULE_0302.enc</h3>
             <p id="capsule-dday-text">3월 2일 생일 확인 중...</p>
             <div class="bday-capsule">
@@ -127,11 +135,11 @@
             <span>type 'help'</span>
           </div>
           <div class="dw-terminal">
-            <div class="dw-term-output" id="term-output">Welcome to ZEUN-B174 secret shell.
+            <div class="dw-term-output" id="term-output" role="log" aria-live="polite">Welcome to ZEUN-B174 secret shell.
 Type "help" to see available commands.</div>
             <div class="dw-term-input-row">
               <span class="dw-term-prompt">zeun@b174:~$</span>
-              <input type="text" class="dw-term-input" id="term-input" placeholder="명령어 입력 (예: help, ls, play 1)" autocomplete="off" />
+              <input type="text" class="dw-term-input" id="term-input" placeholder="명령어 입력 (예: help, ls, play 1)" aria-label="딥 웹 터미널 명령어 입력" autocomplete="off" />
               <button type="button" class="btn-dw primary" id="term-run-btn">RUN</button>
             </div>
           </div>
@@ -154,7 +162,7 @@ Type "help" to see available commands.</div>
                   <button type="button" class="btn-dw" id="mine-rock-btn">돌 캐기 (+1)</button>
                   <button type="button" class="btn-dw primary" id="roll-gacha-btn">뽑기 (-5)</button>
                 </div>
-                <div class="log-text" id="gacha-result">아직 안 뽑아봤습니다.</div>
+                <div class="log-text" id="gacha-result" aria-live="polite">아직 안 뽑아봤습니다.</div>
               </div>
             </div>
 
@@ -176,7 +184,7 @@ Type "help" to see available commands.</div>
               </div>
               <div>
                 <button type="button" class="btn-dw accent" id="fortune-btn">운세 뽑기</button>
-                <div class="log-text" id="fortune-result">버튼을 눌러 운세를 확인하세요.</div>
+                <div class="log-text" id="fortune-result" aria-live="polite">버튼을 눌러 운세를 확인하세요.</div>
               </div>
             </div>
           </div>

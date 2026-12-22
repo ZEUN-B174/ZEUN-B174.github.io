@@ -5,465 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>자작곡 고문실 | ZEUN Web</title>
   <link rel="icon" href="../assets/img/avatar.png" />
+  <meta name="description" content="제언의 자작곡 2곡(또는 내 파일)을 역재생, 비트크러셔, 디스토션, 8D 회전으로 실시간 변형하는 Web Audio DSP 믹서." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEUN Web" />
+  <meta property="og:title" content="자작곡 고문실 | ZEUN Web" />
+  <meta property="og:description" content="제언의 자작곡 2곡(또는 내 파일)을 역재생, 비트크러셔, 디스토션, 8D 회전으로 실시간 변형하는 Web Audio DSP 믹서." />
+  <meta property="og:image" content="https://zeun-b174.github.io/assets/img/avatar.png" />
+  <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" />
   <link rel="stylesheet" href="../css/style.css" />
-  <style>
-    /* =========================================
-       CYBER SPECTRUM DARK SKIN (matched to visualizer)
-       ========================================= */
-    :root, body.dark-mode {
-      color-scheme: dark;
-      --desk-bg: #070510;
-      --desk-grid: rgba(0, 245, 212, 0.08);
-      --win-bg: #0e0a1c;
-      --win-panel: #140f29;
-      --text: #f0ecff;
-      --muted: #9b92c4;
-      --accent: #00f5d4;
-      --accent-2: #ff2a85;
-      --border-light: #352b5e;
-      --border-dark: #07040f;
-      --border-deep: #2f2559;
-      --title-grad: linear-gradient(90deg, #1b0b3b 0%, #5b1457 52%, #083d4a 100%);
-    }
-
-    body {
-      background-color: var(--desk-bg);
-      color: var(--text);
-    }
-
-    .profile-box h1,
-    .vis-hud-badge,
-    #chaos-pct,
-    .dsp-val,
-    .pane-section-title {
-      font-family: "Orbitron", "Galmuri11", monospace;
-    }
-
-    .win-titlebar {
-      border-bottom: 1px solid rgba(0, 245, 212, 0.35);
-      box-shadow: 0 2px 14px rgba(0, 245, 212, 0.12);
-    }
-    .win-ctrl-btn {
-      background: #1b1436;
-      color: #00f5d4;
-      border-color: #3f3370;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .win-menubar, .win-addressbar {
-      background: #0b0817;
-      border-bottom: 1px solid #2b2252;
-    }
-    .address-input {
-      background: #080612;
-      color: #00f5d4;
-      border: 1px solid #382c66;
-    }
-    .win-inset {
-      background: #120d26;
-      border: 1px solid #382c66;
-      box-shadow: inset 0 1px 0 rgba(155, 140, 255, 0.12), 0 6px 18px rgba(0, 0, 0, 0.38);
-    }
-    .pane-section-title {
-      color: #00f5d4;
-      border-bottom: 1px dashed #382c66;
-    }
-    .pixel-tag {
-      background: #0b0817;
-      border-color: #ff2a85;
-      color: #ff7ab8;
-    }
-    .folder-tree a {
-      color: #d6cff2;
-    }
-    .folder-tree a:hover, .folder-tree a.current {
-      background: linear-gradient(90deg, rgba(0, 245, 212, 0.2), rgba(255, 42, 133, 0.18));
-      border-color: #00f5d4;
-      color: #00f5d4;
-    }
-    .folder-tree .tree-group-label {
-      color: #847ab0;
-    }
-    .btn-retro {
-      background: #1b1436;
-      color: #f0ecff;
-      border: 1px solid #483a80;
-      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.1), 2px 2px 0 rgba(0, 0, 0, 0.45);
-    }
-    .btn-retro:hover {
-      border-color: #00f5d4;
-      color: #00f5d4;
-      filter: none;
-    }
-    .btn-retro.primary {
-      background: linear-gradient(90deg, #00f5d4, #00c4b3);
-      color: #070510;
-      border-color: #8fffe9;
-      box-shadow: 0 0 12px rgba(0, 245, 212, 0.3), 2px 2px 0 rgba(0, 0, 0, 0.45);
-    }
-    .btn-retro.primary:hover {
-      color: #070510;
-      filter: brightness(1.08);
-    }
-    .btn-retro.active {
-      background: linear-gradient(90deg, #ff2a85, #9333ea);
-      color: #fff;
-      border-color: #ff8bc0;
-      box-shadow: 0 0 12px rgba(255, 42, 133, 0.38);
-    }
-    .btn-retro.active:hover { color: #fff; }
-    .taskbar {
-      background: #0a0714;
-      border-top: 1px solid #00f5d4;
-      box-shadow: 0 -2px 16px rgba(0, 245, 212, 0.14);
-    }
-    .task-clock {
-      background: #080612;
-      color: #00f5d4;
-      border: 1px solid #382c66;
-    }
-    .toast {
-      background: #120d26;
-      border: 2px solid #00f5d4;
-      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
-    }
-    .toast strong { color: #00f5d4; }
-
-    .mangle-vis-wrap {
-      position: relative;
-      background: #080612;
-      border: 2px solid var(--border-deep);
-      box-shadow: inset 0 0 24px rgba(0, 245, 212, 0.12);
-      overflow: hidden;
-      margin-bottom: 10px;
-    }
-    .mangle-vis-wrap.chaos-shake {
-      animation: visJitter 0.18s infinite;
-    }
-    @keyframes visJitter {
-      0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-2px, 1px); }
-      50% { transform: translate(2px, -1px); }
-      75% { transform: translate(-1px, -2px); }
-    }
-    #vis-canvas {
-      display: block;
-      width: 100%;
-      height: 155px;
-    }
-    .vis-hud {
-      position: absolute;
-      top: 8px;
-      left: 10px;
-      right: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      font-family: "Courier New", monospace;
-      font-size: 11px;
-      font-weight: 800;
-      color: #00f5d4;
-      text-shadow: 0 0 8px rgba(0, 245, 212, 0.65);
-      gap: 8px;
-    }
-    .vis-hud-badge {
-      background: rgba(8, 6, 18, 0.72);
-      border: 1px solid rgba(0, 245, 212, 0.45);
-      padding: 2px 7px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .vis-hud-badge.pink {
-      color: #ff2a85;
-      border-color: rgba(255, 42, 133, 0.6);
-      text-shadow: 0 0 8px rgba(255, 42, 133, 0.6);
-    }
-
-    .seek-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      font-family: "Courier New", monospace;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .seek-row input[type="range"] { flex: 1; accent-color: #00f5d4; cursor: pointer; }
-
-    .transport-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .vol-group {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .vol-group input[type="range"] { width: 92px; accent-color: var(--accent); cursor: pointer; }
-    @media (max-width: 640px) { .vol-group { margin-left: 0; width: 100%; } .vol-group input[type="range"] { flex: 1; } }
-
-    .track-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .track-btn {
-      width: 100%;
-      justify-content: flex-start;
-      text-align: left;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding: 7px 10px;
-    }
-    .track-btn.current {
-      background: #140f2d;
-      color: #00f5d4;
-      border-color: #00f5d4;
-      box-shadow: inset 1px 1px 0 rgba(0, 245, 212, 0.35);
-    }
-
-    .drop-zone {
-      display: block;
-      width: 100%;
-      margin-top: 8px;
-      border: 2px dashed var(--border-dark);
-      background: var(--win-bg);
-      padding: 10px;
-      text-align: center;
-      font-size: 11.5px;
-      line-height: 1.45;
-      word-break: keep-all;
-      color: var(--muted);
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .drop-zone:hover, .drop-zone.dragover {
-      border-color: #00f5d4;
-      background: rgba(0, 245, 212, 0.08);
-      color: var(--text);
-    }
-
-    /* 파괴도 게이지 */
-    .chaos-bar-bg {
-      height: 14px;
-      background: #110d21;
-      border: 2px inset var(--border-dark);
-      margin: 6px 0 4px;
-      overflow: hidden;
-    }
-    .chaos-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, #00f5d4 0%, #facc15 55%, #ff2a85 100%);
-      clip-path: inset(0 calc(100% - var(--chaos, 0%)) 0 0);
-      transition: clip-path 0.2s ease;
-    }
-
-    /* 2열 DJ 랙 레이아웃 */
-    .dj-rack {
-      display: grid;
-      grid-template-columns: minmax(280px, 0.92fr) minmax(390px, 1.35fr);
-      gap: 14px;
-      align-items: start;
-      min-height: 0;
-    }
-    .dj-left {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .dj-mixer-panel {
-      display: flex;
-      flex-direction: column;
-    }
-    @media (max-width: 1120px) {
-      .dj-rack { grid-template-columns: 1fr; }
-    }
-
-    /* 원클릭 밈 프리셋 */
-    .preset-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-    .preset-btn {
-      justify-content: center;
-      padding: 7px 8px;
-      font-size: 11.5px;
-      white-space: normal;
-      text-align: center;
-      line-height: 1.25;
-      overflow: hidden;
-    }
-    .preset-btn.chaos-btn {
-      grid-column: 1 / -1;
-      background: linear-gradient(90deg, #be123c, #7e22ce);
-      color: #fff;
-      border-color: #ff2a85;
-      box-shadow: inset 1px 1px 0 #fda4af, 2px 2px 0 rgba(255, 42, 133, 0.4);
-    }
-
-    /* 실시간 글리치 퍼포먼스 패드 (2×2 MPC 스타일) */
-    .pad-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .glitch-pad {
-      min-height: 82px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 10px 8px;
-      background: linear-gradient(180deg, #271f47 0%, #140f29 100%);
-      color: #f1eefc;
-      border: 2px solid #9b8cff;
-      box-shadow: 0 4px 0 #090614;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      user-select: none;
-      touch-action: none;
-      text-align: center;
-      transition: transform 0.06s, box-shadow 0.06s, border-color 0.06s;
-    }
-    .glitch-pad span {
-      display: block;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #b7aedf;
-      margin-top: 3px;
-    }
-    .glitch-pad:hover { border-color: #00f5d4; }
-    .glitch-pad.held, .glitch-pad:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #090614, 0 0 14px rgba(255, 42, 133, 0.7);
-      border-color: #ff2a85;
-      background: linear-gradient(180deg, #831843 0%, #3b0764 100%);
-      color: #fff;
-    }
-
-    /* 7채널 세로 DJ 믹서 페이더 */
-    .filter-mode-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 7px 10px;
-      background: #090614;
-      border: 1px solid #32275c;
-      margin-bottom: 10px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #e6e0ff;
-    }
-    .fader-bank {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 7px;
-      align-items: stretch;
-    }
-    @media (max-width: 680px) {
-      .fader-bank { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    }
-    .fader-ch {
-      background: #090614;
-      border: 1px solid #32275c;
-      padding: 8px 4px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: inset 0 1px 0 rgba(155, 140, 255, 0.08);
-    }
-    .fader-slot {
-      height: 245px;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 15px,
-        rgba(155, 140, 255, 0.16) 15px,
-        rgba(155, 140, 255, 0.16) 16px
-      );
-      padding: 10px 0;
-    }
-    .v-fader {
-      writing-mode: vertical-lr;
-      direction: rtl;
-      width: 24px;
-      height: 100%;
-      accent-color: #00f5d4;
-      cursor: ns-resize;
-      margin: 0;
-    }
-    .fader-ch.ch-pink .v-fader { accent-color: #ff2a85; }
-    .fader-ch.ch-pink .dsp-val { color: #ff7ab8; }
-    .fader-ch.ch-gold .v-fader { accent-color: #facc15; }
-    .fader-ch.ch-gold .dsp-val { color: #fde047; }
-    .fader-label {
-      font-size: 11px;
-      font-weight: 800;
-      color: #d6cff2;
-      text-align: center;
-      line-height: 1.25;
-      white-space: nowrap;
-    }
-    .dsp-val {
-      font-family: "Courier New", monospace;
-      color: #00f5d4;
-      font-weight: 800;
-      font-size: 11px;
-      white-space: nowrap;
-    }
-    .dsp-select {
-      max-width: 100%;
-      min-width: 0;
-      width: auto;
-      background: #16102e;
-      color: #00f5d4;
-      border: 1px solid #4d3c8a;
-      padding: 4px 8px;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .dsp-select:focus {
-      outline: none;
-      border-color: #00f5d4;
-      box-shadow: 0 0 8px rgba(0, 245, 212, 0.35);
-    }
-    .dsp-select option {
-      background: #120d26;
-      color: #f0ecff;
-    }
-  </style>
+  <link rel="stylesheet" href="../css/mangle.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
-  <div id="toast-container"></div>
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
 
   <div id="surface-view">
     <!-- 상단 타이틀바 -->
     <div class="win-titlebar">
       <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="mixer" data-size="14"></span> 자작곡 고문실 — ZEUN Web Browser</span>
       <div class="win-controls">
-        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" aria-label="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
     </div>
 
@@ -477,8 +40,12 @@
 
     <!-- 주소창 -->
     <div class="win-addressbar">
-      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
-      <input type="text" class="address-input" value="https://zeun-b174.github.io/games/mangle.html" readonly />
+      <div class="browser-nav-btns">
+        <button type="button" class="btn-retro browser-nav-btn" data-nav-back="../index.html" title="뒤로가기" aria-label="이전 페이지로 뒤로가기"><span data-icon="back" data-size="13"></span></button>
+        <a class="btn-retro browser-nav-btn" href="../index.html" title="홈으로" aria-label="홈으로 이동"><span data-icon="home" data-size="13"></span></a>
+      </div>
+      <span class="mono" style="color:var(--muted);">URL</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/games/mangle.html" aria-label="현재 페이지 URL" readonly />
     </div>
 
     <!-- 2단 탐색기 본문 -->
@@ -504,7 +71,7 @@
             <div class="chaos-bar-bg">
               <div class="chaos-bar-fill" id="chaos-meter-fill"></div>
             </div>
-            <div id="chaos-label" style="color:var(--muted); font-size:11.5px; font-weight:700;">정상 음원 (아직 멀쩡함)</div>
+            <div id="chaos-label" style="color:var(--muted); font-size:11.5px;">정상 음원 (아직 멀쩡함)</div>
           </div>
         </section>
 
@@ -515,7 +82,7 @@
             <button type="button" class="btn-retro track-btn current" data-track="0">01. Harlot in Phantasmagoria_v4</button>
             <button type="button" class="btn-retro track-btn" data-track="1">02. KILL YOURSELF_v3low</button>
           </div>
-          <label class="drop-zone" id="drop-zone" for="custom-file-input">
+          <label class="drop-zone" id="drop-zone" for="custom-file-input" tabindex="0" role="button">
             <span data-icon="folder" data-size="13"></span> 내 음원(MP3/WAV)을 여기로 드롭하거나 클릭해서 고문하기
             <input type="file" id="custom-file-input" accept="audio/*" hidden />
           </label>
@@ -529,7 +96,7 @@
       </aside>
 
       <!-- 우측 메인 패널 -->
-      <main class="explorer-right">
+      <main class="explorer-right" id="main-content">
 
         <!-- 파형 비주얼라이저 + 트랜스포트 -->
         <section class="win-inset">
@@ -548,19 +115,19 @@
 
           <div class="seek-row">
             <span id="cur-time">00:00</span>
-            <input type="range" id="seek-bar" min="0" max="100" step="0.1" value="0" />
+            <input type="range" id="seek-bar" min="0" max="100" step="0.1" value="0" aria-label="재생 위치" />
             <span id="dur-time">00:00</span>
           </div>
 
           <div class="transport-row">
-            <button type="button" class="btn-retro primary" id="play-btn"><span data-icon="play" data-size="12"></span> 재생</button>
+            <button type="button" class="btn-retro primary" id="play-btn" aria-pressed="false"><span data-icon="play" data-size="12"></span> 재생</button>
             <button type="button" class="btn-retro" id="stop-btn"><span data-icon="stop" data-size="12"></span> 정지</button>
-            <button type="button" class="btn-retro" id="reverse-btn"><span data-icon="rewind" data-size="12"></span> 역재생: OFF</button>
-            <button type="button" class="btn-retro active" id="loop-btn"><span data-icon="refresh" data-size="12"></span> 반복: ON</button>
+            <button type="button" class="btn-retro" id="reverse-btn" aria-pressed="false"><span data-icon="rewind" data-size="12"></span> 역재생: OFF</button>
+            <button type="button" class="btn-retro active" id="loop-btn" aria-pressed="true"><span data-icon="refresh" data-size="12"></span> 반복: ON</button>
             <button type="button" class="btn-retro" id="jump-btn"><span data-icon="dice" data-size="12"></span> 랜덤 점프</button>
             <div class="vol-group">
               <span data-icon="speaker" data-size="14"></span>
-              <input type="range" id="vol-slider" min="0" max="1" step="0.01" value="0.6" />
+              <input type="range" id="vol-slider" min="0" max="1" step="0.01" value="0.6" aria-label="마스터 볼륨" />
               <span class="mono" id="vol-label">60%</span>
             </div>
           </div>
@@ -606,7 +173,7 @@
 
             <div class="filter-mode-bar">
               <span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="mixer" data-size="12"></span> 필터 모드</span>
-              <select id="ctrl-filter-type" class="dsp-select">
+              <select id="ctrl-filter-type" class="dsp-select" aria-label="필터 모드 선택">
                 <option value="off">OFF (원본)</option>
                 <option value="lowpass">Lowpass (화장실)</option>
                 <option value="highpass">Highpass (깡통)</option>
@@ -618,7 +185,7 @@
               <div class="fader-ch">
                 <span class="dsp-val" id="val-speed">1.00x</span>
                 <div class="fader-slot">
-                  <input type="range" class="v-fader" id="ctrl-speed" min="0.25" max="2.50" step="0.01" value="1.00" />
+                  <input type="range" class="v-fader" id="ctrl-speed" min="0.25" max="2.50" step="0.01" value="1.00" aria-label="속도 및 피치" />
                 </div>
                 <span class="fader-label"><span data-icon="bolt" data-size="13"></span><br />속도/피치</span>
               </div>
@@ -626,7 +193,7 @@
               <div class="fader-ch ch-pink">
                 <span class="dsp-val" id="val-dist">0%</span>
                 <div class="fader-slot">
-                  <input type="range" class="v-fader" id="ctrl-dist" min="0" max="100" step="1" value="0" />
+                  <input type="range" class="v-fader" id="ctrl-dist" min="0" max="100" step="1" value="0" aria-label="디스토션" />
                 </div>
                 <span class="fader-label"><span data-icon="fire" data-size="13"></span><br />디스토션</span>
               </div>
@@ -634,7 +201,7 @@
               <div class="fader-ch ch-pink">
                 <span class="dsp-val" id="val-crush">0%</span>
                 <div class="fader-slot">
-                  <input type="range" class="v-fader" id="ctrl-crush" min="0" max="100" step="1" value="0" />
+                  <input type="range" class="v-fader" id="ctrl-crush" min="0" max="100" step="1" value="0" aria-label="비트크러셔" />
                 </div>
                 <span class="fader-label"><span data-icon="blocks" data-size="13"></span><br />비트크러셔</span>
               </div>
@@ -642,7 +209,7 @@
               <div class="fader-ch">
                 <span class="dsp-val" id="val-reverb">0%</span>
                 <div class="fader-slot">
-                  <input type="range" class="v-fader" id="ctrl-reverb" min="0" max="100" step="1" value="0" />
+                  <input type="range" class="v-fader" id="ctrl-reverb" min="0" max="100" step="1" value="0" aria-label="리버브" />
                 </div>
                 <span class="fader-label"><span data-icon="wave" data-size="13"></span><br />리버브</span>
               </div>
@@ -650,7 +217,7 @@
               <div class="fader-ch">
                 <span class="dsp-val" id="val-echo">0%</span>
                 <div class="fader-slot">
-                  <input type="range" class="v-fader" id="ctrl-echo" min="0" max="85" step="1" value="0" />
+                  <input type="range" class="v-fader" id="ctrl-echo" min="0" max="85" step="1" value="0" aria-label="에코" />
                 </div>
                 <span class="fader-label"><span data-icon="refresh" data-size="13"></span><br />에코</span>
               </div>
@@ -658,7 +225,7 @@
               <div class="fader-ch">
                 <span class="dsp-val" id="val-pan">0%</span>
                 <div class="fader-slot">
-                  <input type="range" class="v-fader" id="ctrl-pan" min="0" max="100" step="1" value="0" />
+                  <input type="range" class="v-fader" id="ctrl-pan" min="0" max="100" step="1" value="0" aria-label="8D 회전" />
                 </div>
                 <span class="fader-label"><span data-icon="vortex" data-size="13"></span><br />8D 회전</span>
               </div>
@@ -666,7 +233,7 @@
               <div class="fader-ch ch-gold">
                 <span class="dsp-val" id="val-filter-freq">4000 Hz</span>
                 <div class="fader-slot">
-                  <input type="range" class="v-fader" id="ctrl-filter-freq" min="180" max="12000" step="10" value="4000" />
+                  <input type="range" class="v-fader" id="ctrl-filter-freq" min="180" max="12000" step="10" value="4000" aria-label="필터 컷오프 주파수" />
                 </div>
                 <span class="fader-label"><span data-icon="mixer" data-size="13"></span><br />컷오프</span>
               </div>

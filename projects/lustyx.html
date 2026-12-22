@@ -5,56 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lustyx (.lx) | ZEUN Web</title>
   <link rel="icon" href="../assets/img/avatar.png" />
+  <meta name="description" content="순수 Python 재귀 하강 파서로 만든 난해한 프로그래밍 언어 Lustyx (.lx) 소개 및 Pyodide 웹 플레이그라운드." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEUN Web" />
+  <meta property="og:title" content="Lustyx (.lx) | ZEUN Web" />
+  <meta property="og:description" content="순수 Python 재귀 하강 파서로 만든 난해한 프로그래밍 언어 Lustyx (.lx) 소개 및 Pyodide 웹 플레이그라운드." />
+  <meta property="og:image" content="https://zeun-b174.github.io/assets/img/avatar.png" />
+  <meta name="twitter:card" content="summary" />
+  <script>try{if(localStorage.getItem("zeun_theme")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
   <link rel="stylesheet" href="../css/style.css" />
-  <style>
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (max-width: 720px) { .spec-grid { grid-template-columns: 1fr; } }
-    .spec-item {
-      background: var(--win-bg);
-      border: 1px solid var(--border-dark);
-      padding: 10px 12px;
-      font-size: 12px;
-    }
-    .spec-item strong { display: block; font-size: 13px; margin-bottom: 3px; color: var(--accent); }
-
-    .terminal-box {
-      background: #0d0b14;
-      color: #00ff88;
-      border: 2px inset #444;
-      padding: 12px;
-      font-family: "NeoDunggeunmo Code", "Galmuri11", Consolas, monospace;
-      font-size: 12px;
-      min-height: 90px;
-      margin-bottom: 10px;
-      white-space: pre-line;
-    }
-
-    #embed-wrap {
-      display: none;
-      margin-top: 12px;
-      border: 2px solid var(--border-deep);
-      background: #000;
-    }
-    #playground-frame {
-      width: 100%;
-      height: 460px;
-      border: none;
-      display: block;
-    }
-  </style>
+  <link rel="stylesheet" href="../css/lustyx.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
 
   <div id="surface-view">
     <!-- 상단 타이틀바 -->
     <div class="win-titlebar">
       <span id="win-title" style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="flask" data-size="14"></span> Lustyx (.lx) — ZEUN Web Browser</span>
       <div class="win-controls">
-        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" aria-label="홈으로 돌아가기" style="text-decoration:none;">✕</a>
       </div>
     </div>
 
@@ -62,16 +32,20 @@
     <div class="win-menubar">
       <div class="mono"><strong>PROJECTS</strong> · /projects/lustyx</div>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
-        <button class="btn-retro" id="prof-btn"><span data-icon="grad" data-size="13"></span> 교수님 모드</button>
-        <button class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
+        <button type="button" class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
+        <button type="button" class="btn-retro" id="prof-btn" aria-pressed="false"><span data-icon="grad" data-size="13"></span> 교수님 모드</button>
+        <button type="button" class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
       </div>
     </div>
 
     <!-- 주소창 -->
     <div class="win-addressbar">
-      <span class="mono" style="font-weight:700; color:var(--muted);">URL</span>
-      <input type="text" class="address-input" id="addr-input" value="https://zeun-b174.github.io/projects/lustyx.html" readonly />
+      <div class="browser-nav-btns">
+        <button type="button" class="btn-retro browser-nav-btn" data-nav-back="../index.html" title="뒤로가기" aria-label="이전 페이지로 뒤로가기"><span data-icon="back" data-size="13"></span></button>
+        <a class="btn-retro browser-nav-btn" href="../index.html" title="홈으로" aria-label="홈으로 이동"><span data-icon="home" data-size="13"></span></a>
+      </div>
+      <span class="mono" style="color:var(--muted);">URL</span>
+      <input type="text" class="address-input" id="addr-input" value="https://zeun-b174.github.io/projects/lustyx.html" aria-label="현재 페이지 URL" readonly />
     </div>
 
     <!-- 2단 탐색기 본문 -->
@@ -103,7 +77,7 @@
       </aside>
 
       <!-- 우측 메인 영역 -->
-      <main class="explorer-right">
+      <main class="explorer-right" id="main-content">
 
         <!-- 기술 스펙 -->
         <section class="win-inset">
@@ -138,7 +112,7 @@
             아래 버튼을 누르면 이 창 안에서 바로 Lustyx 웹 인터프리터를 띄워 코드를 실행해 볼 수 있습니다!
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-retro primary" id="toggle-embed-btn"><span data-icon="screen" data-size="12"></span> 이 창 안에서 플레이그라운드 열기</button>
+            <button type="button" class="btn-retro primary" id="toggle-embed-btn" aria-expanded="false"><span data-icon="screen" data-size="12"></span> 이 창 안에서 플레이그라운드 열기</button>
             <a class="btn-retro" href="https://zeun-b174.github.io/Lustyx/" target="_blank" rel="noopener"><span data-icon="globe" data-size="12"></span> 공식 웹사이트</a>
             <a class="btn-retro" href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener"><span data-icon="play" data-size="12"></span> 새 탭에서 크게 열기</a>
             <a class="btn-retro" href="https://github.com/ZEUN-B174/Lustyx" target="_blank" rel="noopener"><span data-icon="github" data-size="12"></span> GitHub</a>
@@ -152,9 +126,9 @@
         <div class="bottom-split" id="excuse-row">
           <section class="win-inset">
             <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="terminal" data-size="12"></span> excuse_compiler.lx — 교수님 방어용</span></div>
-            <div class="terminal-box" id="terminal-out">$ lx run excuse_compiler.lx
+            <div class="terminal-box" id="terminal-out" aria-live="polite">$ lx run excuse_compiler.lx
 [READY] 교수님께 들켰을 때 실행 버튼을 누르세요...</div>
-            <button class="btn-retro primary" id="compile-excuse-btn"><span data-icon="play" data-size="12"></span> 변명 컴파일 실행</button>
+            <button type="button" class="btn-retro primary" id="compile-excuse-btn"><span data-icon="play" data-size="12"></span> 변명 컴파일 실행</button>
           </section>
 
           <section class="win-inset">

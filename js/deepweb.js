@@ -58,6 +58,7 @@
       lightOn = !lightOn;
       C.playSfx("click");
       wall.classList.toggle("lit", lightOn);
+      e.currentTarget.setAttribute("aria-pressed", String(lightOn));
       e.currentTarget.innerHTML = `${C.icon("sparkle", 12)} ${lightOn ? "패킷 스캐너 끄기" : "패킷 스캐너 켜기"}`;
     });
     function moveLight(cx, cy) {
@@ -223,15 +224,32 @@
     C.unlockAchievement("deepweb");
     C.renderAchievements();
 
-    // 탭 전환
-    const tabs = document.querySelectorAll(".note-tab");
+    // 탭 전환 (ARIA + 좌/우 화살표 키보드 내비게이션)
+    const tabs = Array.from(document.querySelectorAll(".note-tab"));
     const panes = document.querySelectorAll(".note-pane");
-    tabs.forEach((tab) => {
+    function activateTab(tab, focusTab) {
+      const key = tab.getAttribute("data-tab");
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      panes.forEach((p) => p.classList.toggle("active", p.id === `pane-${key}`));
+      if (focusTab) tab.focus();
+    }
+    tabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
         C.playSfx("click");
-        const key = tab.getAttribute("data-tab");
-        tabs.forEach((t) => t.classList.toggle("active", t === tab));
-        panes.forEach((p) => p.classList.toggle("active", p.id === `pane-${key}`));
+        activateTab(tab, false);
+      });
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const dir = e.key === "ArrowRight" ? 1 : -1;
+          const next = tabs[(idx + dir + tabs.length) % tabs.length];
+          C.playSfx("click");
+          activateTab(next, true);
+        }
       });
     });
 
@@ -368,9 +386,11 @@
       rockCoins -= 5;
       document.getElementById("rock-coins").textContent = rockCoins;
       if (Math.random() < 0.12) {
-        const flash = document.getElementById("gacha-flash");
-        flash.classList.add("boom");
-        setTimeout(() => flash.classList.remove("boom"), 600);
+        if (!C.prefersReducedMotion()) {
+          const flash = document.getElementById("gacha-flash");
+          flash.classList.add("boom");
+          setTimeout(() => flash.classList.remove("boom"), 600);
+        }
         C.playSfx("gacha");
         document.getElementById("gacha-result").innerHTML = `${C.icon("star", 12)} [SSR] 황금 돌멩이!! (놀랍게도 아무 기능 없음)`;
         C.unlockAchievement("goldrock", `${C.icon("sparkle", 12)} 황금 돌멩이를 뽑으셨습니다! (쓸모는 없습니다)`);

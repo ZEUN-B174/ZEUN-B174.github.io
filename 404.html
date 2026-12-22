@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Not Found | ZEUN Web</title>
+  <link rel="icon" href="/assets/img/avatar.png" />
+  <meta name="description" content="요청하신 페이지를 찾을 수 없습니다. ZEUN Web 표면 웹으로 돌아가세요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEUN Web" />
+  <meta property="og:title" content="404 Not Found | ZEUN Web" />
+  <meta property="og:description" content="요청하신 페이지를 찾을 수 없습니다. ZEUN Web 표면 웹으로 돌아가세요." />
+  <meta property="og:image" content="https://zeun-b174.github.io/assets/img/avatar.png" />
+  <meta name="twitter:card" content="summary" />
+  <script>try{if(localStorage.getItem("zeun_theme")==="dark")document.documentElement.classList.add("dark-mode");}catch(e){}</script>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="surface-view">
+    <div class="win-titlebar">
+      <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="warn" data-size="14"></span> 404 Not Found — ZEUN Web Browser</span>
+      <div class="win-controls">
+        <a class="win-ctrl-btn" href="/index.html" title="홈으로 돌아가기" aria-label="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+      </div>
+    </div>
+
+    <div class="win-menubar">
+      <div class="mono"><strong>ERROR</strong> · /404</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="btn-retro" id="sfx-toggle-btn"><span data-icon="speaker" data-size="13"></span> 효과음 ON</button>
+        <button type="button" class="btn-retro" id="theme-toggle-btn"><span data-icon="moon" data-size="13"></span> 다크</button>
+      </div>
+    </div>
+
+    <div class="win-addressbar">
+      <div class="browser-nav-btns">
+        <button type="button" class="btn-retro browser-nav-btn" data-nav-back="/index.html" title="뒤로가기" aria-label="이전 페이지로 뒤로가기"><span data-icon="back" data-size="13"></span></button>
+        <a class="btn-retro browser-nav-btn" href="/index.html" title="홈으로" aria-label="홈으로 이동"><span data-icon="home" data-size="13"></span></a>
+      </div>
+      <span class="mono" style="color:var(--muted);">URL</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/404.html" aria-label="현재 페이지 URL" readonly />
+    </div>
+
+    <main id="main-content" style="flex:1; display:flex; align-items:center; justify-content:center; padding:24px;">
+      <section class="win-inset" style="max-width:520px; width:100%; text-align:center; padding:28px 22px;">
+        <div style="margin-bottom:10px;"><span data-icon="warn" data-size="42"></span></div>
+        <h1 class="mono" style="font-size:28px; margin-bottom:8px; color:var(--accent);">ERROR 404</h1>
+        <p style="font-size:14px; margin-bottom:6px;">요청하신 주소를 표면 웹에서 찾을 수 없습니다.</p>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:18px;">
+          주소가 바뀌었거나 삭제된 페이지입니다. (혹시 <strong>b174.onion</strong> 같은 걸 찾으셨다면... 표면 웹 주소창에서 입력해 보세요 :3)
+        </p>
+        <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-retro" data-nav-back="/index.html"><span data-icon="back" data-size="13"></span> 이전 페이지</button>
+          <a class="btn-retro primary" href="/index.html"><span data-icon="home" data-size="13"></span> 표면 웹 홈으로</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="taskbar">
+      <div class="task-left">
+        <a class="btn-retro primary" href="/index.html"><span data-icon="home" data-size="12"></span> ZEUN Web</a>
+        <span class="mono" style="color:var(--muted);">/404.html</span>
+      </div>
+      <div class="task-right">
+        <div class="task-clock" id="task-clock">00:00:00</div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/js/icons.js"></script>
+  <script src="/js/common.js"></script>
+  <script>
+    window.ZeunCommon.initClock("#task-clock");
+    window.ZeunCommon.initSfxToggle("#sfx-toggle-btn");
+    window.ZeunCommon.initTheme("#theme-toggle-btn", { bindClick: true });
+  </script>
+</body>
+</html>
