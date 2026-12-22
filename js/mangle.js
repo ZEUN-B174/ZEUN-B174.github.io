@@ -7,15 +7,6 @@
   C.initClock("#task-clock");
   C.renderDirectoryTree("#folder-tree", { root: "..", current: "mangle" });
 
-  const themeBtn = C.initTheme("#theme-toggle-btn");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const isDark = document.body.classList.toggle("dark-mode");
-      localStorage.setItem(C.STORAGE_THEME, isDark ? "dark" : "light");
-      themeBtn.innerHTML = isDark ? `${C.icon("sun", 13)} 라이트` : `${C.icon("moon", 13)} 다크`;
-    });
-  }
-
   const TRACKS = [
     {
       title: "Harlot in Phantasmagoria_v4",
@@ -97,6 +88,7 @@
   let isPlaying = false;
   let isLoading = false;
   let loadFailed = false;
+  let loadSeq = 0;
   let playhead = 0; // 초 단위 (현재 활성 버퍼 기준)
   let duration = 0;
   let lastTickMs = 0;
@@ -561,14 +553,40 @@
     updateTransportUI();
   }
 
+  function applyCachedTrack(idx, cached, autoPlay) {
+    activeKey = String(idx);
+    currentTitle = cached.title;
+    currentFwdBuffer = cached.forward;
+    currentRevBuffer = cached.reverse;
+    currentNormGain = typeof cached.normGain === "number" ? cached.normGain : 1.0;
+    if (nodes) nodes.trackNormGain.gain.value = currentNormGain;
+    duration = cached.forward.duration;
+    isLoading = false;
+    loadFailed = false;
+    elDur.textContent = fmtTime(duration);
+    trackBtns.forEach((b, i) => b.classList.toggle("current", i === idx));
+    updateTransportUI();
+    if (autoPlay) startSourceAt(0);
+  }
+
   async function loadBuiltinTrack(index, autoPlay) {
     const idx = Math.max(0, Math.min(TRACKS.length - 1, index));
     const track = TRACKS[idx];
     const key = String(idx);
+    const seq = ++loadSeq;
     stopPlayback();
+
+    if (bufferCache.has(key)) {
+      applyCachedTrack(idx, bufferCache.get(key), autoPlay);
+      return;
+    }
 
     activeKey = key;
     currentTitle = track.title;
+    currentFwdBuffer = null;
+    currentRevBuffer = null;
+    duration = 0;
+    elDur.textContent = "00:00";
     trackBtns.forEach((b, i) => b.classList.toggle("current", i === idx));
     isLoading = true;
     loadFailed = false;
@@ -576,24 +594,20 @@
 
     try {
       const res = await fetch(track.url);
+      if (seq !== loadSeq) return;
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const arr = await res.arrayBuffer();
+      if (seq !== loadSeq) return;
       ensureAudioGraph();
       const fwd = await audioCtx.decodeAudioData(arr);
+      if (seq !== loadSeq) return;
       const rev = makeReverseBuffer(audioCtx, fwd);
       const normGain = computeNormGain(fwd);
-      bufferCache.set(key, { forward: fwd, reverse: rev, title: track.title, normGain });
-      currentFwdBuffer = fwd;
-      currentRevBuffer = rev;
-      currentNormGain = normGain;
-      if (nodes) nodes.trackNormGain.gain.value = currentNormGain;
-      duration = fwd.duration;
-      elDur.textContent = fmtTime(duration);
-      isLoading = false;
-      loadFailed = false;
-      updateTransportUI();
-      if (autoPlay) startSourceAt(0);
+      const cached = { forward: fwd, reverse: rev, title: track.title, normGain };
+      bufferCache.set(key, cached);
+      applyCachedTrack(idx, cached, autoPlay);
     } catch {
+      if (seq !== loadSeq) return;
       isLoading = false;
       loadFailed = true;
       updateTransportUI();
@@ -603,7 +617,12 @@
 
   async function loadCustomFile(file) {
     if (!file) return;
+    const seq = ++loadSeq;
     stopPlayback();
+    currentFwdBuffer = null;
+    currentRevBuffer = null;
+    duration = 0;
+    elDur.textContent = "00:00";
     isLoading = true;
     loadFailed = false;
     currentTitle = file.name;
@@ -612,8 +631,10 @@
 
     try {
       const arr = await file.arrayBuffer();
+      if (seq !== loadSeq) return;
       ensureAudioGraph();
       const fwd = await audioCtx.decodeAudioData(arr);
+      if (seq !== loadSeq) return;
       const rev = makeReverseBuffer(audioCtx, fwd);
       currentFwdBuffer = fwd;
       currentRevBuffer = rev;
@@ -624,9 +645,10 @@
       isLoading = false;
       loadFailed = false;
       updateTransportUI();
-      C.showToast(`${C.icon("folder", 12)} 커스텀 음원 로드 완료`, `${file.name} — 풀 Web Audio DSP 활성화!`);
+      C.showToast(`${C.icon("folder", 12)} 커스텀 음원 로드 완료`, `${C.escapeHtml(file.name)} — 풀 Web Audio DSP 활성화!`);
       startSourceAt(0);
     } catch {
+      if (seq !== loadSeq) return;
       isLoading = false;
       loadFailed = true;
       updateTransportUI();
@@ -706,25 +728,7 @@
   trackBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const idx = Number(btn.dataset.track);
-      const key = String(idx);
-      if (bufferCache.has(key)) {
-        stopPlayback();
-        const cached = bufferCache.get(key);
-        activeKey = key;
-        currentTitle = cached.title;
-        currentFwdBuffer = cached.forward;
-        currentRevBuffer = cached.reverse;
-        currentNormGain = typeof cached.normGain === "number" ? cached.normGain : 1.0;
-        if (nodes) nodes.trackNormGain.gain.value = currentNormGain;
-        duration = cached.forward.duration;
-        loadFailed = false;
-        elDur.textContent = fmtTime(duration);
-        trackBtns.forEach((b, i) => b.classList.toggle("current", i === idx));
-        updateTransportUI();
-        startSourceAt(0);
-      } else {
-        loadBuiltinTrack(idx, true);
-      }
+      loadBuiltinTrack(idx, true);
     });
   });
 
@@ -839,12 +843,13 @@
     "pad-stutter",
     () => {
       pads.stutter = true;
-      if (!isPlaying) return;
-      const anchor = playhead;
-      stutterTimer = setInterval(() => {
-        if (!isPlaying) return;
-        startSourceAt(anchor);
-      }, 95);
+      if (isPlaying) {
+        const anchor = playhead;
+        stutterTimer = setInterval(() => {
+          if (!isPlaying) return;
+          startSourceAt(anchor);
+        }, 95);
+      }
       updateChaosMeter();
     },
     () => {
@@ -909,12 +914,14 @@
   function renderFrame(nowMs) {
     requestAnimationFrame(renderFrame);
 
+    const rawDt = lastTickMs ? Math.max(0, (nowMs - lastTickMs) / 1000) : 0;
+    const animDt = Math.min(0.05, rawDt || 1 / 60);
+
     // 플레이헤드 업데이트
     if (isPlaying && duration > 0) {
-      const dt = Math.max(0, (nowMs - lastTickMs) / 1000);
       const rate = pads.tapestop ? 0.12 : getEffectiveRate();
       if (!pads.stutter) {
-        playhead += dt * rate;
+        playhead += rawDt * rate;
         if (playhead >= duration) {
           if (fx.loop) playhead %= duration;
           else playhead = duration;
@@ -927,9 +934,9 @@
     }
     lastTickMs = nowMs;
 
-    // 8D 자동 좌우 패닝 LFO
+    // 8D 자동 좌우 패닝 LFO (주사율 독립)
     if (nodes && nodes.pannerNode && fx.pan > 0 && isPlaying) {
-      panPhase += 0.004 + (fx.pan / 100) * 0.085;
+      panPhase += animDt * (0.24 + (fx.pan / 100) * 5.1);
       nodes.pannerNode.pan.value = Math.sin(panPhase) * 0.92;
     }
 
@@ -990,16 +997,15 @@
 
         const rawNorm = (val / 255) * (1 + 0.35 * t0);
         const target = Math.min(1, Math.pow(Math.max(0, rawNorm), 1.1));
-        if (target > smoothedBars[i]) {
-          smoothedBars[i] += (target - smoothedBars[i]) * 0.6;
-        } else {
-          smoothedBars[i] += (target - smoothedBars[i]) * 0.2;
-        }
+        const lerpRate = target > smoothedBars[i] ? 0.6 : 0.2;
+        const alpha = 1 - Math.pow(1 - lerpRate, animDt * 60);
+        smoothedBars[i] += (target - smoothedBars[i]) * alpha;
       }
     } else {
+      const idleAlpha = 1 - Math.pow(1 - 0.15, animDt * 60);
       for (let i = 0; i < BAR_COUNT; i++) {
         const idle = (6 + (Math.sin(nowMs * 0.002 + i * 0.16) * 0.5 + 0.5) * 8) / 255;
-        smoothedBars[i] += (idle - smoothedBars[i]) * 0.15;
+        smoothedBars[i] += (idle - smoothedBars[i]) * idleAlpha;
       }
     }
 

@@ -357,28 +357,6 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   100% { transform: translateX(-100%); }
 }
 
-/* 헤더 패널 */
-.dw-hero {
-  background: var(--dw-surface);
-  border: 1px solid var(--dw-neon);
-  box-shadow: 0 0 22px rgba(0, 255, 157, 0.08);
-  padding: 20px;
-  text-align: center;
-  margin-bottom: 18px;
-}
-.dw-hero.hideout {
-  border-color: var(--dw-purple);
-  box-shadow: 0 0 28px rgba(168, 85, 247, 0.16);
-}
-.dw-hero h1 {
-  font-size: clamp(20px, 4vw, 26px);
-  color: var(--dw-neon);
-  letter-spacing: 0.05em;
-  margin-bottom: 6px;
-}
-.dw-hero.hideout h1 { color: #e9d5ff; }
-.dw-hero p { font-size: 13px; color: var(--dw-muted); }
-
 .route-hops {
   margin-top: 12px;
   display: flex;
@@ -504,19 +482,6 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   box-shadow: 0 0 24px rgba(0, 255, 157, 0.22);
 }
 
-.emergency-exit {
-  display: block;
-  margin: 18px auto 0;
-  background: none;
-  border: none;
-  color: var(--dw-muted);
-  font-family: inherit;
-  font-size: 12px;
-  text-decoration: underline;
-  cursor: pointer;
-}
-.emergency-exit:hover { color: var(--dw-text); }
-
 /* =========================================
    비밀 아지트 (hideout.html) 섹션들
    ========================================= */
@@ -565,7 +530,7 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
   background: #0a0912;
   border: 1px solid var(--dw-border);
   padding: 16px;
-  font-family: "Galmuri11", "Pretendard", "Malgun Gothic", sans-serif;
+  font-family: "Galmuri11", "Malgun Gothic", sans-serif;
   font-size: 13.5px;
   line-height: 1.75;
   color: var(--dw-text);

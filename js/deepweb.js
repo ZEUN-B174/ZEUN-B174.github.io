@@ -20,7 +20,7 @@
     console.log("%c콘솔에 bypassFirewall() 을 입력하면 즉시 우회됩니다.", "color:#a855f7; font-size:13px;");
 
     window.bypassFirewall = function () {
-      localStorage.setItem(C.STORAGE_DEEPWEB, "hacker");
+      C.storageSet(C.STORAGE_DEEPWEB, "hacker");
       C.unlockAchievement("deepweb", `${C.icon("terminal", 12)} F12 루트 우회 성공! 비밀 아지트로 이동합니다.`);
       setTimeout(() => {
         window.location.href = "./hideout.html";
@@ -68,11 +68,19 @@
     }
     wall.addEventListener("mousemove", (e) => moveLight(e.clientX, e.clientY));
     wall.addEventListener(
-      "touchmove",
+      "touchstart",
       (e) => {
         if (e.touches[0]) moveLight(e.touches[0].clientX, e.touches[0].clientY);
       },
       { passive: true }
+    );
+    wall.addEventListener(
+      "touchmove",
+      (e) => {
+        if (lightOn) e.preventDefault();
+        if (e.touches[0]) moveLight(e.touches[0].clientX, e.touches[0].clientY);
+      },
+      { passive: false }
     );
 
     const codeInput = document.getElementById("code-input");
@@ -107,6 +115,16 @@
       "잠깐만요 타임!",
       "헥헥... 패킷 손실... 그냥 가져가세요..."
     ];
+    function clampKeyPosition() {
+      const maxX = Math.max(6, keyArena.clientWidth - runawayKey.offsetWidth - 10);
+      const maxY = Math.max(6, keyArena.clientHeight - runawayKey.offsetHeight - 10);
+      const curLeft = parseFloat(runawayKey.style.left);
+      const curTop = parseFloat(runawayKey.style.top);
+      if (isFinite(curLeft)) runawayKey.style.left = `${Math.max(6, Math.min(maxX, curLeft))}px`;
+      if (isFinite(curTop)) runawayKey.style.top = `${Math.max(6, Math.min(maxY, curTop))}px`;
+    }
+    window.addEventListener("resize", clampKeyPosition);
+
     function dodgeKey() {
       if (locks.p2 || keyChases >= 6) return;
       keyChases++;
@@ -150,7 +168,7 @@
       knockCount++;
       C.playSfx(knockCount >= 9 ? "unlock" : "knock");
       const msg = knockMessages[Math.min(Math.floor((knockCount - 1) / 2), 4)];
-      document.getElementById("log-3").innerHTML = msg.includes("눅눅한 감자칩")
+      document.getElementById("log-3").innerHTML = knockCount >= 9
         ? `(${knockCount}/9) 콰직!! 경첩이 떨어지며 [${C.icon("chip", 12)} 눅눅한 감자칩] 드롭!`
         : `(${knockCount}/9) ${msg}`;
       if (knockCount >= 9) {
@@ -172,8 +190,8 @@
 
     // 아지트 입장
     document.getElementById("exit-door-btn").addEventListener("click", () => {
-      if (localStorage.getItem(C.STORAGE_DEEPWEB) !== "hacker") {
-        localStorage.setItem(C.STORAGE_DEEPWEB, "normal");
+      if (C.storageGet(C.STORAGE_DEEPWEB) !== "hacker") {
+        C.storageSet(C.STORAGE_DEEPWEB, "normal");
       }
       C.playSfx("chime");
       C.unlockAchievement("deepweb", `${C.icon("onion", 12)} 방화벽 3개를 모두 뚫고 비밀 아지트에 입장했습니다!`);
@@ -181,20 +199,17 @@
         window.location.href = "./hideout.html";
       }, 400);
     });
-
-    const emergencyBtn = document.getElementById("emergency-exit-btn");
-    if (emergencyBtn) {
-      emergencyBtn.addEventListener("click", () => {
-        window.location.href = "../index.html";
-      });
-    }
   }
 
   /* =========================================
      [2] 비밀 아지트 (deepweb/hideout.html)
      ========================================= */
   function initHideout() {
-    const saved = localStorage.getItem(C.STORAGE_DEEPWEB);
+    let saved = C.storageGet(C.STORAGE_DEEPWEB);
+    if (!saved) {
+      saved = "intruder";
+      C.storageSet(C.STORAGE_DEEPWEB, "intruder");
+    }
     const pill = document.getElementById("access-status-pill");
     if (saved === "hacker") {
       pill.innerHTML = `${C.icon("terminal", 11)} F12 루트 해커 인증됨`;
@@ -254,7 +269,7 @@
       if (!input) return;
       C.playSfx("key");
       appendTerm(`zeun@b174:~$ ${input}`, "cmd");
-      const cmd = input.toLowerCase();
+      const cmd = input.replace(/\s+/g, " ").toLowerCase();
 
       if (cmd === "help") {
         appendTerm(
@@ -323,6 +338,14 @@
 
     // 수상한 장난감 3종 (기존 B2F 계승)
     let rockCoins = 0;
+    const konamiBonusRaw = C.storageGet(C.STORAGE_KONAMI_COINS);
+    const konamiBonus = parseInt(konamiBonusRaw || "0", 10);
+    if (konamiBonus > 0) {
+      rockCoins += konamiBonus;
+      document.getElementById("rock-coins").textContent = rockCoins;
+      C.storageSet(C.STORAGE_KONAMI_COINS, "claimed");
+      C.showToast(`${C.icon("star", 12)} 코나미 치트 보너스!`, `비밀 아지트 돌멩이 코인 +${konamiBonus}개 지급 완료!`);
+    }
     const gachaPool = [
       { icon: "chip", label: "눅눅한 감자칩 (N)" },
       { icon: "doc", label: "세미콜론 빠진 과제지 (N)" },
@@ -413,6 +436,7 @@
       "Kernel: 사실 이 에러창을 닫아도 아무 일도 일어나지 않습니다."
     ];
     let popupCount = 0;
+    let topPopupZ = 7000;
     function updatePopupCount() {
       popupCount = document.querySelectorAll(".fake-popup").length;
       document.getElementById("popup-count").textContent = popupCount;
@@ -420,8 +444,12 @@
     document.getElementById("spawn-popup-btn").addEventListener("click", () => {
       const div = document.createElement("div");
       div.className = "fake-popup";
-      div.style.left = `${Math.max(10, Math.random() * (window.innerWidth - 280))}px`;
-      div.style.top = `${Math.max(60, Math.random() * (window.innerHeight - 180))}px`;
+      div.style.left = `${Math.max(8, Math.random() * Math.max(10, window.innerWidth - 276))}px`;
+      div.style.top = `${Math.max(60, Math.random() * Math.max(10, window.innerHeight - 180))}px`;
+      div.style.zIndex = String(++topPopupZ);
+      div.addEventListener("mousedown", () => {
+        div.style.zIndex = String(++topPopupZ);
+      });
       const title = errorTitles[Math.floor(Math.random() * errorTitles.length)];
       const msg = errorMsgs[Math.floor(Math.random() * errorMsgs.length)];
       const okText = errorOkLabels[Math.floor(Math.random() * errorOkLabels.length)];

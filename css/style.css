@@ -37,7 +37,7 @@ body.dark-mode {
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: "Galmuri11", "Pretendard", "Malgun Gothic", sans-serif;
+  font-family: "Galmuri11", "Malgun Gothic", sans-serif;
   background-color: var(--desk-bg);
   background-image:
     linear-gradient(var(--desk-grid) 1px, transparent 1px),
@@ -66,17 +66,6 @@ body {
   display: flex;
   flex-direction: column;
   background: var(--win-bg);
-}
-
-.desktop-wrap { max-width: 920px; margin: 24px auto; padding: 0 16px 64px; }
-
-.win-window {
-  background: var(--win-bg);
-  border: 2px solid var(--border-deep);
-  box-shadow:
-    inset 2px 2px 0 var(--border-light),
-    inset -2px -2px 0 var(--border-dark),
-    5px 5px 0 rgba(30, 27, 46, 0.22);
 }
 
 .win-titlebar {
@@ -143,8 +132,6 @@ body {
   font-family: "Galmuri11", "Courier New", Consolas, monospace;
   font-size: 12px;
 }
-
-.win-body { padding: 18px; }
 
 .win-inset {
   background: var(--win-panel);
@@ -379,6 +366,7 @@ body.birthday-mode .bday-crown { display: block; }
   border: 1px solid #00ff9d;
 }
 .bio { font-size: 13px; color: var(--muted); }
+.profile-github-btn { margin-top: 12px; width: 100%; justify-content: center; }
 
 /* 픽셀 SVG 아이콘 공용 스타일 */
 .px-svg {
@@ -388,28 +376,13 @@ body.birthday-mode .bday-crown { display: block; }
   shape-rendering: crispEdges;
 }
 
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--accent);
-  color: #fff;
-  border: 1px solid var(--border-deep);
-  padding: 3px 10px;
-  font-family: "Galmuri9", "Galmuri11", "Courier New", monospace;
-  font-size: 11px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.status-pill:hover { filter: brightness(1.08); }
-
 /* 폴더 트리 (브라우저 북마크) 메뉴 */
 .folder-tree {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-family: "Galmuri11", "Pretendard", "Malgun Gothic", sans-serif;
+  font-family: "Galmuri11", "Malgun Gothic", sans-serif;
   font-size: 12.5px;
 }
 .folder-tree a {
@@ -622,13 +595,7 @@ body.dark-mode .game-card-juice .game-card-meta { color: #f472b6; }
     4px 4px 0 rgba(255, 42, 133, 0.55);
 }
 
-/* 2열 순정 레트로 프로젝트 카드 */
-.project-grid-2col {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
+/* 순정 레트로 프로젝트 카드 */
 .project-card {
   background: var(--win-bg);
   border: 2px solid var(--border-deep);
@@ -683,29 +650,14 @@ body.dark-mode .game-card-juice .game-card-meta { color: #f472b6; }
   border: 1px solid var(--border-dark);
   color: var(--text);
 }
-.chip.interactive { cursor: pointer; }
+.chip.interactive { cursor: pointer; font-family: inherit; }
 .chip.interactive:hover { border-color: var(--accent); color: var(--accent); }
-
-/* 자작곡 퀵 리스트 */
-.music-quick-list {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--border-dark);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.chip.interactive.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--border-deep);
+  box-shadow: inset 1px 1px 0 var(--accent-2);
 }
-.music-quick-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  background: var(--win-bg);
-  border: 1px solid var(--border-dark);
-  padding: 6px 10px;
-  font-size: 12px;
-}
-.music-quick-title { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .devlog-list {
   list-style: none;
@@ -867,12 +819,58 @@ body.dark-mode .neofetch-panel {
 
 #unlocked-menu { display: none; }
 
+.btn-mini-reset {
+  padding: 2px 6px;
+  font-size: 10.5px;
+  line-height: 1.2;
+}
+
+#stamina-stat:disabled {
+  cursor: default;
+  text-decoration: none;
+  opacity: 0.9;
+  pointer-events: none;
+  background: transparent;
+  border-color: transparent;
+  padding-left: 0;
+}
+
+/* 코나미 5★ 골드 피버 치트 모드 */
+#konami-badge {
+  display: none;
+  background: linear-gradient(90deg, #fde047, #facc15, #f59e0b);
+  color: #1e1b2e;
+  border-color: #78350f;
+  box-shadow: inset 1px 1px 0 #fef9c3, 0 0 10px rgba(250, 204, 21, 0.55);
+}
+body.konami-mode #konami-badge { display: inline-flex; }
+body.konami-mode .win-titlebar {
+  background: linear-gradient(90deg, #b45309, #facc15, #f59e0b);
+  color: #1e1b2e;
+}
+body.konami-mode .neofetch-panel {
+  border-color: #facc15;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.35);
+}
+
+/* 바이브코딩 AI 과장 모드 */
+body.vibe-mode .project-card {
+  border-color: #a855f7;
+  box-shadow:
+    inset 2px 2px 0 rgba(0, 255, 157, 0.2),
+    inset -2px -2px 0 rgba(168, 85, 247, 0.3),
+    0 0 14px rgba(168, 85, 247, 0.25);
+}
+body.vibe-mode .win-inset {
+  border-color: rgba(168, 85, 247, 0.55);
+}
+
 @media (max-width: 1080px) {
   .info-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 900px) {
   .explorer-split { grid-template-columns: 1fr; }
-  .project-grid-2col, .bottom-split { grid-template-columns: 1fr; }
+  .bottom-split { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .info-grid { grid-template-columns: 1fr; }
