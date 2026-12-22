@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XEWNISTAN.exe | ZEUN_OS</title>
+  <link rel="icon" href="../assets/img/avatar.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .dream-shell { transition: filter 0.4s ease; }
+    .bars-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 640px) { .bars-grid { grid-template-columns: 1fr; } }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stat-bar-wrap {
+      height: 15px;
+      background: #141122;
+      border: 2px inset var(--border-dark);
+      overflow: hidden;
+    }
+    .mp-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+    .san-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #6c5ce7, #c084fc);
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+    .encounter-box {
+      background: var(--win-bg);
+      border: 2px inset var(--border-dark);
+      padding: 14px;
+      margin-bottom: 12px;
+      min-height: 92px;
+    }
+    .encounter-title { font-weight: 800; color: var(--accent); margin-bottom: 4px; font-size: 14px; }
+    .encounter-text { font-size: 13px; color: var(--text); }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .check-list li { padding: 6px 10px; background: var(--win-bg); border: 1px solid var(--border-dark); }
+  </style>
+</head>
+<body>
+
+  <div id="surface-view" class="dream-shell">
+    <div class="win-titlebar">
+      <span>🌌 XEWNISTAN.exe — C:\Users\ZEUN-B174\Projects\XEWNISTAN (Maximized)</span>
+      <div class="win-controls">
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+      </div>
+    </div>
+
+    <div class="win-menubar">
+      <div class="mono"><strong>GAME</strong> &nbsp; <strong>DREAMLINK</strong> &nbsp; <strong>SYSTEM</strong></div>
+      <div style="display:flex; gap:6px;">
+        <a class="btn-retro" href="../index.html">◀ 홈으로</a>
+        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+      </div>
+    </div>
+
+    <div class="win-addressbar">
+      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/projects/xewnistan.html" readonly />
+      <a class="btn-retro primary" href="https://github.com/ZEUN-B174/XEWNISTAN" target="_blank" rel="noopener">🐙 GitHub</a>
+    </div>
+
+    <div class="explorer-split">
+
+      <!-- 좌측 사이드바 -->
+      <aside class="explorer-left">
+        <section class="win-inset profile-box">
+          <div style="font-size:40px; margin-bottom:4px;">🌌</div>
+          <div class="name-row"><h1>XEWNISTAN</h1></div>
+          <div class="name-row" style="margin-bottom:8px;">
+            <span class="pixel-tag">헤우니스탄</span>
+            <span class="pixel-tag">개발 중</span>
+          </div>
+          <p class="bio" style="margin-bottom:10px;">
+            천재 해커 페르윈과 몽마 프로그래머 리나트가 개발 중인 자각몽 기계 '드림링크'로 허수의 바다를 탐사하는 턴제 로그라이트.
+          </p>
+          <div style="width:100%; display:flex; flex-direction:column; gap:6px; font-size:12px; text-align:left;">
+            <div class="info-box"><span>ENGINE</span><strong>Ren'Py / Python</strong></div>
+            <div class="info-box"><span>GENRE</span><strong>턴제 로그라이트</strong></div>
+            <div class="info-box"><span>MOTTO</span><strong>이번엔 제발 던지지 맙시다</strong></div>
+          </div>
+        </section>
+
+        <nav class="win-inset" style="flex:1;">
+          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <ul class="folder-tree">
+            <li><a href="../index.html">📁 C:\ZEUN_HOME\ (홈)</a></li>
+            <li><span class="tree-group-label">├─ 🕹️ WebGames\</span></li>
+            <li class="tree-sub"><a href="../games/juice.html">├─ 🍹 쥬스 조합소</a></li>
+            <li class="tree-sub"><a href="../games/metal.html">├─ ⚔️ 블랙 메탈 신전</a></li>
+            <li class="tree-sub"><a href="../games/aero.html">├─ 🫧 프루티거 에어로</a></li>
+            <li class="tree-sub"><a href="../games/blocks.html">├─ 🧱 허접한 블록코딩</a></li>
+            <li class="tree-sub"><a href="../games/mangle.html">└─ 🎛️ 자작곡 고문실</a></li>
+            <li><a href="./xewnistan.html" class="current">├─ 🌌 XEWNISTAN.exe</a></li>
+            <li><a href="./lustyx.html">├─ 🧪 Lustyx_Manual.txt</a></li>
+            <li><a href="https://zeun-b174.github.io/Lustyx/playground/" target="_blank" rel="noopener">├─ ▶ Lustyx_Playground</a></li>
+            <li><a href="https://github.com/ZEUN-B174" target="_blank" rel="noopener">└─ 🐙 GitHub (@ZEUN-B174)</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- 우측 메인 영역 -->
+      <main class="explorer-right">
+
+        <section class="win-inset">
+          <div class="pane-section-title"><span>📖 주요 특징</span><span>DESIGN DOC</span></div>
+          <div class="info-grid">
+            <div class="info-box">
+              <span>01. 생존 방식</span>
+              <strong>정신력이 HP를 대체</strong>
+              <p style="font-size:12px; color:var(--muted); margin-top:4px;">허상의 꿈세계인 만큼 HP가 없으며, 정신력이 체력 역할까지 겸합니다. 0이 되면 게임오버!</p>
+            </div>
+            <div class="info-box">
+              <span>02. 이성치 변화</span>
+              <strong>이성치에 따른 플레이 변이</strong>
+              <p style="font-size:12px; color:var(--muted); margin-top:4px;">이성치가 낮아지면 플레이어 스킬이 변질될 뿐만 아니라 발생하는 이벤트도 천차만별로 변합니다.</p>
+            </div>
+            <div class="info-box">
+              <span>03. 로그라이트 성장</span>
+              <strong>자각몽 레벨 & 물결·아르카나</strong>
+              <p style="font-size:12px; color:var(--muted); margin-top:4px;">게임오버 시 탐사 깊이에 따라 자각몽 레벨이 올라 영구 해금되며, 물결(축복)·아르카나(기물)로 빌드업합니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 드림링크 미니 탐사 시뮬레이터 -->
+        <section class="win-inset">
+          <div class="pane-section-title">
+            <span>🎮 [드림링크 체험판] 허수의 바다 미니 탐사</span>
+            <span class="mono">깊이: <strong id="depth-num">0</strong>F · 🌟 자각몽 Lv.<strong id="lucid-lv">1</strong></span>
+          </div>
+
+          <div class="bars-grid">
+            <div>
+              <div class="bar-label">
+                <span>💧 정신력 (0이면 게임오버)</span>
+                <span class="mono"><strong id="mp-num">100</strong> / 100</span>
+              </div>
+              <div class="stat-bar-wrap"><div class="mp-bar-fill" id="mp-bar"></div></div>
+            </div>
+            <div>
+              <div class="bar-label">
+                <span>🧠 이성치 (낮을수록 변이)</span>
+                <span class="mono"><strong id="san-num">100</strong> / 100</span>
+              </div>
+              <div class="stat-bar-wrap"><div class="san-bar-fill" id="san-bar"></div></div>
+            </div>
+          </div>
+
+          <div class="encounter-box">
+            <div class="encounter-title" id="enc-title">💤 드림링크 베타 테스트 대기 중...</div>
+            <p class="encounter-text" id="enc-text">
+              정신력이 0이 되면 악몽에 패배해 게임오버(자각몽 레벨 상승)되며, 이성치가 낮아질수록 화면과 선택지가 변질됩니다!
+            </p>
+          </div>
+
+          <div id="choice-area" style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn-retro primary" id="next-node-btn">🌀 다음 꿈 노드 탐사</button>
+            <button class="btn-retro" id="wake-btn">☕ 드림링크 초기화</button>
+          </div>
+        </section>
+
+        <div class="bottom-split">
+          <section class="win-inset">
+            <div class="pane-section-title"><span>🗺️ 개발 진행 상황</span><span>README</span></div>
+            <ul class="check-list">
+              <li>✅ 전투 시스템 / 탐사 시스템</li>
+              <li>✅ 물결(축복) 및 아르카나(기물) 시스템</li>
+              <li>🔧 여러 종류의 적 & 다양한 캐릭터 추가</li>
+              <li>🔧 캐릭터 강화 & 대미지 UI 추가</li>
+            </ul>
+          </section>
+
+          <section class="win-inset">
+            <div class="pane-section-title"><span>🛠️ 개발 환경 & 요소</span></div>
+            <div class="chips" style="margin-bottom:10px;">
+              <span class="chip">🎭 Ren'Py</span>
+              <span class="chip">🐍 Python</span>
+              <span class="chip">💧 정신력</span>
+              <span class="chip">🧠 이성치</span>
+              <span class="chip">🃏 아르카나 & 물결</span>
+              <span class="chip">🎨 직접 그린 그래픽</span>
+            </div>
+            <p style="font-size:12px; color:var(--muted);">
+              그래픽·배경은 직접 제작, 일부 BGM은 Pixabay/Suno 활용. 자세한 로그는 GitHub README에서 확인 가능합니다.
+            </p>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="taskbar">
+    <div class="task-left">
+      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
+      <span class="mono" style="color:var(--muted);">XEWNISTAN.exe 실행 중</span>
+    </div>
+    <div class="task-right">
+      <div class="task-clock" id="task-clock">00:00:00</div>
+    </div>
+  </footer>
+
+  <script>
+    function updateClock() {
+      document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (localStorage.getItem("zeun_theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      themeBtn.textContent = "☀️ 라이트";
+    }
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("zeun_theme", isDark ? "dark" : "light");
+      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+    });
+
+    let mp = 100, san = 100, depth = 0, lucidLv = 1;
+    const shell = document.getElementById("surface-view");
+    const mpNum = document.getElementById("mp-num");
+    const sanNum = document.getElementById("san-num");
+    const depthNum = document.getElementById("depth-num");
+    const lucidLvEl = document.getElementById("lucid-lv");
+    const mpBar = document.getElementById("mp-bar");
+    const sanBar = document.getElementById("san-bar");
+    const encTitle = document.getElementById("enc-title");
+    const encText = document.getElementById("enc-text");
+    const choiceArea = document.getElementById("choice-area");
+
+    const normalEvents = [
+      {
+        title: "👾 배회하는 악몽 조우",
+        text: "검은 안개 형태의 악몽이 정신을 흐트려놓으려 다가옵니다!",
+        c1: { label: "스킬로 맞서 싸운다 (정신력 -25, 이성치 -10)", mp: -25, san: -10, res: "정신력을 소모해 악몽을 격퇴했습니다!" },
+        c2: { label: "이성을 깎아 집중 회피한다 (정신력 -10, 이성치 -30)", mp: -10, san: -30, res: "공격은 피했지만 이성이 크게 흔들립니다..." }
+      },
+      {
+        title: "🌊 잔잔한 물결의 제단",
+        text: "허수의 바다 속에서 푸른 빛을 내는 물결을 발견했습니다.",
+        c1: { label: "정신력을 회복한다 (정신력 +25, 이성치 -5)", mp: 25, san: -5, res: "푸른 물결이 지친 정신력을 채워줍니다." },
+        c2: { label: "이성을 가다듬는다 (정신력 -10, 이성치 +25)", mp: -10, san: 25, res: "머리가 맑아지며 이성치가 안정되었습니다." }
+      },
+      {
+        title: "🃏 수상한 아르카나 상자",
+        text: "기묘한 문양이 새겨진 아르카나 상자가 놓여 있습니다.",
+        c1: { label: "억지로 열어본다 (정신력 -30, 이성치 -25)", mp: -30, san: -25, res: "강렬한 파동에 정신력이 깎였지만, 희귀한 아르카나 기운을 느꼈습니다!" },
+        c2: { label: "조심스럽게 지나간다 (정신력 -5, 이성치 +5)", mp: -5, san: 5, res: "안전하게 다음 구역으로 향했습니다." }
+      }
+    ];
+
+    const distortedEvents = [
+      {
+        title: "👁️ [이성 변이] 거꾸로 흐르는 허수의 바다",
+        text: "이성치가 낮아 꿈의 법칙이 뒤틀렸습니다! 악몽이 오히려 아군처럼 말을 겁니다.",
+        c1: { label: "⚡ 변질된 스킬로 폭주 (정신력 -35, 이성치 -20)", mp: -35, san: -20, res: "치명타!! 엄청난 위력이었지만 정신력 반동이 심합니다!" },
+        c2: { label: "🌀 악몽과 거래한다 (정신력 +20, 이성치 -25)", mp: 20, san: -25, res: "이성을 대가로 정신력을 빨아들였습니다. 이게 맞는 걸까...?" }
+      },
+      {
+        title: "🪞 [이성 변이] 리나트와 페르윈의 잡음",
+        text: "드림링크 통신에 노이즈가 낍니다. \"거기 아직 제정신 맞지...?\"",
+        c1: { label: "통신을 무시하고 심층으로 (정신력 -20, 이성치 -30)", mp: -20, san: -30, res: "주변 풍경이 완전히 왜곡되었지만 더 깊은 곳에 도달했습니다." },
+        c2: { label: "긴급 안정화 펄스 (정신력 +15, 이성치 +35)", mp: 15, san: 35, res: "노이즈가 가라앉으며 이성치와 정신력이 조금 회복됩니다." }
+      }
+    ];
+
+    function updateVisuals() {
+      mp = Math.max(0, Math.min(100, mp));
+      san = Math.max(0, Math.min(100, san));
+      mpNum.textContent = mp;
+      sanNum.textContent = san;
+      depthNum.textContent = depth;
+      lucidLvEl.textContent = lucidLv;
+      mpBar.style.width = `${mp}%`;
+      sanBar.style.width = `${san}%`;
+
+      mpBar.style.background = mp <= 30
+        ? "linear-gradient(90deg, #ef4444, #f97316)"
+        : "linear-gradient(90deg, #3b82f6, #06b6d4)";
+
+      if (san >= 70) {
+        sanBar.style.background = "linear-gradient(90deg, #6c5ce7, #c084fc)";
+        shell.style.filter = "none";
+      } else if (san >= 40) {
+        sanBar.style.background = "linear-gradient(90deg, #f59e0b, #ec4899)";
+        shell.style.filter = "hue-rotate(30deg) contrast(1.05)";
+      } else if (san > 0) {
+        sanBar.style.background = "linear-gradient(90deg, #dc2626, #9333ea)";
+        shell.style.filter = "hue-rotate(120deg) saturate(1.35) contrast(1.1)";
+      } else {
+        sanBar.style.background = "#ff0055";
+        shell.style.filter = "hue-rotate(190deg) saturate(1.6) contrast(1.15)";
+      }
+
+      if (mp <= 0) {
+        const gained = Math.max(1, Math.floor(depth / 2));
+        lucidLv += gained;
+        lucidLvEl.textContent = lucidLv;
+        encTitle.textContent = "💀 GAME OVER — 정신력이 모두 소진되었습니다!";
+        encText.textContent = `심층 ${depth}F에서 드림링크 연결이 끊어졌습니다. 탐사 기록 덕분에 자각몽 레벨이 +${gained} 상승했습니다! (현재 Lv.${lucidLv})`;
+        renderDefaultButtons(true);
+      }
+    }
+
+    function renderDefaultButtons(gameOver = false) {
+      choiceArea.innerHTML = "";
+      if (!gameOver) {
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "btn-retro primary";
+        nextBtn.textContent = san <= 40 ? "🌀 [변이 구역] 다음 꿈 노드 탐사" : "🌀 다음 꿈 노드 탐사";
+        nextBtn.addEventListener("click", rollEvent);
+        choiceArea.appendChild(nextBtn);
+      }
+      const wakeBtn = document.createElement("button");
+      wakeBtn.className = gameOver ? "btn-retro primary" : "btn-retro";
+      wakeBtn.textContent = gameOver ? "🔄 자각몽 레벨 유지하고 다시 다이브" : "☕ 드림링크 초기화";
+      wakeBtn.addEventListener("click", resetRun);
+      choiceArea.appendChild(wakeBtn);
+    }
+
+    function rollEvent() {
+      depth++;
+      const pool = san <= 40 ? distortedEvents : normalEvents;
+      const ev = pool[Math.floor(Math.random() * pool.length)];
+      encTitle.textContent = `[${depth}F] ${ev.title}`;
+      encText.textContent = ev.text;
+      choiceArea.innerHTML = "";
+
+      [ev.c1, ev.c2].forEach((opt) => {
+        const b = document.createElement("button");
+        b.className = "btn-retro";
+        b.textContent = opt.label;
+        b.addEventListener("click", () => {
+          mp += opt.mp;
+          san += opt.san;
+          encText.textContent = opt.res;
+          renderDefaultButtons(false);
+          updateVisuals();
+        });
+        choiceArea.appendChild(b);
+      });
+    }
+
+    function resetRun() {
+      mp = 100; san = 100; depth = 0;
+      encTitle.textContent = `☕ 새 다이브 준비 완료 (자각몽 Lv.${lucidLv})`;
+      encText.textContent = "정신력과 이성치가 모두 100으로 회복되었습니다. 다시 허수의 바다를 탐사하세요!";
+      renderDefaultButtons(false);
+      updateVisuals();
+    }
+
+    document.getElementById("next-node-btn").addEventListener("click", rollEvent);
+    document.getElementById("wake-btn").addEventListener("click", resetRun);
+  </script>
+</body>
+</html>

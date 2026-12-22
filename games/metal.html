@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRVE KVLT SHRINE | ZEUN_OS</title>
+  <link rel="icon" href="../assets/img/avatar.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    /* 이 페이지 전용: 칠흑 + 핏빛 크림슨 + 사막 골드 블랙 메탈 테마 */
+    :root, body.dark-mode {
+      --desk-bg: #050406;
+      --desk-grid: rgba(153, 27, 27, 0.14);
+      --win-bg: #0c0a0d;
+      --win-panel: #120e12;
+      --text: #e7e2da;
+      --muted: #9a8f88;
+      --accent: #b91c1c;
+      --accent-2: #d4a33b;
+      --border-light: #3b2626;
+      --border-dark: #040304;
+      --border-deep: #7f1d1d;
+      --title-grad: linear-gradient(90deg, #1a0303 0%, #6b0f0f 50%, #1a0303 100%);
+    }
+
+    body {
+      font-family: "Georgia", "Batang", "Times New Roman", serif;
+      background-color: #050406;
+    }
+
+    .gothic-banner {
+      background: radial-gradient(circle at center, #260808 0%, #090709 75%);
+      border: 2px solid #7f1d1d;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .gothic-banner h2 {
+      font-size: 22px;
+      letter-spacing: 0.16em;
+      color: #f3ece1;
+      text-shadow: 0 0 12px rgba(185, 28, 28, 0.85);
+      margin-bottom: 6px;
+    }
+    .gothic-quote { font-style: italic; color: #d4a33b; font-size: 13px; }
+
+    /* 내장 주크박스 플레이어 */
+    #jukebox-wrap {
+      display: none;
+      background: #060406;
+      border: 2px solid #b91c1c;
+      box-shadow: 0 0 18px rgba(185, 28, 28, 0.3);
+      margin-bottom: 14px;
+      padding: 12px;
+    }
+    .jukebox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: "Pretendard", sans-serif;
+      font-size: 13px;
+    }
+    .yt-frame-box {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1px solid #5c1919;
+    }
+    #yt-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* 삼대장 트랙 카드 */
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 900px) { .track-grid { grid-template-columns: 1fr; } }
+
+    .track-card {
+      background: #0a080a;
+      border: 1px solid #5c1919;
+      box-shadow: inset 0 0 18px rgba(127, 29, 29, 0.18);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .track-card.playing {
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+    .track-country { font-family: "Courier New", monospace; font-size: 11px; color: #d4a33b; letter-spacing: 0.08em; }
+    .track-title { font-size: 16px; font-weight: 900; color: #fff; margin: 2px 0; }
+    .track-band { font-size: 12px; color: #ef4444; font-weight: 700; }
+    .track-desc { font-size: 12px; color: var(--muted); font-family: "Pretendard", "Malgun Gothic", sans-serif; }
+
+    /* 나뭇가지 로고 생성기 */
+    .logo-canvas-wrap {
+      background: #030304;
+      border: 2px solid #5c1919;
+      margin: 10px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    #metal-canvas { width: 100%; max-width: 680px; height: 210px; display: block; }
+    .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: "Pretendard", sans-serif; font-size: 12px; }
+    .metal-input {
+      background: #050406;
+      color: #f3ece1;
+      border: 1px solid #7f1d1d;
+      padding: 6px 10px;
+      font-family: "Courier New", monospace;
+      font-weight: 700;
+      width: 160px;
+    }
+
+    .gen-title-box {
+      background: #050406;
+      border: 1px solid #5c1919;
+      padding: 14px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #d4a33b;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      min-height: 54px;
+      display: grid;
+      place-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="surface-view">
+    <div class="win-titlebar">
+      <span>⚔️ DUNGEON_KEYS.exe — C:\Users\ZEUN-B174\WebGames\metal.html</span>
+      <div class="win-controls">
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+      </div>
+    </div>
+
+    <div class="win-menubar" style="font-family:'Pretendard', sans-serif;">
+      <div class="mono" style="color:#d4a33b;"><strong>ORIENTAL</strong> &nbsp; <strong>SYMPHONIC</strong> &nbsp; <strong>TRVE_KVLT</strong></div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <a class="btn-retro" href="./juice.html">🍹 옆방(딸기우유)으로 도망가기</a>
+        <a class="btn-retro primary" href="../index.html">◀ 홈으로</a>
+      </div>
+    </div>
+
+    <div class="win-addressbar">
+      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/games/metal.html" readonly />
+      <span class="pixel-tag" style="color:#d4a33b;">666 Hz</span>
+    </div>
+
+    <div class="explorer-split">
+
+      <!-- 좌측 사이드바 -->
+      <aside class="explorer-left">
+        <section class="win-inset profile-box">
+          <div style="font-size:38px; margin-bottom:4px;">🕯️⚔️🕯️</div>
+          <div class="name-row"><h1 style="letter-spacing:0.06em;">BLACK METAL</h1></div>
+          <div class="name-row" style="margin-bottom:8px;">
+            <span class="pixel-tag" style="color:#d4a33b;">WEB_GAME 02</span>
+            <span class="pixel-tag" style="color:#ef4444;">분위기 급발진</span>
+          </div>
+          <p class="bio" style="font-family:'Pretendard', sans-serif; margin-bottom:10px;">
+            아까 옆 방에서 딸기우유 만들던 사람 맞습니다. 제언이 사랑하는 중동 오리엔탈 블랙 메탈 신전입니다.
+          </p>
+          <div style="width:100%; display:flex; flex-direction:column; gap:6px; font-size:12px; text-align:left; font-family:'Pretendard', sans-serif;">
+            <div class="info-box"><span>SUBGENRE</span><strong>Oriental / Symphonic BM</strong></div>
+            <div class="info-box"><span>REGIONS</span><strong>🇪🇬 Egypt · 🇸🇦 KSA · 🇧🇭 Bahrain</strong></div>
+          </div>
+        </section>
+
+        <nav class="win-inset" style="flex:1;">
+          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <ul class="folder-tree">
+            <li><a href="../index.html">📁 C:\ZEUN_HOME\ (홈)</a></li>
+            <li><a href="./juice.html">├─ 🍹 쥬스 조합소</a></li>
+            <li><a href="./metal.html" class="current">├─ ⚔️ 블랙 메탈 신전</a></li>
+            <li><a href="./aero.html">├─ 🫧 프루티거 에어로</a></li>
+            <li><a href="./blocks.html">├─ 🧱 허접한 블록코딩</a></li>
+            <li><a href="./mangle.html">├─ 🎛️ 자작곡 고문실</a></li>
+            <li><a href="../projects/xewnistan.html">├─ 🌌 XEWNISTAN.exe</a></li>
+            <li><a href="../projects/lustyx.html">└─ 🧪 Lustyx_Manual.txt</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- 우측 메인 영역 -->
+      <main class="explorer-right">
+
+        <section class="win-inset">
+          <div class="gothic-banner">
+            <h2>† THE DUNGEON KEYS SHRINE †</h2>
+            <div class="gothic-quote">"Either the cell is broken, or you have the keys." — Odious, Dungeon Keys</div>
+          </div>
+
+          <!-- 내장 유튜브 주크박스 (곡 클릭 시 펼쳐짐) -->
+          <div id="jukebox-wrap">
+            <div class="jukebox-bar">
+              <div><strong style="color:#ef4444;">🔥 NOW PLAYING:</strong> <span id="now-playing-title" style="color:#d4a33b; font-weight:700;">-</span></div>
+              <div style="display:flex; gap:6px;">
+                <a class="btn-retro" id="yt-direct-link" href="#" target="_blank" rel="noopener">↗ 유튜브 원본</a>
+                <button class="btn-retro primary" id="close-jukebox-btn">⏹ 정지 / 닫기</button>
+              </div>
+            </div>
+            <div class="yt-frame-box">
+              <iframe
+                id="yt-player"
+                title="Oriental Black Metal Player"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="pane-section-title">
+            <span>🔥 ZEUN'S FAVORITE ORIENTAL BLACK METAL (클릭해서 바로 재생)</span>
+            <span>3 TRACKS</span>
+          </div>
+
+          <div class="track-grid">
+            <!-- 1. Odious - Dungeon Keys -->
+            <article class="track-card" data-vid="FIya8BURbJg" data-label="Odious — Dungeon Keys (2015)">
+              <div>
+                <div class="track-country">🇪🇬 ALEXANDRIA, EGYPT · 2015</div>
+                <div class="track-title">Dungeon Keys</div>
+                <div class="track-band">Odious — Skin Age</div>
+                <p class="track-desc" style="margin-top:8px;">
+                  제언의 부동의 최애곡. 프라하 필하모닉 오케스트라와 이집트 전통 악기(우드·타블라)가 블랙 메탈과 폭발적으로 어우러지는 명곡.
+                </p>
+              </div>
+              <button class="btn-retro primary play-track-btn" style="justify-content:center; font-family:'Pretendard',sans-serif;">
+                ▶ 여기서 바로 재생
+              </button>
+            </article>
+
+            <!-- 2. Al-Namrood - Xenophobia -->
+            <article class="track-card" data-vid="5kgr3lROAgk" data-label="Al-Namrood — Xenophobia (2017)">
+              <div>
+                <div class="track-country">🇸🇦 SAUDI ARABIA · 2017</div>
+                <div class="track-title">Xenophobia</div>
+                <div class="track-band">Al-Namrood — Enkar</div>
+                <p class="track-desc" style="margin-top:8px;">
+                  사우디아라비아에서 익명으로 활동하며 목숨 걸고 저항의 사운드를 쏟아내는 오리엔탈 블랙 메탈 레전드. 중독적인 아라빅 리프가 일품.
+                </p>
+              </div>
+              <button class="btn-retro primary play-track-btn" style="justify-content:center; font-family:'Pretendard',sans-serif;">
+                ▶ 여기서 바로 재생
+              </button>
+            </article>
+
+            <!-- 3. Narjahanam - AlZawabe'a -->
+            <article class="track-card" data-vid="b1EaI3cG9tE" data-label="Narjahanam — AlZawabe'a (الزوابع, 2021)">
+              <div>
+                <div class="track-country">🇧🇭 BAHRAIN · 2021</div>
+                <div class="track-title">AlZawabe'a (الزوابع)</div>
+                <div class="track-band">Narjahanam — Single</div>
+                <p class="track-desc" style="margin-top:8px;">
+                  바레인 출신 아라빅 블랙/데스 메탈 밴드의 9분 대곡. 제목처럼 사막의 모래폭풍이 몰아치는 듯한 장엄하고 묵직한 스케일.
+                </p>
+              </div>
+              <button class="btn-retro primary play-track-btn" style="justify-content:center; font-family:'Pretendard',sans-serif;">
+                ▶ 여기서 바로 재생
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- 하단 2열: 나뭇가지 로고 생성기 + 곡 제목 생성기 -->
+        <div class="bottom-split">
+          <section class="win-inset">
+            <div class="pane-section-title">
+              <span>🌿 나뭇가지 블랙 메탈 로고 생성기 (주의: 킹받음)</span>
+              <span>TRVE KVLT</span>
+            </div>
+            <div class="controls-row">
+              <input type="text" id="logo-text" class="metal-input" value="ZEUN" maxlength="16" placeholder="단어 입력" />
+              <label style="color:var(--muted);">해독불가도: <strong id="chaos-val" style="color:#d4a33b;">7</strong></label>
+              <input type="range" id="chaos-slider" min="1" max="10" value="7" style="width:90px;" />
+              <button class="btn-retro primary" id="redraw-btn">🎲 다시 꼬기</button>
+              <button class="btn-retro" id="save-logo-btn">💾 저장</button>
+            </div>
+            <div class="controls-row" style="margin-top:6px;">
+              <span style="color:var(--muted);">프리셋:</span>
+              <button class="btn-retro preset-btn" data-word="ZEUN">ZEUN</button>
+              <button class="btn-retro preset-btn" data-word="ODIOUS">ODIOUS</button>
+              <button class="btn-retro preset-btn" data-word="딸기우유">딸기우유</button>
+              <button class="btn-retro preset-btn" data-word="SEGFAULT">SEGFAULT</button>
+            </div>
+            <div class="logo-canvas-wrap">
+              <canvas id="metal-canvas" width="680" height="210"></canvas>
+            </div>
+          </section>
+
+          <section class="win-inset" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="pane-section-title"><span>💀 컴공 × 블랙 메탈 곡 제목 생성기</span></div>
+              <p style="font-size:12px; color:var(--muted); font-family:'Pretendard',sans-serif; margin-bottom:10px;">
+                새벽 3시 과제하다 멘탈이 나갔을 때 쓰기 좋은 가상의 오리엔탈 블랙 메탈 트랙 제목을 소환합니다.
+              </p>
+              <div class="gen-title-box" id="track-gen-out">† Eternal Segfault of the Dungeon Keys †</div>
+              <button class="btn-retro primary" id="gen-track-btn" style="width:100%; justify-content:center; font-family:'Pretendard',sans-serif;">
+                ⚔️ 새로운 곡 제목 소환하기
+              </button>
+            </div>
+
+            <div style="margin-top:14px; padding-top:10px; border-top:1px dashed #4a1d1d; font-size:11px; color:var(--muted); font-family:'Pretendard',sans-serif;">
+              💡 Tip: 옆 방 <strong>쥬스 조합소(딸기우유)</strong>와 이 방을 번갈아 왔다 갔다 하면 정신적 온도차를 극대화할 수 있습니다.
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="taskbar">
+    <div class="task-left">
+      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
+      <span class="mono" style="color:#d4a33b;">WEB_GAMES / TRVE_KVLT_SHRINE</span>
+    </div>
+    <div class="task-right">
+      <div class="task-clock" id="task-clock">00:00:00</div>
+    </div>
+  </footer>
+
+  <script>
+    function updateClock() {
+      document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* =========================================
+       내장 유튜브 주크박스 컨트롤
+       ========================================= */
+    const jukeboxWrap = document.getElementById("jukebox-wrap");
+    const ytPlayer = document.getElementById("yt-player");
+    const nowPlayingTitle = document.getElementById("now-playing-title");
+    const ytDirectLink = document.getElementById("yt-direct-link");
+    const trackCards = document.querySelectorAll(".track-card");
+
+    trackCards.forEach((card) => {
+      const btn = card.querySelector(".play-track-btn");
+      btn.addEventListener("click", () => {
+        const vid = card.dataset.vid;
+        const label = card.dataset.label;
+
+        trackCards.forEach((c) => {
+          c.classList.remove("playing");
+          c.querySelector(".play-track-btn").textContent = "▶ 여기서 바로 재생";
+        });
+
+        card.classList.add("playing");
+        btn.textContent = "🔥 재생 중...";
+        nowPlayingTitle.textContent = label;
+        ytDirectLink.href = `https://www.youtube.com/watch?v=${vid}`;
+        ytPlayer.src = `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0`;
+        jukeboxWrap.style.display = "block";
+        jukeboxWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    document.getElementById("close-jukebox-btn").addEventListener("click", () => {
+      ytPlayer.src = "";
+      jukeboxWrap.style.display = "none";
+      trackCards.forEach((c) => {
+        c.classList.remove("playing");
+        c.querySelector(".play-track-btn").textContent = "▶ 여기서 바로 재생";
+      });
+    });
+
+    /* =========================================
+       블랙 메탈 '나뭇가지 로고' 프로시저럴 생성기
+       ========================================= */
+    const canvas = document.getElementById("metal-canvas");
+    const ctx = canvas.getContext("2d");
+    const logoInput = document.getElementById("logo-text");
+    const chaosSlider = document.getElementById("chaos-slider");
+    const chaosVal = document.getElementById("chaos-val");
+
+    function drawBranch(x, y, len, angle, depth, width) {
+      if (depth <= 0 || len < 4) return;
+      const nx = x + Math.cos(angle) * len;
+      const ny = y + Math.sin(angle) * len;
+      const mx = (x + nx) / 2 + (Math.random() - 0.5) * len * 0.35;
+      const my = (y + ny) / 2 + (Math.random() - 0.5) * len * 0.35;
+
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.quadraticCurveTo(mx, my, nx, ny);
+      ctx.lineWidth = width;
+      ctx.stroke();
+
+      const sx = canvas.width - x;
+      const smx = canvas.width - mx;
+      const snx = canvas.width - nx;
+      ctx.beginPath();
+      ctx.moveTo(sx, y);
+      ctx.quadraticCurveTo(smx, my, snx, ny);
+      ctx.lineWidth = width;
+      ctx.stroke();
+
+      const branches = Math.random() > 0.35 ? 2 : 1;
+      for (let i = 0; i < branches; i++) {
+        drawBranch(nx, ny, len * (0.62 + Math.random() * 0.2), angle + (Math.random() - 0.5) * 1.15, depth - 1, Math.max(0.6, width * 0.65));
+      }
+    }
+
+    function renderMetalLogo() {
+      const text = (logoInput.value.trim() || "ZEUN").toUpperCase();
+      const chaos = parseInt(chaosSlider.value, 10);
+      chaosVal.textContent = chaos;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#030304";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const grad = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, 10, canvas.width / 2, canvas.height / 2, 260);
+      grad.addColorStop(0, "rgba(127, 29, 29, 0.28)");
+      grad.addColorStop(1, "rgba(3, 3, 4, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const cx = canvas.width / 2, cy = canvas.height / 2;
+
+      ctx.strokeStyle = "#f3ece1";
+      ctx.lineCap = "round";
+      for (let i = 0; i < 5 + chaos * 3; i++) {
+        drawBranch(cx - Math.random() * 190, cy + (Math.random() - 0.5) * 46, 18 + chaos * 3.5 + Math.random() * 16, Math.random() * Math.PI * 2, Math.min(4, Math.ceil(chaos / 2.5)), 2.2);
+      }
+
+      const fontSize = Math.max(36, Math.min(72, Math.floor(440 / Math.max(4, text.length))));
+      ctx.font = `900 italic ${fontSize}px "Times New Roman", "Batang", serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#030304";
+      ctx.strokeText(text, cx, cy);
+      ctx.fillStyle = "#f8f5f0";
+      ctx.fillText(text, cx, cy);
+
+      ctx.strokeStyle = "#f8f5f0";
+      for (let i = 0; i < chaos * 9; i++) {
+        const x = cx + (Math.random() - 0.5) * Math.min(460, text.length * fontSize * 0.72);
+        const y = cy + (Math.random() - 0.5) * (fontSize * 0.8);
+        const spikeLen = 10 + Math.random() * (chaos * 4.5);
+        const dir = Math.random() > 0.5 ? -Math.PI / 2 : Math.PI / 2;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + (Math.random() - 0.5) * 14, y + Math.sin(dir) * spikeLen);
+        ctx.lineWidth = 0.7 + Math.random() * 1.4;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "rgba(3, 3, 4, 0.7)";
+      for (let i = 0; i < chaos * 45; i++) {
+        ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+      }
+    }
+
+    logoInput.addEventListener("input", renderMetalLogo);
+    chaosSlider.addEventListener("input", renderMetalLogo);
+    document.getElementById("redraw-btn").addEventListener("click", renderMetalLogo);
+    document.querySelectorAll(".preset-btn").forEach((b) => {
+      b.addEventListener("click", () => { logoInput.value = b.dataset.word; renderMetalLogo(); });
+    });
+    document.getElementById("save-logo-btn").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.download = `kvlt-${logoInput.value.trim() || "zeun"}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    });
+    renderMetalLogo();
+
+    /* =========================================
+       컴공 x 오리엔탈 블랙 메탈 곡 제목 생성기
+       ========================================= */
+    const partA = [
+      "Eternal Segfault", "Dungeon Keys", "Sandstorm of NullPointer",
+      "666 Missing Semicolons", "Cursed Recursive Descent", "Infinite Loop",
+      "Throne of Uncommitted Changes", "Bloody Merge Conflict", "Forbidden Stack Overflow"
+    ];
+    const partB = [
+      "in Alexandria", "of the Frozen Basement", "Beneath the Desert Moon",
+      "Before the 23:59 Deadline", "of the Imaginary Sea", "in the Pitch-Black Terminal",
+      "of the Broken Cell", "Without Backup"
+    ];
+
+    document.getElementById("gen-track-btn").addEventListener("click", () => {
+      const a = partA[Math.floor(Math.random() * partA.length)];
+      const b = partB[Math.floor(Math.random() * partB.length)];
+      document.getElementById("track-gen-out").textContent = `† ${a} ${b} †`;
+    });
+  </script>
+</body>
+</html>

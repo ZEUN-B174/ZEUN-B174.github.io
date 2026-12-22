@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEUN_SCRATCH v0.01 | ZEUN_OS</title>
+  <link rel="icon" href="../assets/img/avatar.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .ide-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 270px 1fr 330px;
+      gap: 12px;
+      padding: 12px;
+      min-height: 0;
+    }
+    @media (max-width: 1020px) { .ide-grid { grid-template-columns: 1fr; } }
+
+    .ide-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 420px;
+    }
+
+    /* 블록 공통 스타일 (스크래치 짝퉁!) */
+    .block-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+
+    .code-block {
+      position: relative;
+      padding: 8px 11px;
+      border-radius: 6px;
+      border: 2px solid rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 2px 3px 0 rgba(0, 0, 0, 0.22);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: transform 0.12s ease, outline 0.12s ease;
+    }
+    .code-block.palette-item { cursor: pointer; }
+    .code-block.palette-item:hover { filter: brightness(1.08); transform: translateX(3px); }
+
+    /* 블록 카테고리 색 */
+    .blk-event   { background: #f59e0b; border-radius: 14px 14px 4px 4px; }
+    .blk-motion  { background: #3b82f6; }
+    .blk-looks   { background: #9333ea; }
+    .blk-sound   { background: #ec4899; }
+    .blk-control { background: #eab308; color: #1e1b2e; text-shadow: none; }
+    .blk-cursed  { background: #dc2626; }
+
+    .blk-input {
+      background: #fff;
+      color: #111;
+      border: 1px solid rgba(0, 0, 0, 0.4);
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      width: 68px;
+    }
+    .blk-input.wide { width: 96px; }
+
+    /* 조립된 스크립트 블록 */
+    .workspace-area {
+      flex: 1;
+      background: var(--win-bg);
+      background-image: radial-gradient(var(--border-dark) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 2px inset var(--border-dark);
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stacked-block {
+      max-width: 440px;
+    }
+    .stacked-block.running {
+      outline: 3px solid #fde047;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.8);
+      transform: scale(1.03) !important;
+      z-index: 5;
+    }
+
+    .blk-actions { display: flex; gap: 3px; flex-shrink: 0; }
+    .blk-mini-btn {
+      border: 1px solid rgba(0, 0, 0, 0.4);
+      background: rgba(255, 255, 255, 0.85);
+      color: #111;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 5px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    /* 무대(Stage) & 발그림 고양이 */
+    .stage-box {
+      position: relative;
+      height: 245px;
+      background: #ffffff;
+      border: 2px inset var(--border-dark);
+      overflow: hidden;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    body.dark-mode .stage-box { background: #1e1b2e; }
+    body.dark-mode #cat-svg line,
+    body.dark-mode #cat-svg polygon,
+    body.dark-mode #cat-svg ellipse { stroke: #f4f1ff; }
+
+    .stage-grid-label {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 10px;
+      font-family: "Courier New", monospace;
+      color: var(--muted);
+    }
+
+    #cat-actor {
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #cat-bubble {
+      position: absolute;
+      top: -38px;
+      background: #fff;
+      color: #111;
+      border: 2px solid #111;
+      border-radius: 10px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: none;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    #cat-boom {
+      display: none;
+      font-size: 62px;
+      line-height: 1;
+    }
+
+    /* 억지 콘솔 & 스파게티 코드 출력 */
+    .console-box {
+      flex: 1;
+      background: #0d0b14;
+      color: #00ff88;
+      border: 2px inset #444;
+      padding: 10px;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 11px;
+      overflow-y: auto;
+      min-height: 150px;
+      max-height: 240px;
+      white-space: pre-wrap;
+    }
+
+    /* 가짜 블루스크린 오버레이 */
+    #fake-bsod {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0078d7;
+      color: #fff;
+      z-index: 10000;
+      padding: 48px 32px;
+      font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+      cursor: pointer;
+    }
+    #fake-bsod h1 { font-size: 72px; font-weight: 300; margin-bottom: 16px; }
+    #fake-bsod p { font-size: 18px; max-width: 620px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <!-- 50% 확률 가짜 블루스크린 -->
+  <div id="fake-bsod" title="클릭하면 닫힙니다">
+    <h1>:(</h1>
+    <p>코드가 너무 허접해서 PC에 문제가 발생했습니다. 잠시 후 자동으로 복구되거나 아무 곳이나 클릭하면 도망칠 수 있습니다.</p>
+    <p style="margin-top:18px; font-size:13px; opacity:0.85;">중지 코드: CRITICAL_SPAGHETTI_BLOCK_OVERFLOW (0x0000ZEUN)</p>
+  </div>
+
+  <div id="surface-view">
+    <!-- 상단 타이틀바 -->
+    <div class="win-titlebar">
+      <span>🧱 ZEUN_SCRATCH_v0.01_진짜최종.exe — 매우 허접한 블록코딩 IDE</span>
+      <div class="win-controls">
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+      </div>
+    </div>
+
+    <!-- 상단 메뉴바 -->
+    <div class="win-menubar">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <button class="btn-retro primary" id="run-btn">▶ 실행하기</button>
+        <button class="btn-retro" id="stop-btn">🛑 정지</button>
+        <button class="btn-retro" id="revive-btn">🔄 고양이 소생</button>
+        <button class="btn-retro" id="export-code-btn">💻 스파게티 코드 변환</button>
+        <button class="btn-retro" id="clear-script-btn">🗑️ 블록 싹 비우기</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <a class="btn-retro" href="../index.html">◀ 홈으로</a>
+        <a class="btn-retro" href="./aero.html">🫧 에어로</a>
+        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+      </div>
+    </div>
+
+    <!-- 프리셋 & 주소 바 -->
+    <div class="win-addressbar" style="flex-wrap:wrap;">
+      <span class="mono" style="font-weight:700; color:var(--muted);">예제 프리셋:</span>
+      <button class="btn-retro preset-btn" data-preset="chaos">🌀 발광 고양이 쇼</button>
+      <button class="btn-retro preset-btn" data-preset="talk">📢 뻔뻔한 어쩔티비</button>
+      <button class="btn-retro preset-btn" data-preset="boom">💥 0.1초 자폭 시퀀스</button>
+      <span style="margin-left:auto; font-size:11px; color:var(--muted);">왼쪽 블록을 클릭하면 가운데에 삐뚤게 조립됩니다!</span>
+    </div>
+
+    <!-- 3단 허접 블록코딩 IDE -->
+    <div class="ide-grid">
+
+      <!-- [1] 블록 팔레트 -->
+      <section class="win-inset ide-pane">
+        <div class="pane-section-title"><span>🧩 블록 팔레트 (클릭해서 추가)</span></div>
+        <div class="block-list">
+          <div class="code-block blk-motion palette-item" data-type="move"><span>🏃 오른쪽으로 대충 35px 밀기</span><span>+</span></div>
+          <div class="code-block blk-motion palette-item" data-type="jump"><span>🦘 갑자기 위로 폴짝 뛰기</span><span>+</span></div>
+          <div class="code-block blk-motion palette-item" data-type="spin"><span>🌀 이유 없이 90도 돌리기</span><span>+</span></div>
+          <div class="code-block blk-looks palette-item" data-type="fat"><span>🎈 뜬금없이 뚱뚱해지기</span><span>+</span></div>
+          <div class="code-block blk-looks palette-item" data-type="say"><span>💬 "어쩔티비" 뻔뻔하게 말하기</span><span>+</span></div>
+          <div class="code-block blk-sound palette-item" data-type="beep"><span>🎵 킹받는 8비트 삑 소리</span><span>+</span></div>
+          <div class="code-block blk-control palette-item" data-type="wait"><span>⏳ 0.6초 동안 멍때리기</span><span>+</span></div>
+          <div class="code-block blk-control palette-item" data-type="repeat"><span>🔁 바로 위 블록 대충 3번 반복</span><span>+</span></div>
+          <div class="code-block blk-cursed palette-item" data-type="bsod"><span>🎲 50% 확률로 가짜 블루스크린</span><span>+</span></div>
+          <div class="code-block blk-cursed palette-item" data-type="boom"><span>💥 아무 이유 없이 자폭하기</span><span>+</span></div>
+        </div>
+      </section>
+
+      <!-- [2] 조립 작업대 -->
+      <section class="win-inset ide-pane">
+        <div class="pane-section-title">
+          <span>🛠️ 스크립트 조립대 (삐뚤어짐 주의)</span>
+          <span id="block-count-label">0개</span>
+        </div>
+        <div class="workspace-area" id="workspace">
+          <!-- 고정 시작 모자 블록 -->
+          <div class="code-block blk-event stacked-block" style="transform:rotate(-0.6deg);">
+            <span>🚩 대충 실행 버튼을 눌렀을 때</span>
+          </div>
+          <div id="script-container" style="display:flex; flex-direction:column; gap:5px;"></div>
+        </div>
+      </section>
+
+      <!-- [3] 무대 + 억지 콘솔 -->
+      <section class="win-inset ide-pane">
+        <div class="pane-section-title">
+          <span>📺 허접한 무대 (STAGE)</span>
+          <span id="cat-coords">X:0 Y:0</span>
+        </div>
+
+        <div class="stage-box">
+          <span class="stage-grid-label">MS_PAINT_CAT.svg</span>
+          <div id="cat-actor">
+            <div id="cat-bubble">어쩔티비</div>
+            <div id="cat-boom">💥</div>
+            <!-- 발로 그린 듯한 허접한 고양이 SVG -->
+            <svg id="cat-svg" width="96" height="96" viewBox="0 0 100 100">
+              <!-- 귀 (일부러 짝짝이) -->
+              <polygon points="22,38 18,12 40,26" fill="#ff9f43" stroke="#1e1b2e" stroke-width="3.5" stroke-linejoin="round" />
+              <polygon points="62,25 84,8 79,40" fill="#ff9f43" stroke="#1e1b2e" stroke-width="3.5" stroke-linejoin="round" />
+              <!-- 찌그러진 머리 -->
+              <ellipse cx="50" cy="48" rx="31" ry="25" fill="#ff9f43" stroke="#1e1b2e" stroke-width="3.5" />
+              <!-- 짝눈 -->
+              <circle cx="38" cy="44" r="6" fill="#fff" stroke="#1e1b2e" stroke-width="2.5" />
+              <circle cx="36" cy="44" r="2.2" fill="#111" />
+              <circle cx="63" cy="42" r="7.5" fill="#fff" stroke="#1e1b2e" stroke-width="2.5" />
+              <circle cx="66" cy="44" r="2.5" fill="#111" />
+              <!-- 삐뚤어진 :3 입 -->
+              <path d="M43,56 Q47,61 51,56 Q55,62 60,55" fill="none" stroke="#1e1b2e" stroke-width="3" stroke-linecap="round" />
+              <!-- 수염 -->
+              <line x1="10" y1="47" x2="26" y2="49" stroke="#1e1b2e" stroke-width="2.2" />
+              <line x1="12" y1="55" x2="27" y2="54" stroke="#1e1b2e" stroke-width="2.2" />
+              <line x1="74" y1="49" x2="90" y2="45" stroke="#1e1b2e" stroke-width="2.2" />
+              <line x1="73" y1="55" x2="89" y2="57" stroke="#1e1b2e" stroke-width="2.2" />
+              <!-- 막대기 몸통 & 다리 -->
+              <line x1="50" y1="73" x2="50" y2="87" stroke="#1e1b2e" stroke-width="3.5" />
+              <line x1="50" y1="87" x2="36" y2="96" stroke="#1e1b2e" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="50" y1="87" x2="64" y2="96" stroke="#1e1b2e" stroke-width="3.5" stroke-linecap="round" />
+              <line x1="34" y1="79" x2="66" y2="77" stroke="#1e1b2e" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="pane-section-title"><span>💻 억지 컴파일러 콘솔</span></div>
+        <div class="console-box" id="console-out">[ZEUN_SCRATCH v0.01 준비 완료]
+블록을 대충 쌓고 [▶ 실행하기]를 눌러보세요.</div>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="taskbar">
+    <div class="task-left">
+      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
+      <span class="mono" style="color:var(--muted);">WEB_GAMES / ZEUN_SCRATCH.exe</span>
+    </div>
+    <div class="task-right">
+      <div class="task-clock" id="task-clock">00:00:00</div>
+    </div>
+  </footer>
+
+  <script>
+    function updateClock() {
+      document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 다크모드 유지
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (localStorage.getItem("zeun_theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      themeBtn.textContent = "☀️ 라이트";
+    }
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("zeun_theme", isDark ? "dark" : "light");
+      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+    });
+
+    /* =========================================
+       킹받는 8비트 효과음 합성기 (Web Audio)
+       ========================================= */
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playAnnoyingBeep(freq = 740, dur = 0.14) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      osc.frequency.setValueAtTime(freq * 1.25, ctx.currentTime + dur * 0.5);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+    }
+
+    function playBoomSound() {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(160, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(28, ctx.currentTime + 0.4);
+      gain.gain.setValueAtTime(0.16, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.42);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.45);
+    }
+
+    /* =========================================
+       블록 데이터 & 작업대 렌더링
+       ========================================= */
+    const BLOCK_DEFS = {
+      move:   { cls: "blk-motion",  label: "🏃 오른쪽으로", defaultVal: "35", unit: "px 밀기", hasInput: true },
+      jump:   { cls: "blk-motion",  label: "🦘 갑자기 위로 폴짝 뛰기", hasInput: false },
+      spin:   { cls: "blk-motion",  label: "🌀 이유 없이", defaultVal: "90", unit: "도 돌리기", hasInput: true },
+      fat:    { cls: "blk-looks",   label: "🎈 뜬금없이 뚱뚱해지기", hasInput: false },
+      say:    { cls: "blk-looks",   label: "💬 말하기:", defaultVal: "어쩔티비", unit: "", hasInput: true, wide: true },
+      beep:   { cls: "blk-sound",   label: "🎵 킹받는 8비트 삑 소리", hasInput: false },
+      wait:   { cls: "blk-control", label: "⏳ 0.6초 멍때리기", hasInput: false },
+      repeat: { cls: "blk-control", label: "🔁 바로 위 블록 대충", defaultVal: "3", unit: "번 반복", hasInput: true },
+      bsod:   { cls: "blk-cursed",  label: "🎲 50% 확률 가짜 블루스크린", hasInput: false },
+      boom:   { cls: "blk-cursed",  label: "💥 아무 이유 없이 자폭하기", hasInput: false }
+    };
+
+    let scriptBlocks = [];
+    let nextId = 1;
+    let runToken = 0;
+    let stopRequested = false;
+
+    const consoleOut = document.getElementById("console-out");
+    function logConsole(msg) {
+      consoleOut.textContent += `\n${msg}`;
+      consoleOut.scrollTop = consoleOut.scrollHeight;
+    }
+
+    function addBlock(type, valOverride) {
+      const def = BLOCK_DEFS[type];
+      scriptBlocks.push({
+        id: nextId++,
+        type,
+        val: valOverride ?? def.defaultVal ?? "",
+        tilt: ((Math.random() - 0.5) * 3.4).toFixed(2) // 킹받게 미세하게 삐뚤어짐!
+      });
+      renderScript();
+    }
+
+    function renderScript() {
+      const container = document.getElementById("script-container");
+      document.getElementById("block-count-label").textContent = `${scriptBlocks.length}개`;
+      container.innerHTML = "";
+
+      scriptBlocks.forEach((blk, idx) => {
+        const def = BLOCK_DEFS[blk.type];
+        const el = document.createElement("div");
+        el.className = `code-block ${def.cls} stacked-block`;
+        el.dataset.id = blk.id;
+        el.style.transform = `rotate(${blk.tilt}deg)`;
+
+        const left = document.createElement("div");
+        left.style.cssText = "display:flex; align-items:center; gap:5px; flex-wrap:wrap;";
+        left.innerHTML = `<span>${def.label}</span>`;
+
+        if (def.hasInput) {
+          const inp = document.createElement("input");
+          inp.className = `blk-input ${def.wide ? "wide" : ""}`;
+          inp.value = blk.val;
+          inp.addEventListener("input", () => { blk.val = inp.value; });
+          left.appendChild(inp);
+          if (def.unit) {
+            const u = document.createElement("span");
+            u.textContent = def.unit;
+            left.appendChild(u);
+          }
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "blk-actions";
+        actions.innerHTML = `
+          <button class="blk-mini-btn" title="위로">▲</button>
+          <button class="blk-mini-btn" title="아래로">▼</button>
+          <button class="blk-mini-btn" title="삭제">✕</button>
+        `;
+        const [upBtn, downBtn, delBtn] = actions.querySelectorAll("button");
+        upBtn.addEventListener("click", () => {
+          if (idx > 0) { [scriptBlocks[idx - 1], scriptBlocks[idx]] = [scriptBlocks[idx], scriptBlocks[idx - 1]]; renderScript(); }
+        });
+        downBtn.addEventListener("click", () => {
+          if (idx < scriptBlocks.length - 1) { [scriptBlocks[idx + 1], scriptBlocks[idx]] = [scriptBlocks[idx], scriptBlocks[idx + 1]]; renderScript(); }
+        });
+        delBtn.addEventListener("click", () => {
+          scriptBlocks.splice(idx, 1);
+          renderScript();
+        });
+
+        el.appendChild(left);
+        el.appendChild(actions);
+        container.appendChild(el);
+      });
+    }
+
+    document.querySelectorAll(".palette-item").forEach((item) => {
+      item.addEventListener("click", () => addBlock(item.dataset.type));
+    });
+
+    /* =========================================
+       고양이 무대 상태 & 실행 엔진
+       ========================================= */
+    let cat = { x: 0, y: 0, rot: 0, sx: 1, sy: 1, dead: false };
+    const catActor = document.getElementById("cat-actor");
+    const catSvg = document.getElementById("cat-svg");
+    const catBoom = document.getElementById("cat-boom");
+    const catBubble = document.getElementById("cat-bubble");
+    let bubbleTimer;
+
+    function updateCatVisual() {
+      catActor.style.transform = `translate(${cat.x}px, ${cat.y}px) rotate(${cat.rot}deg) scale(${cat.sx}, ${cat.sy})`;
+      catSvg.style.display = cat.dead ? "none" : "block";
+      catBoom.style.display = cat.dead ? "block" : "none";
+      document.getElementById("cat-coords").textContent = `X:${Math.round(cat.x)} Y:${Math.round(cat.y)}`;
+    }
+
+    function resetCat() {
+      cat = { x: 0, y: 0, rot: 0, sx: 1, sy: 1, dead: false };
+      catBubble.style.display = "none";
+      updateCatVisual();
+    }
+
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    async function executeSingle(blk) {
+      if (cat.dead) return;
+      switch (blk.type) {
+        case "move": {
+          const dx = parseFloat(blk.val) || 35;
+          cat.x += dx;
+          if (cat.x > 130) { cat.x = -120; logConsole("[INFO] 고양이가 벽을 뚫고 반대편에서 나왔습니다."); }
+          updateCatVisual();
+          break;
+        }
+        case "jump": {
+          cat.y -= 48;
+          updateCatVisual();
+          playAnnoyingBeep(520, 0.08);
+          await sleep(220);
+          cat.y += 48;
+          updateCatVisual();
+          break;
+        }
+        case "spin": {
+          cat.rot += parseFloat(blk.val) || 90;
+          updateCatVisual();
+          break;
+        }
+        case "fat": {
+          cat.sx = Math.min(2.8, cat.sx + 0.35);
+          cat.sy = Math.max(0.55, cat.sy - 0.08);
+          updateCatVisual();
+          logConsole("[WARN] 고양이가 물리 법칙을 무시하고 옆으로 불어났습니다.");
+          break;
+        }
+        case "say": {
+          catBubble.textContent = blk.val || "...";
+          catBubble.style.display = "block";
+          clearTimeout(bubbleTimer);
+          bubbleTimer = setTimeout(() => { catBubble.style.display = "none"; }, 2200);
+          break;
+        }
+        case "beep": {
+          playAnnoyingBeep(620 + Math.random() * 420, 0.16);
+          break;
+        }
+        case "wait": {
+          logConsole("[INFO] 고양이가 0.6초 동안 인생을 고민합니다...");
+          await sleep(600);
+          break;
+        }
+        case "bsod": {
+          if (Math.random() < 0.5) {
+            logConsole("[FATAL] 50% 당첨! 가짜 블루스크린 발동!");
+            const bsod = document.getElementById("fake-bsod");
+            bsod.style.display = "block";
+            await sleep(2400);
+            bsod.style.display = "none";
+          } else {
+            logConsole("[LUCKY] 50% 회피 성공! 멀쩡합니다.");
+          }
+          break;
+        }
+        case "boom": {
+          cat.dead = true;
+          catBubble.style.display = "none";
+          updateCatVisual();
+          playBoomSound();
+          logConsole("[BOOM] 💥 고양이가 아무 이유 없이 자폭했습니다! [고양이 소생]을 누르세요.");
+          break;
+        }
+      }
+    }
+
+    document.getElementById("fake-bsod").addEventListener("click", (e) => {
+      e.currentTarget.style.display = "none";
+    });
+
+    async function runScript() {
+      if (scriptBlocks.length === 0) {
+        logConsole("[ERROR] 블록이 0개입니다. 왼쪽에서 대충 눌러서 채우세요!");
+        return;
+      }
+      const myRun = ++runToken;
+      stopRequested = false;
+      if (cat.dead) resetCat();
+      consoleOut.textContent = "[▶ 실행 시작] 코드가 다소 허접해 보이지만 일단 돌립니다...";
+
+      for (let i = 0; i < scriptBlocks.length; i++) {
+        if (myRun !== runToken || cat.dead) break;
+        const blk = scriptBlocks[i];
+        const el = document.querySelector(`.stacked-block[data-id="${blk.id}"]`);
+        document.querySelectorAll(".stacked-block").forEach((x) => x.classList.remove("running"));
+        if (el) el.classList.add("running");
+
+        if (blk.type === "repeat") {
+          const prev = scriptBlocks[i - 1];
+          let times = Math.max(1, Math.min(10, parseInt(blk.val, 10) || 3));
+          if (!prev || prev.type === "repeat") {
+            logConsole("[WARN] 위에 반복할 블록이 없어서 그냥 넘깁니다.");
+          } else {
+            // 킹받는 디테일: 30% 확률로 귀찮다고 1번 덜 함!
+            if (times > 1 && Math.random() < 0.35) {
+              times--;
+              logConsole(`[LAZY] 귀찮아서 ${times + 1}번 대신 ${times}번만 반복합니다.`);
+            }
+            for (let k = 0; k < times; k++) {
+              if (myRun !== runToken || cat.dead) break;
+              await executeSingle(prev);
+              await sleep(260);
+            }
+          }
+        } else {
+          await executeSingle(blk);
+        }
+
+        await sleep(340);
+
+        if (stopRequested) {
+          logConsole("[STOP] 알겠습니다... 한 줄 더 실행했으니 이제 진짜 멈출게요.");
+          break;
+        }
+      }
+
+      document.querySelectorAll(".stacked-block").forEach((x) => x.classList.remove("running"));
+      if (myRun === runToken && !cat.dead && !stopRequested) {
+        logConsole("[완료] 기적적으로 에러 없이 끝났습니다!");
+      }
+    }
+
+    document.getElementById("run-btn").addEventListener("click", runScript);
+
+    document.getElementById("stop-btn").addEventListener("click", () => {
+      stopRequested = true;
+      logConsole("[REFUSE] 싫은데요? 한 줄만 더 실행하고 멈출 건데요?");
+    });
+
+    document.getElementById("revive-btn").addEventListener("click", () => {
+      resetCat();
+      logConsole("[HEAL] 발그림 고양이를 억지로 소생시켰습니다.");
+    });
+
+    document.getElementById("clear-script-btn").addEventListener("click", () => {
+      runToken++;
+      scriptBlocks = [];
+      renderScript();
+      logConsole("[CLEAR] 모든 블록을 쓰레기통에 버렸습니다.");
+    });
+
+    // 스파게티 코드 변환기
+    document.getElementById("export-code-btn").addEventListener("click", () => {
+      const lines = [
+        "# ZEUN_SCRATCH 자동 생성 스파게티 코드 (교수님 제발 보지 마세요)",
+        "import pain_and_suffering as ps",
+        "cat = ps.BadlyDrawnCat()",
+        ""
+      ];
+      scriptBlocks.forEach((b) => {
+        if (b.type === "move") lines.push(`cat.push_reluctantly(x=${b.val || 35})`);
+        else if (b.type === "jump") lines.push("cat.jump_for_no_reason()");
+        else if (b.type === "spin") lines.push(`cat.rotate_weirdly(${b.val || 90})`);
+        else if (b.type === "fat") lines.push("cat.expand_horizontally()  # 물리법칙 무시");
+        else if (b.type === "say") lines.push(`cat.say_shamelessly(${JSON.stringify(b.val || "어쩔티비")})`);
+        else if (b.type === "beep") lines.push("ps.emit_annoying_8bit_beep()");
+        else if (b.type === "wait") lines.push("ps.zone_out(0.6)");
+        else if (b.type === "repeat") lines.push(`# TODO: 바로 위 줄을 대충 ${b.val || 3}번 (아니면 말고) 반복`);
+        else if (b.type === "bsod") lines.push("if ps.coin_flip(): ps.fake_bluescreen()");
+        else if (b.type === "boom") lines.push("cat.self_destruct(reason=None)");
+      });
+      consoleOut.textContent = lines.join("\n");
+    });
+
+    // 프리셋 3종
+    const PRESETS = {
+      chaos: [
+        ["say", "나 지금 신남"], ["jump"], ["spin", "120"], ["fat"], ["beep"], ["repeat", "3"]
+      ],
+      talk: [
+        ["move", "40"], ["say", "어쩔티비"], ["beep"], ["wait"], ["say", "저쩔냉장고"], ["spin", "180"]
+      ],
+      boom: [
+        ["say", "안녕히 계세요 여러분"], ["beep"], ["bsod"], ["boom"]
+      ]
+    };
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        runToken++;
+        resetCat();
+        scriptBlocks = [];
+        PRESETS[btn.dataset.preset].forEach(([t, v]) => addBlock(t, v));
+        logConsole(`[PRESET] '${btn.textContent}' 불러오기 완료! [▶ 실행하기]를 누르세요.`);
+      });
+    });
+
+    // 기본 샘플 3개 미리 깔아두기
+    addBlock("say", "안녕 나는 발그림 고양이");
+    addBlock("jump");
+    addBlock("fat");
+    addBlock("beep");
+  </script>
+</body>
+</html>

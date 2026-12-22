@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쥬스 조합소 | ZEUN_OS</title>
+  <link rel="icon" href="../assets/img/avatar.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) { .lab-grid { grid-template-columns: 1fr; } }
+
+    /* 유리컵 시각화 */
+    .cup-stage {
+      background: var(--win-bg);
+      border: 2px inset var(--border-dark);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .glass-cup {
+      position: relative;
+      width: 120px;
+      height: 150px;
+      border: 4px solid var(--border-deep);
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .glass-cup.blending { animation: shake 0.25s infinite; }
+
+    .cup-liquid {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      background: #9b8cff;
+      transition: height 0.35s ease, background 0.4s ease;
+    }
+
+    .cup-liquid.magic {
+      background-size: 200% 200% !important;
+      animation: magicFlow 2.4s ease infinite;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
+    }
+    @keyframes magicFlow {
+      0% { filter: hue-rotate(0deg) brightness(1.05); }
+      50% { filter: hue-rotate(70deg) brightness(1.2); }
+      100% { filter: hue-rotate(0deg) brightness(1.05); }
+    }
+
+    .choco-chips {
+      position: absolute;
+      inset: 0;
+      display: none;
+      pointer-events: none;
+      background-image:
+        radial-gradient(#3f2305 2.5px, transparent 2.5px),
+        radial-gradient(#5c340b 2px, transparent 2px);
+      background-size: 22px 22px, 30px 30px;
+      background-position: 4px 8px, 14px 18px;
+    }
+    .cup-liquid.has-mint .choco-chips { display: block; }
+
+    .magic-aura {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 16px;
+      display: none;
+    }
+    .glass-cup.magic-on .magic-aura { display: block; }
+
+    /* 재료 버튼 */
+    .ing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .ing-btn {
+      justify-content: center;
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+    .ing-btn.selected {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: inset 2px 2px 0 #3c2f8f;
+    }
+
+    .magic-btn.selected {
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      color: #fff;
+      box-shadow: inset 2px 2px 0 #581c87;
+    }
+
+    /* 결과 카드 */
+    .result-box {
+      background: var(--win-bg);
+      border: 2px inset var(--border-dark);
+      padding: 14px;
+      min-height: 108px;
+    }
+    .result-name { font-size: 17px; font-weight: 900; color: var(--accent); margin-bottom: 4px; }
+    .result-tag { font-size: 11px; margin-bottom: 8px; display: inline-block; }
+    .result-desc { font-size: 13px; color: var(--text); }
+
+    /* 주문 모드 박스 */
+    #order-panel {
+      display: none;
+      background: var(--win-bg);
+      border: 2px solid var(--accent);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    /* 도감 그리드 */
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+    }
+    .dex-item {
+      background: var(--win-bg);
+      border: 1px solid var(--border-dark);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dex-item.found {
+      border-color: var(--accent);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .dex-item.found:hover { filter: brightness(1.04); }
+    .dex-item strong { display: block; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <div id="surface-view">
+    <!-- 타이틀바 -->
+    <div class="win-titlebar">
+      <span>🍹 JUICE_LAB.exe — C:\Users\ZEUN-B174\WebGames\juice.html</span>
+      <div class="win-controls">
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+      </div>
+    </div>
+
+    <!-- 메뉴바 -->
+    <div class="win-menubar">
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn-retro active" id="mode-free-btn">🧪 자유 제조 & 도감</button>
+        <button class="btn-retro" id="mode-order-btn">🛎️ 손님 주문 모드</button>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <a class="btn-retro" href="../index.html">◀ 홈으로</a>
+        <a class="btn-retro" href="./metal.html">⚔️ 블랙 메탈</a>
+        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+      </div>
+    </div>
+
+    <!-- 주소창 -->
+    <div class="win-addressbar">
+      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/games/juice.html" readonly />
+      <button class="btn-retro" id="reset-dex-btn">도감 초기화</button>
+    </div>
+
+    <!-- 2단 탐색기 본문 -->
+    <div class="explorer-split">
+
+      <!-- 좌측 사이드바 -->
+      <aside class="explorer-left">
+        <section class="win-inset profile-box">
+          <div style="font-size:40px; margin-bottom:4px;">🍹</div>
+          <div class="name-row"><h1>쥬스 조합소</h1></div>
+          <div class="name-row" style="margin-bottom:8px;">
+            <span class="pixel-tag">WEB_GAME 01</span>
+            <span class="pixel-tag">2021 원안 리메이크</span>
+          </div>
+          <p class="bio" style="margin-bottom:10px;">
+            다섯 가지 기본 재료와 비율 마법을 조합해 다양한 성별을 주스로 비유해 보는 작은 실험실입니다.
+          </p>
+          <div style="width:100%; display:flex; flex-direction:column; gap:6px; font-size:12px; text-align:left;">
+            <div class="info-box"><span>수집한 레시피</span><strong id="dex-count-side">0 / 11</strong></div>
+            <div class="info-box"><span>주문 연속 성공</span><strong id="streak-side">0 회</strong></div>
+          </div>
+        </section>
+
+        <nav class="win-inset" style="flex:1;">
+          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <ul class="folder-tree">
+            <li><a href="../index.html">📁 C:\ZEUN_HOME\ (홈)</a></li>
+            <li><a href="./juice.html" class="current">├─ 🍹 쥬스 조합소</a></li>
+            <li><a href="./metal.html">├─ ⚔️ 블랙 메탈 신전</a></li>
+            <li><a href="./aero.html">├─ 🫧 프루티거 에어로</a></li>
+            <li><a href="./blocks.html">├─ 🧱 허접한 블록코딩</a></li>
+            <li><a href="./mangle.html">├─ 🎛️ 자작곡 고문실</a></li>
+            <li><a href="../projects/xewnistan.html">├─ 🌌 XEWNISTAN.exe</a></li>
+            <li><a href="../projects/lustyx.html">└─ 🧪 Lustyx_Manual.txt</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- 우측 메인 작업 영역 -->
+      <main class="explorer-right">
+
+        <!-- 제조기 패널 -->
+        <section class="win-inset">
+          <div class="pane-section-title">
+            <span>🧪 JUICE_MIXER.exe</span>
+            <span id="selected-summary">재료 0개 선택됨</span>
+          </div>
+
+          <!-- 손님 주문 모드 배너 -->
+          <div id="order-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <strong style="color:var(--accent); font-size:13px;">🛎️ 손님의 주문</strong>
+              <span class="mono" style="font-size:12px;">연속 성공: <strong id="streak-num">0</strong>회</span>
+            </div>
+            <p id="order-text" style="font-size:13px; margin-bottom:8px;"></p>
+            <button class="btn-retro" id="skip-order-btn" style="font-size:11px;">다른 손님 받기</button>
+          </div>
+
+          <div class="lab-grid">
+            <!-- 유리컵 -->
+            <div class="cup-stage">
+              <div class="glass-cup" id="glass-cup">
+                <span class="magic-aura">✨</span>
+                <div class="cup-liquid" id="cup-liquid">
+                  <div class="choco-chips"></div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; width:100%;">
+                <button class="btn-retro primary" id="mix-btn" style="flex:1; justify-content:center;">🌀 주스 만들기!</button>
+                <button class="btn-retro" id="clear-cup-btn">비우기</button>
+              </div>
+            </div>
+
+            <!-- 재료 & 결과 -->
+            <div>
+              <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">1) 기본 재료 선택 (중복 가능)</div>
+              <div class="ing-grid">
+                <button class="btn-retro ing-btn" data-ing="blueberry">🫐 블루베리</button>
+                <button class="btn-retro ing-btn" data-ing="strawberry">🍓 딸기</button>
+                <button class="btn-retro ing-btn" data-ing="milk">🥛 우유</button>
+                <button class="btn-retro ing-btn" data-ing="water">💧 물</button>
+                <button class="btn-retro ing-btn" data-ing="mint">🌿 민트초코</button>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <button class="btn-retro magic-btn" id="magic-toggle-btn" style="width:100%; justify-content:center;">
+                  ✨ 비율 마법 걸기: OFF
+                </button>
+              </div>
+
+              <div class="result-box">
+                <div class="result-name" id="res-name">재료를 넣고 주스를 만들어 보세요!</div>
+                <span class="pixel-tag result-tag" id="res-tag" style="display:none;"></span>
+                <p class="result-desc" id="res-desc">
+                  기본 재료 1개만 넣거나, 여러 재료를 섞고 ✨ 비율 마법을 걸어 총 11종의 공식 레시피를 찾아보세요.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11종 공식 도감 -->
+        <section class="win-inset" style="flex:1;">
+          <div class="pane-section-title">
+            <span>📖 공식 쥬스 도감 (클릭하면 설명 다시 보기)</span>
+            <span id="dex-count-top">0 / 11</span>
+          </div>
+          <div class="dex-grid" id="dex-grid"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="taskbar">
+    <div class="task-left">
+      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
+      <span class="mono" style="color:var(--muted);">WEB_GAMES / JUICE_LAB.exe</span>
+    </div>
+    <div class="task-right">
+      <div class="task-clock" id="task-clock">00:00:00</div>
+    </div>
+  </footer>
+
+  <script>
+    function updateClock() {
+      document.getElementById("task-clock").textContent = new Date().toTimeString().slice(0, 8);
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 다크모드 유지
+    const themeBtn = document.getElementById("theme-toggle-btn");
+    if (localStorage.getItem("zeun_theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      themeBtn.textContent = "☀️ 라이트";
+    }
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("zeun_theme", isDark ? "dark" : "light");
+      themeBtn.textContent = isDark ? "☀️ 라이트" : "🌙 다크";
+    });
+
+    function showToast(title, desc) {
+      const c = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.innerHTML = `<strong>${title}</strong>${desc}`;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.4s"; setTimeout(() => el.remove(), 400); }, 2800);
+    }
+
+    /* =========================================
+       공식 레시피 11종 (2021 원안 현대화 버전)
+       ========================================= */
+    const RECIPES = [
+      {
+        id: "blueberry",
+        ings: ["blueberry"],
+        magic: false,
+        name: "🫐 블루베리 주스",
+        label: "남성",
+        desc: "블루베리만 깔끔하게 갈아 넣은 정통 과일 주스. 가장 익숙하고 대중적인 맛입니다.",
+        orderHint: "\"가장 무난하고 익숙한 블루베리 한 가지만 들어간 주스로 주세요!\""
+      },
+      {
+        id: "strawberry",
+        ings: ["strawberry"],
+        magic: false,
+        name: "🍓 딸기 주스",
+        label: "여성",
+        desc: "딸기만 듬뿍 담아낸 상큼한 주스. 블루베리 주스와 함께 대표적인 기본 메뉴입니다.",
+        orderHint: "\"다른 건 빼고 상큼한 딸기만 100% 갈아 넣어 주세요!\""
+      },
+      {
+        id: "milk",
+        ings: ["milk"],
+        magic: false,
+        name: "🥛 우유",
+        label: "무성 · 에이젠더",
+        desc: "블루베리도 딸기도 들어가지 않은 순백의 우유. 어느 쪽 과일 맛에도 속하지 않는 담백한 매력입니다.",
+        orderHint: "\"과일 맛은 아예 빼고, 하얗고 고소한 기본 재료 하나만 담아주세요.\""
+      },
+      {
+        id: "water",
+        ings: ["water"],
+        magic: false,
+        name: "💧 물",
+        label: "무성 · 젠더리스",
+        desc: "가장 투명하고 군더더기 없는 기본 재료. 과일 맛은 없지만, 투명한 그 자체로 절대 빼놓을 수 없는 존재입니다.",
+        orderHint: "\"아무 맛도 색도 없이 가장 투명하고 필수적인 기본 재료로 주세요.\""
+      },
+      {
+        id: "mint",
+        ings: ["mint"],
+        magic: false,
+        name: "🌿 민트초코",
+        label: "중성 · 뉴트로이스",
+        desc: "호불호가 확실히 갈리지만 독자적인 개성이 뚜렷한 재료. 기존 과일 맛과는 다른 중립 노선을 지향합니다.",
+        orderHint: "\"과일 계열 말고, 호불호 확 갈리는 시원한 그 재료 하나만 주세요!\""
+      },
+      {
+        id: "berryberry",
+        ings: ["blueberry", "strawberry"],
+        magic: false,
+        name: "🍇 베리베리 과일주스",
+        label: "중성 · 인터섹스 / 안드로진",
+        desc: "블루베리와 딸기가 함께 어우러진 믹스 주스. 두 재료가 섞여 특별해졌으며, 비율이 꼭 반반일 필요는 없습니다.",
+        orderHint: "\"블루베리랑 딸기를 같이 갈아서 섞은 과일 주스로 주세요!\""
+      },
+      {
+        id: "strawberry_milk",
+        ings: ["strawberry", "milk"],
+        magic: false,
+        name: "🍓🥛 딸기우유",
+        label: "데미걸",
+        desc: "학창 시절 한 번쯤 마셔봤을 부드러운 딸기우유. 딸기의 느낌이 있지만 100% 딸기만은 아닌 미묘한 밸런스입니다.",
+        orderHint: "\"딸기 맛인데 100% 딸기만은 아니고, 우유가 섞여 살짝 부드러운 음료 주세요!\""
+      },
+      {
+        id: "blueberry_milk",
+        ings: ["blueberry", "milk"],
+        magic: false,
+        name: "🫐🥛 블루베리 우유",
+        label: "데미보이",
+        desc: "블루베리 우유라니, 의외로 꽤 맛있을지도? 블루베리의 성향이 있지만 부드럽게 중화된 매력적인 조합입니다.",
+        orderHint: "\"블루베리 맛인데 100%는 아니고, 우유를 섞어 중화한 의외의 조합으로 주세요!\""
+      },
+      {
+        id: "whatisthis",
+        ings: ["blueberry", "strawberry", "milk", "water", "mint"],
+        magic: false,
+        name: "🌈 이게뭐지싶은 주스",
+        label: "팬젠더",
+        desc: "다섯 가지 기본 재료를 전부 한 컵에 담아버린 초대형 믹스. 모든 맛을 다 품은 가장 넓은 의미의 조화입니다.",
+        orderHint: "\"고르기 귀찮으니까 가게에 있는 기본 재료 5가지를 전부 다 섞어주세요!\""
+      },
+      {
+        id: "magic_berry",
+        ings: ["blueberry", "strawberry"],
+        magic: true,
+        name: "✨ 마법의 베리베리 주스",
+        label: "바이젠더",
+        desc: "베리베리 주스에 비율 마법을 걸었습니다! 두 재료가 섞이기도 하고, 때로는 한쪽 맛만 선명하게 남기도 합니다.",
+        orderHint: "\"블루베리랑 딸기를 섞고, 비율 마법까지 걸어서 맛이 오가는 주스로 주세요!\""
+      },
+      {
+        id: "magic_all",
+        ings: ["blueberry", "strawberry", "milk", "water", "mint"],
+        magic: true,
+        name: "✨ 마법의 이게뭐지싶은 주스",
+        label: "젠더플루이드",
+        desc: "모든 재료가 담긴 컵에 비율 마법을 걸었습니다. 날마다, 순간마다 맛이 달라지는 신비로운 주스입니다.",
+        orderHint: "\"재료 5가지를 전부 넣고 비율 마법까지 걸어주세요! 날마다 맛이 바뀌는 그걸로요!\""
+      }
+    ];
+
+    const ING_COLORS = {
+      blueberry: "#5b5ce6",
+      strawberry: "#ff5e8e",
+      milk: "#f5f3ea",
+      water: "#7dd3fc",
+      mint: "#5ce1b8"
+    };
+
+    const DEX_KEY = "zeun_juice_dex_v1";
+    let selected = new Set();
+    let magicOn = false;
+    let isOrderMode = false;
+    let currentOrder = null;
+    let streak = 0;
+
+    function getDex() {
+      try { return JSON.parse(localStorage.getItem(DEX_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveDex(id) {
+      const list = getDex();
+      if (!list.includes(id)) {
+        list.push(id);
+        localStorage.setItem(DEX_KEY, JSON.stringify(list));
+        renderDex();
+        return true;
+      }
+      return false;
+    }
+
+    function renderDex() {
+      const found = getDex();
+      document.getElementById("dex-count-top").textContent = `${found.length} / ${RECIPES.length}`;
+      document.getElementById("dex-count-side").textContent = `${found.length} / ${RECIPES.length}`;
+
+      const grid = document.getElementById("dex-grid");
+      grid.innerHTML = RECIPES.map((r, idx) => {
+        const isFound = found.includes(r.id);
+        return `
+          <div class="dex-item ${isFound ? "found" : ""}" data-id="${r.id}">
+            <strong>${String(idx + 1).padStart(2, "0")}. ${isFound ? r.name : "??? (미발견)"}</strong>
+            <span>${isFound ? r.label : "재료를 조합해 보세요"}</span>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".dex-item.found").forEach((el) => {
+        el.addEventListener("click", () => {
+          const r = RECIPES.find((item) => item.id === el.dataset.id);
+          if (r) showResult(r.name, r.label, r.desc);
+        });
+      });
+    }
+
+    function updateCupVisual() {
+      const cup = document.getElementById("glass-cup");
+      const liq = document.getElementById("cup-liquid");
+      const arr = Array.from(selected);
+      document.getElementById("selected-summary").textContent =
+        `재료 ${arr.length}개${magicOn ? " + ✨비율 마법" : ""}`;
+
+      cup.classList.toggle("magic-on", magicOn);
+      liq.classList.toggle("magic", magicOn && arr.length > 0);
+      liq.classList.toggle("has-mint", selected.has("mint"));
+
+      if (arr.length === 0) {
+        liq.style.height = "0%";
+        return;
+      }
+      liq.style.height = `${Math.min(92, 28 + arr.length * 14)}%`;
+      const colors = arr.map((k) => ING_COLORS[k]);
+      liq.style.background = colors.length === 1
+        ? colors[0]
+        : `linear-gradient(180deg, ${colors.join(", ")})`;
+    }
+
+    function showResult(name, tag, desc) {
+      document.getElementById("res-name").textContent = name;
+      const tagEl = document.getElementById("res-tag");
+      if (tag) {
+        tagEl.style.display = "inline-block";
+        tagEl.textContent = tag;
+      } else {
+        tagEl.style.display = "none";
+      }
+      document.getElementById("res-desc").textContent = desc;
+    }
+
+    function clearCup() {
+      selected.clear();
+      magicOn = false;
+      document.querySelectorAll(".ing-btn").forEach((b) => b.classList.remove("selected"));
+      const mBtn = document.getElementById("magic-toggle-btn");
+      mBtn.classList.remove("selected");
+      mBtn.textContent = "✨ 비율 마법 걸기: OFF";
+      updateCupVisual();
+    }
+
+    function matchRecipe() {
+      const arr = Array.from(selected).sort();
+      return RECIPES.find((r) => {
+        const target = [...r.ings].sort();
+        return r.magic === magicOn && target.length === arr.length && target.every((v, i) => v === arr[i]);
+      });
+    }
+
+    function getOffMenuResult() {
+      const has = (k) => selected.has(k);
+      if (selected.size === 1 && magicOn) {
+        return { name: "✨ 반짝이는 단일 주스", tag: "마법 낭비", desc: "비율 마법을 걸었지만 재료가 하나뿐이라 그냥 컵만 예쁘게 빛납니다." };
+      }
+      if (selected.size === 2 && has("water") && has("mint")) {
+        return { name: "💧🌿 민트초코 헹군 물", tag: "히든 괴식", desc: "민트초코를 물에 헹궈버렸습니다... 묘하게 치약 물 느낌이 납니다." };
+      }
+      if (selected.size === 2 && has("milk") && has("mint")) {
+        return { name: "🥛🌿 민트초코 라떼", tag: "카페 신메뉴", desc: "의외로 카페에서 5,500원에 팔 법한 그럴듯한 비주얼이 완성됐습니다!" };
+      }
+      if (selected.size === 2 && has("milk") && has("water")) {
+        return { name: "💧🥛 연한 우유", tag: "히든 조합", desc: "우유에 물을 타서 굉장히 밍밍해졌습니다. 투명함과 담백함 그 사이 어딘가." };
+      }
+      if (has("strawberry") && has("mint")) {
+        return { name: "🍓🌿 혼돈의 민초딸기", tag: "실험작", desc: "상큼함과 화한 민트향이 컵 안에서 치열하게 영역 다툼을 벌이고 있습니다." };
+      }
+      return {
+        name: "🧪 미지의 실험용 주스",
+        tag: "비공식 조합",
+        desc: "공식 11종 레시피에는 없는 독창적인 조합입니다! 다른 재료나 비율 마법을 조절해 도감을 채워보세요."
+      };
+    }
+
+    // 재료 & 마법 토글 이벤트
+    document.querySelectorAll(".ing-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.ing;
+        if (selected.has(key)) {
+          selected.delete(key);
+          btn.classList.remove("selected");
+        } else {
+          selected.add(key);
+          btn.classList.add("selected");
+        }
+        updateCupVisual();
+      });
+    });
+
+    document.getElementById("magic-toggle-btn").addEventListener("click", (e) => {
+      magicOn = !magicOn;
+      e.target.classList.toggle("selected", magicOn);
+      e.target.textContent = magicOn ? "✨ 비율 마법 걸기: ON" : "✨ 비율 마법 걸기: OFF";
+      updateCupVisual();
+    });
+
+    document.getElementById("clear-cup-btn").addEventListener("click", clearCup);
+
+    // 주스 만들기!
+    document.getElementById("mix-btn").addEventListener("click", () => {
+      if (selected.size === 0) {
+        showResult("컵이 비어 있습니다!", "", "최소 1개 이상의 재료를 선택해 주세요.");
+        return;
+      }
+
+      const cup = document.getElementById("glass-cup");
+      cup.classList.add("blending");
+      setTimeout(() => cup.classList.remove("blending"), 350);
+
+      const matched = matchRecipe();
+
+      if (isOrderMode && currentOrder) {
+        if (matched && matched.id === currentOrder.id) {
+          streak++;
+          document.getElementById("streak-num").textContent = streak;
+          document.getElementById("streak-side").textContent = `${streak} 회`;
+          const isNew = saveDex(matched.id);
+          showResult(`✅ 서빙 성공! — ${matched.name}`, matched.label, matched.desc);
+          showToast("🛎️ 손님 대만족!", isNew ? `신규 도감 등록 + ${streak}연속 성공!` : `정확한 주문이었습니다! (${streak}연속 성공)`);
+          clearCup();
+          pickNewOrder();
+        } else {
+          streak = 0;
+          document.getElementById("streak-num").textContent = 0;
+          document.getElementById("streak-side").textContent = "0 회";
+          showResult("❌ 손님이 주문한 맛이 아닙니다!", "다시 시도", "손님의 주문을 다시 읽고 재료와 비율 마법을 맞춰보세요.");
+        }
+        return;
+      }
+
+      if (matched) {
+        const isNew = saveDex(matched.id);
+        showResult(matched.name, matched.label, matched.desc);
+        if (isNew) showToast("📖 새 레시피 발견!", `${matched.name} (${matched.label}) 도감 등록!`);
+      } else {
+        const off = getOffMenuResult();
+        showResult(off.name, off.tag, off.desc);
+      }
+    });
+
+    // 모드 전환 (자유 제조 vs 손님 주문)
+    function pickNewOrder() {
+      currentOrder = RECIPES[Math.floor(Math.random() * RECIPES.length)];
+      document.getElementById("order-text").textContent = currentOrder.orderHint;
+    }
+
+    const freeBtn = document.getElementById("mode-free-btn");
+    const orderBtn = document.getElementById("mode-order-btn");
+    const orderPanel = document.getElementById("order-panel");
+
+    freeBtn.addEventListener("click", () => {
+      isOrderMode = false;
+      freeBtn.classList.add("active");
+      orderBtn.classList.remove("active");
+      orderPanel.style.display = "none";
+      document.getElementById("mix-btn").textContent = "🌀 주스 만들기!";
+    });
+
+    orderBtn.addEventListener("click", () => {
+      isOrderMode = true;
+      orderBtn.classList.add("active");
+      freeBtn.classList.remove("active");
+      orderPanel.style.display = "block";
+      document.getElementById("mix-btn").textContent = "🛎️ 손님에게 서빙!";
+      clearCup();
+      pickNewOrder();
+    });
+
+    document.getElementById("skip-order-btn").addEventListener("click", () => {
+      clearCup();
+      pickNewOrder();
+    });
+
+    document.getElementById("reset-dex-btn").addEventListener("click", () => {
+      localStorage.removeItem(DEX_KEY);
+      renderDex();
+      showToast("🔄 도감 초기화", "쥬스 도감을 처음부터 다시 채울 수 있습니다.");
+    });
+
+    renderDex();
+    updateCupVisual();
+  </script>
+</body>
+</html>

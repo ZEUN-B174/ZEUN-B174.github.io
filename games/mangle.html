@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자작곡 고문실 (ZEUN_MANGLE) | ZEUN_OS</title>
+  <link rel="icon" href="../assets/img/avatar.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    #surface-view {
+      padding-bottom: 140px;
+    }
+
+    .mangle-vis-wrap {
+      position: relative;
+      background: #080612;
+      border: 2px solid var(--border-deep);
+      box-shadow: inset 0 0 24px rgba(0, 245, 212, 0.12);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .mangle-vis-wrap.chaos-shake {
+      animation: visJitter 0.18s infinite;
+    }
+    @keyframes visJitter {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -2px); }
+    }
+    #vis-canvas {
+      display: block;
+      width: 100%;
+      height: 170px;
+    }
+    .vis-hud {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: #00f5d4;
+      text-shadow: 0 0 8px rgba(0, 245, 212, 0.65);
+      gap: 8px;
+    }
+    .vis-hud-badge {
+      background: rgba(8, 6, 18, 0.72);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      padding: 2px 7px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .vis-hud-badge.pink {
+      color: #ff2a85;
+      border-color: rgba(255, 42, 133, 0.6);
+      text-shadow: 0 0 8px rgba(255, 42, 133, 0.6);
+    }
+
+    .seek-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .seek-row input[type="range"] { flex: 1; accent-color: #00f5d4; cursor: pointer; }
+
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .vol-group {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .vol-group input[type="range"] { width: 92px; accent-color: var(--accent); cursor: pointer; }
+    @media (max-width: 640px) { .vol-group { margin-left: 0; width: 100%; } .vol-group input[type="range"] { flex: 1; } }
+
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .track-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 7px 10px;
+    }
+    .track-btn.current {
+      background: #140f2d;
+      color: #00f5d4;
+      border-color: #00f5d4;
+      box-shadow: inset 1px 1px 0 rgba(0, 245, 212, 0.35);
+    }
+
+    .drop-zone {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      border: 2px dashed var(--border-dark);
+      background: var(--win-bg);
+      padding: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.45;
+      word-break: keep-all;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .drop-zone:hover, .drop-zone.dragover {
+      border-color: #00f5d4;
+      background: rgba(0, 245, 212, 0.08);
+      color: var(--text);
+    }
+
+    /* 파괴도 게이지 */
+    .chaos-bar-bg {
+      height: 14px;
+      background: #110d21;
+      border: 2px inset var(--border-dark);
+      margin: 6px 0 4px;
+      overflow: hidden;
+    }
+    .chaos-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00f5d4 0%, #facc15 55%, #ff2a85 100%);
+      transition: width 0.2s ease;
+    }
+
+    /* 원클릭 밈 프리셋 */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 7px;
+    }
+    .preset-btn {
+      justify-content: center;
+      padding: 7px 10px;
+      font-size: 12px;
+    }
+    .preset-btn.chaos-btn {
+      background: linear-gradient(90deg, #be123c, #7e22ce);
+      color: #fff;
+      border-color: #ff2a85;
+      box-shadow: inset 1px 1px 0 #fda4af, 2px 2px 0 rgba(255, 42, 133, 0.4);
+    }
+
+    /* 실시간 글리치 퍼포먼스 패드 */
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 780px) { .pad-grid { grid-template-columns: repeat(2, 1fr); } }
+    .glitch-pad {
+      padding: 14px 10px;
+      background: linear-gradient(180deg, #271f47 0%, #140f29 100%);
+      color: #f1eefc;
+      border: 2px solid #9b8cff;
+      box-shadow: 0 4px 0 #090614;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      text-align: center;
+      transition: transform 0.06s, box-shadow 0.06s, border-color 0.06s;
+    }
+    .glitch-pad span {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #b7aedf;
+      margin-top: 3px;
+    }
+    .glitch-pad:hover { border-color: #00f5d4; }
+    .glitch-pad.held, .glitch-pad:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #090614, 0 0 14px rgba(255, 42, 133, 0.7);
+      border-color: #ff2a85;
+      background: linear-gradient(180deg, #831843 0%, #3b0764 100%);
+      color: #fff;
+    }
+
+    /* 정밀 DSP 컨트롤 */
+    .dsp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 680px) { .dsp-grid { grid-template-columns: 1fr; } }
+    .dsp-card {
+      background: var(--win-bg);
+      border: 1px solid var(--border-dark);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dsp-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      gap: 8px;
+    }
+    .dsp-val {
+      font-family: "Courier New", monospace;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .dsp-card input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .dsp-select {
+      max-width: 100%;
+      min-width: 0;
+      width: auto;
+      background: var(--win-panel);
+      color: var(--text);
+      border: 1px solid var(--border-deep);
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <div id="surface-view">
+    <!-- 상단 타이틀바 -->
+    <div class="win-titlebar">
+      <span>🎛️ ZEUN_MANGLE.exe — C:\Users\ZEUN-B174\WebGames\mangle.html</span>
+      <div class="win-controls">
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+      </div>
+    </div>
+
+    <!-- 메뉴바 -->
+    <div class="win-menubar">
+      <div class="mono"><strong>AUDIO_TORTURE</strong> &nbsp; <strong>DSP_LAB</strong> &nbsp; <strong>NO_MERCY</strong></div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <a class="btn-retro" href="../index.html">◀ 홈으로</a>
+        <button class="btn-retro" id="theme-toggle-btn">🌙 다크</button>
+      </div>
+    </div>
+
+    <!-- 주소창 -->
+    <div class="win-addressbar">
+      <span class="mono" style="font-weight:700; color:var(--muted);">주소(D)</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/games/mangle.html" readonly />
+      <button class="btn-retro primary" id="reset-fx-btn">✨ 원곡 초기화</button>
+    </div>
+
+    <!-- 2단 탐색기 본문 -->
+    <div class="explorer-split">
+
+      <!-- 좌측 사이드바 -->
+      <aside class="explorer-left">
+        <section class="win-inset profile-box">
+          <div style="font-size:38px; margin-bottom:4px;">🎛️</div>
+          <div class="name-row"><h1>자작곡 고문실</h1></div>
+          <div class="name-row" style="margin-bottom:8px;">
+            <span class="pixel-tag">WEB_GAME 05</span>
+            <span class="pixel-tag">DSP AUDIO LAB</span>
+          </div>
+          <p class="bio" style="margin-bottom:10px;">
+            제언의 자작곡 2곡(또는 내 파일)을 나이트코어·화장실 음질·역재생·비트크러셔로 마구 망가뜨려 보는 실험실입니다.
+          </p>
+          <div style="width:100%; text-align:left; font-size:12px;">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span class="mono">CHAOS METER</span>
+              <span class="mono" id="chaos-pct">0%</span>
+            </div>
+            <div class="chaos-bar-bg">
+              <div class="chaos-bar-fill" id="chaos-meter-fill"></div>
+            </div>
+            <div id="chaos-label" style="color:var(--muted); font-size:11.5px; font-weight:700;">정상 음원 (아직 멀쩡함)</div>
+          </div>
+        </section>
+
+        <!-- 트랙 선택 -->
+        <section class="win-inset">
+          <div class="pane-section-title"><span>🎵 TRACK_SELECT</span></div>
+          <div class="track-list">
+            <button type="button" class="btn-retro track-btn current" data-track="0">01. Harlot in Phantasmagoria (v4)</button>
+            <button type="button" class="btn-retro track-btn" data-track="1">02. KILL YOURSELF (v3low)</button>
+          </div>
+          <label class="drop-zone" id="drop-zone" for="custom-file-input">
+            📁 내 음원(MP3/WAV)을 여기로 드롭하거나 클릭해서 고문하기
+            <input type="file" id="custom-file-input" accept="audio/*" hidden />
+          </label>
+        </section>
+
+        <!-- 디렉토리 -->
+        <nav class="win-inset" style="flex:1;">
+          <div class="pane-section-title"><span>📂 DIRECTORY</span></div>
+          <ul class="folder-tree">
+            <li><a href="../index.html">📁 C:\ZEUN_HOME\ (홈)</a></li>
+            <li><a href="./juice.html">├─ 🍹 쥬스 조합소</a></li>
+            <li><a href="./metal.html">├─ ⚔️ 블랙 메탈 신전</a></li>
+            <li><a href="./aero.html">├─ 🫧 프루티거 에어로</a></li>
+            <li><a href="./blocks.html">├─ 🧱 허접한 블록코딩</a></li>
+            <li><a href="./mangle.html" class="current">├─ 🎛️ 자작곡 고문실</a></li>
+            <li><a href="../projects/xewnistan.html">├─ 🌌 XEWNISTAN.exe</a></li>
+            <li><a href="../projects/lustyx.html">└─ 🧪 Lustyx_Manual.txt</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- 우측 메인 패널 -->
+      <main class="explorer-right">
+
+        <!-- 파형 비주얼라이저 + 트랜스포트 -->
+        <section class="win-inset">
+          <div class="pane-section-title">
+            <span>📈 OSCILLOSCOPE & TRANSPORT</span>
+            <span id="engine-mode-label">ENGINE: READY</span>
+          </div>
+
+          <div class="mangle-vis-wrap" id="vis-wrap">
+            <canvas id="vis-canvas" width="760" height="170"></canvas>
+            <div class="vis-hud">
+              <span class="vis-hud-badge" id="hud-track">Harlot in Phantasmagoria (v4)</span>
+              <span class="vis-hud-badge pink" id="hud-status">IDLE · 1.00x</span>
+            </div>
+          </div>
+
+          <div class="seek-row">
+            <span id="cur-time">00:00</span>
+            <input type="range" id="seek-bar" min="0" max="100" step="0.1" value="0" />
+            <span id="dur-time">00:00</span>
+          </div>
+
+          <div class="transport-row">
+            <button type="button" class="btn-retro primary" id="play-btn">▶ 재생</button>
+            <button type="button" class="btn-retro" id="stop-btn">⏹ 정지</button>
+            <button type="button" class="btn-retro" id="reverse-btn">⏪ 역재생: OFF</button>
+            <button type="button" class="btn-retro active" id="loop-btn">🔁 반복: ON</button>
+            <button type="button" class="btn-retro" id="jump-btn">🎲 랜덤 점프</button>
+            <div class="vol-group">
+              <span>🔊</span>
+              <input type="range" id="vol-slider" min="0" max="1" step="0.01" value="0.6" />
+              <span class="mono" id="vol-label">60%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 원클릭 밈 프리셋 -->
+        <section class="win-inset">
+          <div class="pane-section-title"><span>⚡ MEME_PRESETS.cfg — 원클릭 음원 고문</span></div>
+          <div class="preset-grid">
+            <button type="button" class="btn-retro preset-btn" data-preset="normal">✨ 원곡 (초기화)</button>
+            <button type="button" class="btn-retro preset-btn" data-preset="vapor">🌙 새벽 3시 Slowed+Reverb</button>
+            <button type="button" class="btn-retro preset-btn" data-preset="nightcore">⚡ 2009 나이트코어</button>
+            <button type="button" class="btn-retro preset-btn" data-preset="bathroom">🚿 옆방 화장실 음질</button>
+            <button type="button" class="btn-retro preset-btn" data-preset="phone">☎️ 90년대 전화기</button>
+            <button type="button" class="btn-retro preset-btn" data-preset="8d">🌀 8D 뇌세척</button>
+            <button type="button" class="btn-retro preset-btn chaos-btn" data-preset="chaos">💀 곡 완전 붕괴 (랜덤!)</button>
+          </div>
+        </section>
+
+        <!-- 실시간 글리치 퍼포먼스 패드 -->
+        <section class="win-inset">
+          <div class="pane-section-title">
+            <span>🎹 LIVE_GLITCH_PADS</span>
+            <span>꾹 누르고 있는 동안 발동</span>
+          </div>
+          <div class="pad-grid">
+            <button type="button" class="glitch-pad" id="pad-stutter">🔁 다다다 스터터<span>현재 구간 초고속 반복</span></button>
+            <button type="button" class="glitch-pad" id="pad-tapestop">📼 끼이익 테이프 정지<span>재생 속도 급감속</span></button>
+            <button type="button" class="glitch-pad" id="pad-pitchup">📈 급발진 피치업<span>속도/피치 ×1.6 부스트</span></button>
+            <button type="button" class="glitch-pad" id="pad-overdrive">💥 1초 귀테러 부스트<span>디스토션+크러셔 극한</span></button>
+          </div>
+        </section>
+
+        <!-- 정밀 DSP 컨트롤 -->
+        <section class="win-inset">
+          <div class="pane-section-title">
+            <span>🎛️ DSP_CONTROLS — 귀 보호 안전 리미터 작동 중</span>
+            <span>REAL-TIME</span>
+          </div>
+          <div class="dsp-grid">
+            <div class="dsp-card">
+              <div class="dsp-card-top"><span>⚡ 속도 & 피치</span><span class="dsp-val" id="val-speed">1.00x</span></div>
+              <input type="range" id="ctrl-speed" min="0.25" max="2.50" step="0.01" value="1.00" />
+            </div>
+
+            <div class="dsp-card">
+              <div class="dsp-card-top"><span>🔥 디스토션</span><span class="dsp-val" id="val-dist">0%</span></div>
+              <input type="range" id="ctrl-dist" min="0" max="100" step="1" value="0" />
+            </div>
+
+            <div class="dsp-card">
+              <div class="dsp-card-top"><span>👾 비트크러셔 (8비트 붕괴)</span><span class="dsp-val" id="val-crush">0%</span></div>
+              <input type="range" id="ctrl-crush" min="0" max="100" step="1" value="0" />
+            </div>
+
+            <div class="dsp-card">
+              <div class="dsp-card-top"><span>🌊 리버브 (동굴 잔향)</span><span class="dsp-val" id="val-reverb">0%</span></div>
+              <input type="range" id="ctrl-reverb" min="0" max="100" step="1" value="0" />
+            </div>
+
+            <div class="dsp-card">
+              <div class="dsp-card-top"><span>🔁 에코 딜레이</span><span class="dsp-val" id="val-echo">0%</span></div>
+              <input type="range" id="ctrl-echo" min="0" max="85" step="1" value="0" />
+            </div>
+
+            <div class="dsp-card">
+              <div class="dsp-card-top"><span>🌀 8D 좌우 회전 속도</span><span class="dsp-val" id="val-pan">0%</span></div>
+              <input type="range" id="ctrl-pan" min="0" max="100" step="1" value="0" />
+            </div>
+
+            <div class="dsp-card" style="grid-column: 1 / -1;">
+              <div class="dsp-card-top">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span>🎛️ 필터 모드</span>
+                  <select id="ctrl-filter-type" class="dsp-select">
+                    <option value="off">OFF (원본)</option>
+                    <option value="lowpass">Lowpass (화장실)</option>
+                    <option value="highpass">Highpass (깡통)</option>
+                    <option value="bandpass">Bandpass (전화기)</option>
+                  </select>
+                </div>
+                <span class="dsp-val" id="val-filter-freq">4000 Hz</span>
+              </div>
+              <input type="range" id="ctrl-filter-freq" min="180" max="12000" step="10" value="4000" />
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer class="taskbar">
+    <div class="task-left">
+      <a class="btn-retro primary" href="../index.html">⭐ ZEUN_OS</a>
+      <span class="mono" style="color:var(--muted);">WEB_GAMES / ZEUN_MANGLE.exe</span>
+    </div>
+    <div class="task-right">
+      <div class="task-clock" id="task-clock">00:00:00</div>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/mangle.js"></script>
+</body>
+</html>

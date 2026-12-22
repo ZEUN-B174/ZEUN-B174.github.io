@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zeun://b174.onion/hideout — SECRET HIDEOUT</title>
+  <link rel="icon" href="../assets/img/avatar.png" />
+  <link rel="stylesheet" href="../css/deepweb.css" />
+</head>
+<body class="deepweb-body">
+
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div id="gacha-flash"></div>
+  <div id="toast-container"></div>
+
+  <!-- 어니언 브라우저 상단바 -->
+  <header class="onion-bar">
+    <div class="onion-url-wrap">
+      <span class="onion-badge encrypted">ENCRYPTED</span>
+      <div class="onion-url">zeun://b174.onion/hideout</div>
+    </div>
+    <div class="onion-actions">
+      <a class="btn-dw" href="./index.html">🔒 방화벽 다시 보기</a>
+      <a class="btn-dw primary" href="../index.html">☀️ 표면 웹으로 복귀</a>
+    </div>
+  </header>
+
+  <main class="dw-container">
+    <section class="dw-hero hideout">
+      <h1>🕯️ ZEUN'S SECRET HIDEOUT</h1>
+      <p>표면 웹의 평범한 겉모습 뒤에 숨겨둔 제언만의 비밀 아지트입니다.<br />여기까지 찾아오신 김에 노트도 구경하고, 터미널도 두드리고, 이상한 장난감도 만지다 가세요 :3</p>
+      <div class="route-hops">
+        <span class="hop-pill purple" id="access-status-pill">인증 상태 확인 중...</span>
+        <span class="hop-pill">NODE: B174.ONION</span>
+        <span class="hop-pill active">STATUS: CONNECTED</span>
+      </div>
+    </section>
+
+    <!-- [1] 비밀 아카이브 (탭 3개) -->
+    <section class="dw-panel">
+      <div class="dw-panel-title">
+        <span>🔐 SECRET_ARCHIVE.dat</span>
+        <span>DECRYPTED</span>
+      </div>
+
+      <div class="note-tabs">
+        <button type="button" class="note-tab active" data-tab="memo">📜 아지트 메모</button>
+        <button type="button" class="note-tab" data-tab="sound">🎵 창작 & 사운드 룸</button>
+        <button type="button" class="note-tab" data-tab="capsule">🎂 03.02 타임캡슐</button>
+      </div>
+
+      <div class="note-pane active" id="pane-memo">
+        <h3>// 어서오세요, 제언의 불법 증축 비밀 아지트입니다</h3>
+        <p>겉으로 보기엔 그냥 웹 게임 4개랑 프로젝트 2개 올려둔 평범한 컴공 대학생 포트폴리오지만, 사실 이렇게 숨겨진 딥 웹 페이지가 하나 더 있으면 재밌겠다 싶어서 만들었습니다.</p>
+        <p>표면 웹의 게임들은 이제 다 메인으로 끌어올렸고, 옛날 지하 1~2층 감성은 방화벽 게이트와 이 아지트 쪽으로 이사시켰습니다. 자작곡도 어느 페이지에서나 이어 들을 수 있으니 우측 하단 <code>ZEUN_AMP</code> 를 마음껏 써 주세요.</p>
+        <p style="color:var(--dw-muted); font-size:12.5px;">— 제언 (ZEUN · Genderfluid · he/they · INFP)</p>
+      </div>
+
+      <div class="note-pane" id="pane-sound">
+        <h3>// ZEUN Original Tracks & Random Thoughts</h3>
+        <p>그림 그리다가, 작곡하다가, 스타레일 일퀘 돌다가, 문득 정신 차리면 XEWNISTAN이나 이상한 esolang을 만지고 있습니다. 예전에 만든 자작곡 두 개는 이 아지트의 BGM처럼 계속 남겨뒀습니다.</p>
+        <div class="sound-card-grid">
+          <div class="sound-card">
+            <div>
+              <strong>Harlot in Phantasmagoria</strong><br />
+              <span>ZEUN Original · v4 (MP3)</span>
+            </div>
+            <a class="btn-dw primary" href="../games/mangle.html?track=0">🎛️ 고문실에서 재생/변형</a>
+          </div>
+          <div class="sound-card">
+            <div>
+              <strong>KILL YOURSELF</strong><br />
+              <span>ZEUN Original · v3low (WAV)</span>
+            </div>
+            <a class="btn-dw accent" href="../games/mangle.html?track=1">🎛️ 고문실에서 재생/변형</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="note-pane" id="pane-capsule">
+        <h3>// BIRTHDAY_CAPSULE_0302.enc</h3>
+        <p id="capsule-dday-text">3월 2일 생일 확인 중...</p>
+        <div class="bday-capsule">
+          <button type="button" class="btn-dw accent" id="open-capsule-btn">🎁 타임캡슐 봉인 해제</button>
+          <div class="bday-secret-msg" id="bday-secret-msg">
+            🎉 <strong>HAPPY BIRTHDAY, ZEUN (03.02)!</strong><br />
+            올해도 안 던지고 만들고 싶은 거 다 만들고, 재밌는 게임도 많이 하고, 좋은 곡과 그림을 잔뜩 남기는 한 해가 되길!<br />
+            여기까지 찾아와서 눌러준 방문자님도 정말 고마워요 :3
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [2] 딥 웹 인터랙티브 터미널 -->
+    <section class="dw-panel">
+      <div class="dw-panel-title">
+        <span>💻 B174_SHELL — INTERACTIVE TERMINAL</span>
+        <span>type 'help'</span>
+      </div>
+      <div class="dw-terminal">
+        <div class="dw-term-output" id="term-output">Welcome to ZEUN-B174 secret shell.
+Type "help" to see available commands.</div>
+        <div class="dw-term-input-row">
+          <span class="dw-term-prompt">zeun@b174:~$</span>
+          <input type="text" class="dw-term-input" id="term-input" placeholder="명령어 입력 (예: help, ls, play 1)" autocomplete="off" />
+          <button type="button" class="btn-dw primary" id="term-run-btn">RUN</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- [3] 수상한 장난감 창고 -->
+    <section class="dw-panel">
+      <div class="dw-panel-title">
+        <span>🧸 WEIRD_TOY_VAULT\</span>
+        <span>LEGACY B2F</span>
+      </div>
+      <div class="toy-grid">
+        <div class="toy-card">
+          <div>
+            <h3>🪨 하찮은 돌멩이 뽑기</h3>
+            <p>돌멩이를 캘 때마다 1 코인. 5 코인으로 가챠를 돌립니다. (보유: <strong id="rock-coins" style="color:var(--dw-neon);">0</strong> 코인)</p>
+          </div>
+          <div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-dw" id="mine-rock-btn">⛏️ 돌 캐기 (+1)</button>
+              <button type="button" class="btn-dw primary" id="roll-gacha-btn">🎰 뽑기 (-5)</button>
+            </div>
+            <div class="log-text" id="gacha-result">아직 안 뽑아봤습니다.</div>
+          </div>
+        </div>
+
+        <div class="toy-card">
+          <div>
+            <h3>🪟 레트로 에러창 소환기</h3>
+            <p>누르면 화면 곳곳에 옛날 윈도우 경고창이 뜹니다. (현재 <strong id="popup-count" style="color:var(--dw-neon);">0</strong>개)</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-dw primary" id="spawn-popup-btn">⚠️ 에러 소환</button>
+            <button type="button" class="btn-dw" id="clear-popup-btn">🧹 싹 치우기</button>
+          </div>
+        </div>
+
+        <div class="toy-card">
+          <div>
+            <h3>🔮 오늘의 개발자 운세</h3>
+            <p>오늘 코딩이 잘 될지 안 될지 무책임하게 점쳐드립니다.</p>
+          </div>
+          <div>
+            <button type="button" class="btn-dw accent" id="fortune-btn">✨ 운세 뽑기</button>
+            <div class="log-text" id="fortune-result">버튼을 눌러 운세를 확인하세요.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [4] 업적 현황 요약 -->
+    <section class="dw-panel">
+      <div class="dw-panel-title">
+        <span>🏆 SECRETS.log — 수집 현황</span>
+        <span id="ach-count-label">0 / 11</span>
+      </div>
+      <div class="dw-ach-bar-bg">
+        <div class="dw-ach-bar-fill" id="ach-progress-fill"></div>
+      </div>
+      <div class="dw-ach-grid" id="ach-grid"></div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px;">
+        <a class="btn-dw primary" href="../index.html" style="padding:10px 20px; font-size:13px;">☀️ 표면 웹으로 복귀하기</a>
+        <a class="btn-dw" href="../games/juice.html" style="padding:10px 16px; font-size:13px;">🍹 쥬스 조합소</a>
+        <a class="btn-dw" href="../games/metal.html" style="padding:10px 16px; font-size:13px;">⚔️ 블랙 메탈 신전</a>
+        <a class="btn-dw accent" href="../games/mangle.html" style="padding:10px 16px; font-size:13px;">🎛️ 자작곡 고문실</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/deepweb.js" data-page="hideout"></script>
+</body>
+</html>
