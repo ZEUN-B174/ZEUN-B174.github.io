@@ -62,45 +62,13 @@
       <button type="button" class="btn-retro preset-btn" data-preset="chaos"><span data-icon="vortex" data-size="12"></span> 발광 고양이 쇼</button>
       <button type="button" class="btn-retro preset-btn" data-preset="talk"><span data-icon="chat" data-size="12"></span> 뻔뻔한 어쩔티비</button>
       <button type="button" class="btn-retro preset-btn" data-preset="boom"><span data-icon="boom" data-size="12"></span> 0.1초 자폭 시퀀스</button>
-      <span style="margin-left:auto; font-size:11px; color:var(--muted);">왼쪽 블록을 클릭하면 가운데에 삐뚤게 조립됩니다!</span>
+      <span class="blocks-hint" style="margin-left:auto; font-size:11px; color:var(--muted);">블록 팔레트를 클릭하면 조립대에 삐뚤게 조립됩니다!</span>
     </div>
 
     <!-- 3단 허접 블록코딩 IDE -->
     <div class="ide-grid" id="main-content">
 
-      <!-- [1] 블록 팔레트 -->
-      <section class="win-inset ide-pane">
-        <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="blocks" data-size="13"></span> 블록 팔레트 (클릭해서 추가)</span></div>
-        <div class="block-list">
-          <button type="button" class="code-block blk-motion palette-item" data-type="move"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="play" data-size="12"></span> 오른쪽으로 대충 35px 밀기</span><span>+</span></button>
-          <button type="button" class="code-block blk-motion palette-item" data-type="jump"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="bolt" data-size="12"></span> 갑자기 위로 폴짝 뛰기</span><span>+</span></button>
-          <button type="button" class="code-block blk-motion palette-item" data-type="spin"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="vortex" data-size="12"></span> 이유 없이 90도 돌리기</span><span>+</span></button>
-          <button type="button" class="code-block blk-looks palette-item" data-type="fat"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="bubble" data-size="12"></span> 뜬금없이 뚱뚱해지기</span><span>+</span></button>
-          <button type="button" class="code-block blk-looks palette-item" data-type="say"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="chat" data-size="12"></span> "어쩔티비" 뻔뻔하게 말하기</span><span>+</span></button>
-          <button type="button" class="code-block blk-sound palette-item" data-type="beep"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="music" data-size="12"></span> 킹받는 8비트 삑 소리</span><span>+</span></button>
-          <button type="button" class="code-block blk-control palette-item" data-type="wait"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="clock" data-size="12"></span> 0.6초 동안 멍때리기</span><span>+</span></button>
-          <button type="button" class="code-block blk-control palette-item" data-type="repeat"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="refresh" data-size="12"></span> 바로 위 블록 대충 3번 반복</span><span>+</span></button>
-          <button type="button" class="code-block blk-cursed palette-item" data-type="bsod"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="dice" data-size="12"></span> 50% 확률로 가짜 블루스크린</span><span>+</span></button>
-          <button type="button" class="code-block blk-cursed palette-item" data-type="boom"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="boom" data-size="12"></span> 아무 이유 없이 자폭하기</span><span>+</span></button>
-        </div>
-      </section>
-
-      <!-- [2] 조립 작업대 -->
-      <section class="win-inset ide-pane">
-        <div class="pane-section-title">
-          <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="code" data-size="13"></span> 스크립트 조립대 (삐뚤어짐 주의)</span>
-          <span id="block-count-label">0개</span>
-        </div>
-        <div class="workspace-area" id="workspace">
-          <!-- 고정 시작 모자 블록 -->
-          <div class="code-block blk-event stacked-block" style="transform:rotate(-0.6deg);">
-            <span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="flag" data-size="12"></span> 대충 실행 버튼을 눌렀을 때</span>
-          </div>
-          <div id="script-container" style="display:flex; flex-direction:column; gap:5px;"></div>
-        </div>
-      </section>
-
-      <!-- [3] 무대 + 억지 콘솔 -->
+      <!-- [1] 무대 + 억지 콘솔 -->
       <section class="win-inset ide-pane">
         <div class="pane-section-title">
           <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="gamepad" data-size="13"></span> 허접한 무대 (STAGE)</span>
@@ -143,6 +111,38 @@
         <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="terminal" data-size="13"></span> 억지 컴파일러 콘솔</span></div>
         <div class="console-box" id="console-out" role="log" aria-live="polite">[ZEUN_SCRATCH v0.01 준비 완료]
 블록을 대충 쌓고 [▶ 실행하기]를 눌러보세요.</div>
+      </section>
+
+      <!-- [2] 블록 팔레트 -->
+      <section class="win-inset ide-pane">
+        <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="blocks" data-size="13"></span> 블록 팔레트 (클릭해서 추가)</span></div>
+        <div class="block-list">
+          <button type="button" class="code-block blk-motion palette-item" data-type="move"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="play" data-size="12"></span> 오른쪽으로 대충 35px 밀기</span><span>+</span></button>
+          <button type="button" class="code-block blk-motion palette-item" data-type="jump"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="bolt" data-size="12"></span> 갑자기 위로 폴짝 뛰기</span><span>+</span></button>
+          <button type="button" class="code-block blk-motion palette-item" data-type="spin"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="vortex" data-size="12"></span> 이유 없이 90도 돌리기</span><span>+</span></button>
+          <button type="button" class="code-block blk-looks palette-item" data-type="fat"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="bubble" data-size="12"></span> 뜬금없이 뚱뚱해지기</span><span>+</span></button>
+          <button type="button" class="code-block blk-looks palette-item" data-type="say"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="chat" data-size="12"></span> "어쩔티비" 뻔뻔하게 말하기</span><span>+</span></button>
+          <button type="button" class="code-block blk-sound palette-item" data-type="beep"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="music" data-size="12"></span> 킹받는 8비트 삑 소리</span><span>+</span></button>
+          <button type="button" class="code-block blk-control palette-item" data-type="wait"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="clock" data-size="12"></span> 0.6초 동안 멍때리기</span><span>+</span></button>
+          <button type="button" class="code-block blk-control palette-item" data-type="repeat"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="refresh" data-size="12"></span> 바로 위 블록 대충 3번 반복</span><span>+</span></button>
+          <button type="button" class="code-block blk-cursed palette-item" data-type="bsod"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="dice" data-size="12"></span> 50% 확률로 가짜 블루스크린</span><span>+</span></button>
+          <button type="button" class="code-block blk-cursed palette-item" data-type="boom"><span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="boom" data-size="12"></span> 아무 이유 없이 자폭하기</span><span>+</span></button>
+        </div>
+      </section>
+
+      <!-- [3] 조립 작업대 -->
+      <section class="win-inset ide-pane">
+        <div class="pane-section-title">
+          <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="code" data-size="13"></span> 스크립트 조립대 (삐뚤어짐 주의)</span>
+          <span id="block-count-label">0개</span>
+        </div>
+        <div class="workspace-area" id="workspace">
+          <!-- 고정 시작 모자 블록 -->
+          <div class="code-block blk-event stacked-block" style="transform:rotate(-0.6deg);">
+            <span style="display:inline-flex; align-items:center; gap:5px;"><span data-icon="flag" data-size="12"></span> 대충 실행 버튼을 눌렀을 때</span>
+          </div>
+          <div id="script-container" style="display:flex; flex-direction:column; gap:5px;"></div>
+        </div>
       </section>
 
     </div>

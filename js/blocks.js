@@ -280,7 +280,7 @@
 
   async function runScript() {
     if (scriptBlocks.length === 0) {
-      logConsole("[ERROR] 블록이 0개입니다. 왼쪽에서 대충 눌러서 채우세요!");
+      logConsole("[ERROR] 블록이 0개입니다. 블록 팔레트에서 대충 눌러서 채우세요!");
       return;
     }
     const myRun = ++runToken;

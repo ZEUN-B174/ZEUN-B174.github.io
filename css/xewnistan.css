@@ -42,3 +42,12 @@
 .encounter-text { font-size: 13px; color: var(--text); }
 .check-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
 .check-list li { padding: 6px 10px; background: var(--win-bg); border: 1px solid var(--border-dark); }
+
+.info-grid { grid-template-columns: repeat(3, 1fr); }
+#choice-area .btn-retro { white-space: normal; text-align: left; }
+@media (max-width: 780px) {
+  .info-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  #choice-area .btn-retro { width: 100%; justify-content: center; text-align: center; }
+}

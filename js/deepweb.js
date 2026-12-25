@@ -136,7 +136,9 @@
       runawayKey.style.top = `${Math.max(6, Math.random() * maxY)}px`;
       document.getElementById("log-2").textContent = tauntLines[Math.min(keyChases - 1, tauntLines.length - 1)];
     }
-    runawayKey.addEventListener("mouseenter", dodgeKey);
+    runawayKey.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") dodgeKey();
+    });
     runawayKey.addEventListener("click", (e) => {
       if (locks.p2) return;
       const isKeyboard = e.detail === 0;

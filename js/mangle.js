@@ -10,11 +10,15 @@
   const TRACKS = [
     {
       title: "Harlot in Phantasmagoria_v4",
-      url: `../assets/audio/${encodeURIComponent("Harlot in Phantasmagoria_v4.mp3")}`
+      url: `../assets/audio/${encodeURIComponent("Harlot in Phantasmagoria_v4.mp3")}`,
+      originalUrl: null,
+      originalLabel: null
     },
     {
       title: "KILL YOURSELF_v3low",
-      url: `../assets/audio/${encodeURIComponent("KILL YOURSELF_v3low.wav")}`
+      url: `../assets/audio/${encodeURIComponent("KILL YOURSELF_v3low.wav")}`,
+      originalUrl: "https://youtu.be/7eTq9U7U4wM",
+      originalLabel: "ZASARI - 카론의 뱃노래 | 24EDO"
     }
   ];
 
@@ -67,6 +71,7 @@
   const elRepairBtn = document.getElementById("repair-mixer-btn");
   const elDjRack = document.getElementById("dj-rack");
   const elTransportRow = document.getElementById("transport-row");
+  const elOriginalBar = document.getElementById("original-track-bar");
 
   const elSpeed = document.getElementById("ctrl-speed");
   const elDist = document.getElementById("ctrl-dist");
@@ -785,6 +790,24 @@
     updateTransportUI();
   }
 
+  function updateOriginalLinkUI(track) {
+    if (!elOriginalBar) return;
+    if (track === null) {
+      elOriginalBar.hidden = true;
+      elOriginalBar.innerHTML = "";
+      return;
+    }
+    elOriginalBar.hidden = false;
+    if (track && track.originalUrl) {
+      elOriginalBar.innerHTML =
+        `<span class="original-link-label">${C.icon("music", 12)} 원곡 최종본</span>` +
+        `<a class="btn-retro original-yt-link" href="${track.originalUrl}" target="_blank" rel="noopener">${C.icon("play", 11)} ${C.escapeHtml(track.originalLabel)} (YouTube ↗)</a>`;
+    } else {
+      elOriginalBar.innerHTML =
+        `<span class="original-unreleased">${C.icon("music", 12)} 원곡 링크: 아직 미공개 (작업본 데모)</span>`;
+    }
+  }
+
   function applyCachedTrack(idx, cached, autoPlay) {
     activeKey = String(idx);
     currentTitle = cached.title;
@@ -797,6 +820,7 @@
     loadFailed = false;
     elDur.textContent = fmtTime(duration);
     trackBtns.forEach((b, i) => b.classList.toggle("current", i === idx));
+    updateOriginalLinkUI(TRACKS[idx]);
     updateTransportUI();
     if (autoPlay) startSourceAt(0);
   }
@@ -807,6 +831,7 @@
     const key = String(idx);
     const seq = ++loadSeq;
     stopPlayback();
+    updateOriginalLinkUI(track);
 
     if (bufferCache.has(key)) {
       applyCachedTrack(idx, bufferCache.get(key), autoPlay);
@@ -859,6 +884,7 @@
     loadFailed = false;
     currentTitle = file.name;
     trackBtns.forEach((b) => b.classList.remove("current"));
+    updateOriginalLinkUI(null);
     updateTransportUI();
 
     try {

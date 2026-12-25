@@ -338,10 +338,37 @@
         <button type="button" id="copyright-trigger">© 2026 ZEUN</button>
       </div>
       <div class="task-right">
+        <button type="button" id="gamepad-btn" title="레트로 컨트롤러" aria-label="레트로 컨트롤러 열기" aria-expanded="false" aria-controls="konami-pad"><span data-icon="gamepad" data-size="15"></span></button>
         <button type="button" id="trashcan-btn" title="수상한 휴지통" aria-label="수상한 휴지통"><span data-icon="trash" data-size="15"></span></button>
         <div class="task-clock" id="task-clock">00:00:00</div>
       </div>
     </footer>
+  </div>
+
+  <!-- 모바일/터치용 레트로 미니 컨트롤러 (코나미 코드) -->
+  <div id="konami-pad" role="dialog" aria-label="레트로 컨트롤러" hidden>
+    <div class="konami-pad-bar">
+      <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="gamepad" data-size="12"></span> GAMEPAD.drv</span>
+      <button type="button" class="win-ctrl-btn" id="konami-pad-close" aria-label="컨트롤러 닫기">✕</button>
+    </div>
+    <div class="konami-pad-body">
+      <div class="dpad-grid" aria-label="방향키">
+        <span aria-hidden="true"></span>
+        <button type="button" class="pad-key" data-code="ArrowUp" data-sym="↑" aria-label="위">↑</button>
+        <span aria-hidden="true"></span>
+        <button type="button" class="pad-key" data-code="ArrowLeft" data-sym="←" aria-label="왼쪽">←</button>
+        <span class="dpad-center" aria-hidden="true"></span>
+        <button type="button" class="pad-key" data-code="ArrowRight" data-sym="→" aria-label="오른쪽">→</button>
+        <span aria-hidden="true"></span>
+        <button type="button" class="pad-key" data-code="ArrowDown" data-sym="↓" aria-label="아래">↓</button>
+        <span aria-hidden="true"></span>
+      </div>
+      <div class="ab-group" aria-label="액션 버튼">
+        <button type="button" class="pad-key pad-ab" data-code="KeyB" data-sym="B" aria-label="B 버튼">B</button>
+        <button type="button" class="pad-key pad-ab" data-code="KeyA" data-sym="A" aria-label="A 버튼">A</button>
+      </div>
+    </div>
+    <div class="konami-pad-readout" id="konami-pad-readout" aria-live="polite">INPUT: READY</div>
   </div>
 
   <!-- 표면 웹 -> 딥 웹 전환 오버레이 -->

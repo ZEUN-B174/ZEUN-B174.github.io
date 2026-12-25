@@ -112,7 +112,13 @@ body {
   flex-shrink: 0;
 }
 
-.win-controls { display: flex; gap: 4px; }
+.win-titlebar > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.win-controls { display: flex; gap: 4px; flex-shrink: 0; }
 .win-ctrl-btn {
   width: 20px;
   height: 20px;
@@ -172,6 +178,7 @@ body {
 }
 .address-input {
   flex: 1;
+  min-width: 0;
   background: var(--win-panel);
   color: var(--text);
   border: 2px solid var(--border-dark);
@@ -207,6 +214,7 @@ body {
   line-height: 1.25;
   cursor: pointer;
   white-space: nowrap;
+  touch-action: manipulation;
 }
 .btn-retro:hover { filter: brightness(1.04); }
 .btn-retro:active {
@@ -313,6 +321,8 @@ body.birthday-mode .bday-crown { display: block; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   gap: 8px;
 }
 
@@ -333,6 +343,7 @@ body.birthday-mode .bday-crown { display: block; }
   box-shadow: 4px 4px 0 var(--accent-2);
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
   position: relative;
   z-index: 5;
   will-change: transform, filter;
@@ -507,7 +518,7 @@ body.birthday-mode .bday-crown { display: block; }
 }
 .info-box span { display: block; font-size: 11px; color: var(--muted); font-family: "Galmuri9", "Galmuri11", "Courier New", monospace; }
 .info-box strong { font-size: 13.5px; }
-.clickable-stat { cursor: pointer; text-decoration: underline dashed var(--accent); }
+.clickable-stat { cursor: pointer; text-decoration: underline dashed var(--accent); touch-action: manipulation; }
 
 /* =========================================
    메인으로 승격된 웹 게임 5열 카트리지 그리드
@@ -700,7 +711,7 @@ body.birthday-mode .bday-crown { display: block; }
   border: 1px solid var(--border-dark);
   color: var(--text);
 }
-.chip.interactive { cursor: pointer; font-family: inherit; }
+.chip.interactive { cursor: pointer; font-family: inherit; touch-action: manipulation; }
 .chip.interactive:hover { border-color: var(--accent); color: var(--accent); }
 .chip.interactive.active {
   background: var(--accent);
@@ -921,9 +932,29 @@ body.vibe-mode .win-inset {
 @media (max-width: 900px) {
   .explorer-split { grid-template-columns: 1fr; }
   .bottom-split { grid-template-columns: 1fr; }
+  .subpage-split .explorer-left { display: contents; }
+  .subpage-split .explorer-left > .profile-box { order: 1; padding: 12px; }
+  .subpage-split .explorer-left > .mobile-top-pane { order: 2; }
+  .subpage-split .explorer-right { order: 3; }
+  .subpage-split .explorer-left > .mobile-nav-pane { order: 4; }
+  .subpage-split .profile-box h1 { font-size: 18px; }
+  .subpage-split .profile-box .bio { font-size: 12px; }
+}
+@media (max-width: 640px) {
+  .win-titlebar { padding: 6px 10px; font-size: 12px; }
+  .win-menubar, .win-addressbar { padding: 6px 10px; gap: 6px; flex-wrap: wrap; }
+  .explorer-split { padding: 10px; gap: 10px; }
+  .win-inset { padding: 11px; }
+  .btn-retro { padding: 5px 9px; font-size: 11.5px; }
+  .taskbar { height: auto; min-height: 44px; padding: 6px 10px; flex-wrap: wrap; gap: 6px; }
 }
 @media (max-width: 520px) {
   .info-grid { grid-template-columns: 1fr; }
+  #toast-container { left: 10px; right: 10px; bottom: 12px; }
+  .toast { min-width: 0; max-width: 100%; width: 100%; }
+}
+@media (max-width: 440px) {
+  .taskbar .task-left .mono { display: none; }
 }
 
 /* 하단 작업표시줄 (페이지 맨 아래 자연 배치) */
@@ -957,12 +988,108 @@ body.vibe-mode .win-inset {
   padding: 0;
   cursor: pointer;
   user-select: none;
+  touch-action: manipulation;
   color: var(--muted);
   font-weight: 400;
 }
 #copyright-trigger:hover { color: var(--text); }
-#trashcan-btn { background: none; border: none; font-size: 16px; cursor: pointer; }
-#trashcan-btn:hover { transform: scale(1.2) rotate(-10deg); }
+#trashcan-btn, #gamepad-btn { background: none; border: none; font-size: 16px; cursor: pointer; touch-action: manipulation; }
+#trashcan-btn:hover, #gamepad-btn:hover { transform: scale(1.2) rotate(-10deg); }
+
+/* 모바일/터치용 레트로 미니 컨트롤러 (코나미 코드) */
+#konami-pad {
+  position: fixed;
+  right: 14px;
+  bottom: 54px;
+  z-index: 6500;
+  width: 280px;
+  max-width: calc(100vw - 20px);
+  background: var(--win-bg);
+  color: var(--text);
+  border: 2px solid var(--border-deep);
+  box-shadow: inset 2px 2px 0 var(--border-light), inset -2px -2px 0 var(--border-dark), 5px 5px 0 rgba(0, 0, 0, 0.35);
+}
+#konami-pad[hidden] { display: none; }
+.konami-pad-bar {
+  background: var(--title-grad);
+  color: #fff;
+  padding: 5px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Galmuri9", "Galmuri11", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  user-select: none;
+}
+.konami-pad-body {
+  padding: 14px 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 34px);
+  grid-template-rows: repeat(3, 34px);
+  gap: 3px;
+}
+.dpad-center {
+  background: #2c2547;
+  border: 1px solid var(--border-deep);
+  border-radius: 3px;
+}
+.ab-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: rotate(-12deg);
+}
+.pad-key {
+  background: var(--win-panel);
+  color: var(--text);
+  border: 2px solid var(--border-deep);
+  box-shadow: inset 2px 2px 0 var(--border-light), inset -2px -2px 0 var(--border-dark), 2px 2px 0 rgba(0, 0, 0, 0.25);
+  font-family: "Galmuri9", "Galmuri11", monospace;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  border-radius: 4px;
+}
+.pad-key:active {
+  box-shadow: inset 2px 2px 0 var(--border-dark), inset -1px -1px 0 var(--border-light);
+  transform: translate(1px, 1px);
+}
+.pad-key.pad-ab {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f43f5e, #be123c);
+  color: #fff;
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35), inset -2px -2px 0 rgba(0, 0, 0, 0.3), 2px 3px 0 rgba(0, 0, 0, 0.3);
+}
+.pad-key.pad-ab:active {
+  transform: translate(1px, 1px);
+  filter: brightness(0.92);
+}
+.konami-pad-readout {
+  margin: 0 12px 12px;
+  padding: 5px 8px;
+  background: #0e0c1a;
+  color: #00ff9d;
+  border: 2px inset var(--border-dark);
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* 정전 손전등 모드 */
 #blackout-clue {

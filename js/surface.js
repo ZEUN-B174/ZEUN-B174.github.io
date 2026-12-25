@@ -82,6 +82,11 @@
   const urlInput = document.getElementById("fake-url-input");
   function handleAddressGo() {
     const val = urlInput.value.trim().toLowerCase();
+    const compact = val.replace(/\s+/g, "");
+    if (compact === "uuddlrlrba" || compact === "↑↑↓↓←→←→ba") {
+      setKonamiFever(!isKonamiFever);
+      return;
+    }
     const keywords = ["b174", "onion", "deep", "zeun://", "딥웹", "비밀", "basement", "hideout", "b1f"];
     if (keywords.some((k) => val.includes(k))) {
       enterDeepWeb("주소창에서 .onion 심층 노드를 직접 호출하셨군요... 연결합니다.");
@@ -110,6 +115,7 @@
   const navLustyxWeb = document.getElementById("nav-lustyx-web");
   const navPlay = document.getElementById("nav-play");
   const trashcanBtn = document.getElementById("trashcan-btn");
+  const gamepadBtn = document.getElementById("gamepad-btn");
 
   const vibePrompts = [
     "prompt> \"이거 느낌 알지? 에러 없이 한 번에\" → 바이브 컴파일 완료!",
@@ -149,6 +155,8 @@
       navLustyxWeb.style.display = "none";
       navPlay.style.display = "none";
       trashcanBtn.style.visibility = "hidden";
+      if (gamepadBtn) gamepadBtn.style.visibility = "hidden";
+      setKonamiPadOpen(false);
     } else if (isVibe) {
       bioText.textContent =
         "\"아 그거 느낌 알지?\" 한 마디로 AI와 텔레파시 코딩을 시전하며 우주 최강 프로덕트를 찍어내는 10x 바이브 아키텍트입니다.";
@@ -165,6 +173,7 @@
       navLustyxWeb.style.display = "list-item";
       navPlay.style.display = "list-item";
       trashcanBtn.style.visibility = "visible";
+      if (gamepadBtn) gamepadBtn.style.visibility = "visible";
     } else {
       bioText.textContent =
         "컴퓨터공학을 전공하며 게임과 프로그래밍, 그림, 작곡, 그리고 수상한 웹 장난감들을 만드는 대학생입니다.";
@@ -181,6 +190,7 @@
       navLustyxWeb.style.display = "list-item";
       navPlay.style.display = "list-item";
       trashcanBtn.style.visibility = "visible";
+      if (gamepadBtn) gamepadBtn.style.visibility = "visible";
     }
   }
 
@@ -524,14 +534,48 @@
     if (personaMode !== "prof") unlockAndSync("stamina", "앗, 개척력 넘쳤네... (유물 캐러 가야 함)");
   });
 
-  // 코나미 코드 (e.code 기준, 한글 IME/입력창 충돌 해결 + 5★ 골드 피버 치트 모드)
+  // 코나미 코드 (e.code 기준, 한글 IME/입력창 충돌 해결 + 모바일 미니 컨트롤러 + 5★ 골드 피버 치트 모드)
   const konamiBadge = document.getElementById("konami-badge");
+  const konamiPad = document.getElementById("konami-pad");
+  const konamiPadClose = document.getElementById("konami-pad-close");
+  const konamiPadReadout = document.getElementById("konami-pad-readout");
   const konamiSeq = [
     "ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown",
     "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight",
     "KeyB", "KeyA"
   ];
   let konamiIdx = 0;
+  let padHistory = [];
+
+  function updatePadReadout() {
+    if (!konamiPadReadout) return;
+    konamiPadReadout.textContent = padHistory.length ? `INPUT: ${padHistory.join(" ")}` : "INPUT: READY";
+  }
+
+  function setKonamiPadOpen(open) {
+    if (!konamiPad || !gamepadBtn) return;
+    konamiPad.hidden = !open;
+    gamepadBtn.setAttribute("aria-expanded", String(open));
+    if (!open) {
+      padHistory = [];
+      updatePadReadout();
+    }
+  }
+
+  function feedKonamiCode(code) {
+    if (code === konamiSeq[konamiIdx]) {
+      konamiIdx++;
+      if (konamiIdx === konamiSeq.length) {
+        konamiIdx = 0;
+        padHistory = [];
+        updatePadReadout();
+        setKonamiPadOpen(false);
+        setKonamiFever(!isKonamiFever);
+      }
+    } else {
+      konamiIdx = code === konamiSeq[0] ? 1 : 0;
+    }
+  }
 
   function setKonamiFever(on) {
     isKonamiFever = on;
@@ -562,21 +606,41 @@
   }
 
   konamiBadge.addEventListener("click", () => setKonamiFever(false));
+  if (gamepadBtn && konamiPad) {
+    gamepadBtn.addEventListener("click", () => {
+      C.playSfx("click");
+      setKonamiPadOpen(konamiPad.hidden);
+    });
+  }
+  if (konamiPadClose) {
+    konamiPadClose.addEventListener("click", () => {
+      C.playSfx("click");
+      setKonamiPadOpen(false);
+    });
+  }
+  document.querySelectorAll("#konami-pad .pad-key").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      C.playSfx("key");
+      const sym = btn.dataset.sym || "";
+      if (sym) {
+        padHistory.push(sym);
+        if (padHistory.length > 10) padHistory.shift();
+        updatePadReadout();
+      }
+      feedKonamiCode(btn.dataset.code);
+    });
+  });
 
   window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && konamiPad && !konamiPad.hidden) {
+      setKonamiPadOpen(false);
+      return;
+    }
     const t = e.target;
     if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) {
       return;
     }
-    if (e.code === konamiSeq[konamiIdx]) {
-      konamiIdx++;
-      if (konamiIdx === konamiSeq.length) {
-        konamiIdx = 0;
-        setKonamiFever(!isKonamiFever);
-      }
-    } else {
-      konamiIdx = e.code === konamiSeq[0] ? 1 : 0;
-    }
+    feedKonamiCode(e.code);
   });
 
   // 바닥(©) 5회 클릭 -> 딥 웹 게이트 진입

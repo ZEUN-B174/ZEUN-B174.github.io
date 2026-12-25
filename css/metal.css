@@ -28,8 +28,8 @@ body {
 }
 .gothic-banner h2 {
   font-family: "Cinzel", "Gowun Batang", Georgia, serif;
-  font-size: 22px;
-  letter-spacing: 0.14em;
+  font-size: clamp(16px, 5vw, 22px);
+  letter-spacing: 0.08em;
   color: #f3ece1;
   text-shadow: 0 0 12px rgba(185, 28, 28, 0.85);
   margin-bottom: 6px;
@@ -114,7 +114,7 @@ body {
   align-items: center;
   overflow: hidden;
 }
-#metal-canvas { width: 100%; max-width: 680px; height: 210px; display: block; }
+#metal-canvas { width: 100%; max-width: 680px; height: auto; aspect-ratio: 680 / 210; display: block; }
 .controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: "Gowun Batang", serif; font-size: 12px; }
 .metal-input {
   background: #050406;
@@ -140,4 +140,10 @@ body {
   min-height: 54px;
   display: grid;
   place-items: center;
+}
+
+@media (max-width: 640px) {
+  .gothic-banner { padding: 14px 12px; }
+  .metal-input { flex: 1 1 130px; width: auto; }
+  .controls-row { gap: 6px; }
 }

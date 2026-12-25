@@ -198,8 +198,8 @@
   }
 
   function resizeAquarium() {
-    const nextW = Math.max(300, Math.round(canvas.clientWidth || 740));
-    const nextH = Math.max(300, Math.round(canvas.clientHeight || 400));
+    const nextW = Math.max(240, Math.round(canvas.clientWidth || 740));
+    const nextH = Math.max(220, Math.round(canvas.clientHeight || 400));
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const bw = Math.round(nextW * dpr);
     const bh = Math.round(nextH * dpr);
