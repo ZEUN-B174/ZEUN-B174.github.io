@@ -11,7 +11,7 @@
   --win-panel: #ffffff;
   --text: #1e1b2e;
   --muted: #5b5575;
-  --accent: #6c5ce7;
+  --accent: #5b4bd5;
   --accent-2: #a29bfe;
   --border-light: #ffffff;
   --border-dark: #7a7299;
@@ -28,6 +28,7 @@
   --muted: #a69ec9;
   --accent: #9b8cff;
   --accent-2: #6c5ce7;
+  --accent-fill: #5c4bd6;
   --border-light: #474066;
   --border-dark: #110e1c;
   --border-deep: #07050c;
@@ -230,6 +231,20 @@ body {
   background: var(--accent);
   color: #fff;
   box-shadow: inset 2px 2px 0 #3c2f8f;
+}
+:root.dark-mode .btn-retro.primary,
+body.dark-mode .btn-retro.primary,
+:root.dark-mode .btn-retro.active,
+body.dark-mode .btn-retro.active,
+:root.dark-mode .folder-tree a:hover,
+body.dark-mode .folder-tree a:hover,
+:root.dark-mode .folder-tree a.current,
+body.dark-mode .folder-tree a.current,
+:root.dark-mode .chip.interactive.active,
+body.dark-mode .chip.interactive.active,
+:root.dark-mode .pixel-tag.interactive:hover,
+body.dark-mode .pixel-tag.interactive:hover {
+  background: var(--accent-fill, #5c4bd6);
 }
 .btn-retro:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -599,7 +614,7 @@ body.birthday-mode .bday-crown { display: block; }
   border-color: #c084fc;
   box-shadow: inset 2px 2px 0 rgba(255,255,255,0.12), 3px 3px 0 rgba(192, 132, 252, 0.28);
 }
-.game-card-juice .game-card-meta { color: #db2777; }
+.game-card-juice .game-card-meta { color: #b81d66; }
 :root.dark-mode .game-card-juice .game-card-meta, body.dark-mode .game-card-juice .game-card-meta { color: #f472b6; }
 
 .game-card-metal {
@@ -814,7 +829,7 @@ body.birthday-mode .bday-crown { display: block; }
 .nf-at { color: #e8e6f5; }
 .nf-host { color: #a855f7; }
 .nf-sep {
-  color: #4c3f82;
+  color: #7d71b8;
   font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
   font-size: 13px;
   margin-bottom: 4px;

@@ -47,10 +47,10 @@
 .code-block.palette-item:hover { filter: brightness(1.08); transform: translateX(3px); }
 
 /* 블록 카테고리 색 */
-.blk-event   { background: #f59e0b; border-radius: 14px 14px 4px 4px; }
-.blk-motion  { background: #3b82f6; }
+.blk-event   { background: #f59e0b; border-radius: 14px 14px 4px 4px; color: #1e1b2e; text-shadow: none; }
+.blk-motion  { background: #2563eb; }
 .blk-looks   { background: #9333ea; }
-.blk-sound   { background: #ec4899; }
+.blk-sound   { background: #be185d; }
 .blk-control { background: #eab308; color: #1e1b2e; text-shadow: none; }
 .blk-cursed  { background: #dc2626; }
 
