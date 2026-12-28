@@ -242,6 +242,31 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
 .onion-avail-btn:active {
   transform: translate(1px, 1px);
 }
+.onion-status-dot {
+  display: none;
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+}
+.onion-avail-btn.is-open .onion-status-dot {
+  display: inline-block;
+  background: var(--dw-neon);
+}
+.onion-avail-btn.is-closed {
+  background: #12101a;
+  border-color: #464059;
+  color: #8a829e;
+}
+.onion-avail-btn.is-closed .onion-status-dot {
+  display: inline-block;
+  background: #6b657d;
+}
+.onion-avail-btn.is-closed:hover {
+  background: #1b1826;
+  border-color: #6b657d;
+  color: #c9c3d9;
+  box-shadow: none;
+}
 .onion-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
 /* 딥 웹 버튼 */

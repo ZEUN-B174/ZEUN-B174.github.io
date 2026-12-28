@@ -211,6 +211,31 @@
     console.log("%c[SIGNAL] 상단 주소창의 .onion available 게이트는 진짜입니다.", "color:#a855f7; font-size:13px; font-weight:bold;");
     console.log("%c진짜 딥 웹이 궁금하다면 Tor Browser로 눌러보세요. (주인장 PC가 켜져 있다면요...)", "color:#938bb8; font-size:12px;");
 
+    // 실시간 셔터 영업 상태 확인 (Cloudflare Worker /status)
+    const gateBtn = document.getElementById("onion-gate-btn");
+    const statusLabel = document.getElementById("onion-status-label");
+    if (gateBtn && statusLabel && typeof fetch === "function") {
+      fetch("https://b174-gate.zeun-b174.workers.dev/status", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data || typeof data.open !== "boolean") return;
+          if (data.open) {
+            gateBtn.classList.add("is-open");
+            gateBtn.classList.remove("is-closed");
+            statusLabel.textContent = ".onion · OPEN";
+            gateBtn.title = "현재 영업 중! Tor Browser로 누르면 진짜 .onion 아카이브로 연결됩니다";
+          } else {
+            gateBtn.classList.add("is-closed");
+            gateBtn.classList.remove("is-open");
+            statusLabel.textContent = ".onion · CLOSED";
+            gateBtn.title = "현재 셔터가 내려가 있습니다 (주인장 PC 오프라인)";
+          }
+        })
+        .catch(() => {
+          // 오프라인/차단 시 기본 .onion available 표기 유지
+        });
+    }
+
     let saved = C.storageGet(C.STORAGE_DEEPWEB);
     if (!saved) {
       saved = "intruder";
