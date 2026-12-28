@@ -52,7 +52,12 @@ body {
 .address-input,
 .task-clock,
 .edo-streak-badge,
-.edo-manual-badge {
+.edo-manual-badge,
+.edo-diff-head,
+.edo-diff-badge,
+.edo-diff-sub,
+.edo-lab-oct-btn,
+.edo-lab-oct-range {
   font-family: var(--font-mono);
 }
 
@@ -256,6 +261,73 @@ body {
 .edo-view[hidden] { display: none !important; }
 .edo-view { display: flex; flex-direction: column; gap: 14px; }
 
+/* 난이도 선택 바 (출제 옥타브 범위) */
+.edo-diff-bar {
+  background: #f5f2e9;
+  border: 1px solid #9e9887;
+  box-shadow: inset 1px 1px 0 #ffffff;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.edo-diff-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.edo-diff-badge {
+  padding: 2px 8px;
+  font-size: 10.5px;
+  background: var(--crt-bg);
+  color: var(--crt-green-soft);
+  border: 1px solid var(--border-deep);
+}
+.edo-diff-group {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  background: #d8d2c2;
+  border: 1px solid var(--border-dark);
+  padding: 4px;
+}
+.edo-diff-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 7px 6px;
+  font-family: inherit;
+  background: transparent;
+  color: #3a4038;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.edo-diff-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.48); }
+.edo-diff-btn.is-active {
+  background: var(--border-deep);
+  color: var(--crt-green-soft);
+  border-color: var(--accent);
+}
+.edo-diff-btn.is-extreme.is-active {
+  background: #4a1604;
+  color: #fed7aa;
+  border-color: var(--orange);
+}
+.edo-diff-name { font-size: 12px; font-weight: 700; line-height: 1.2; }
+.edo-diff-sub { font-size: 10px; opacity: 0.85; line-height: 1.2; }
+@media (max-width: 640px) {
+  .edo-diff-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* 상단 퀴즈 대시보드 3열 */
 .edo-top-grid {
   display: grid;
@@ -451,8 +523,8 @@ body {
 }
 .edo-dual-piano {
   width: 100%;
-  max-width: 620px;
-  min-width: 500px;
+  max-width: 400px;
+  min-width: 320px;
   margin: 0 auto;
   background: var(--border-deep);
   border: 2px solid #1a1e19;
@@ -462,6 +534,9 @@ body {
   gap: 10px;
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
 }
+.edo-dual-piano.is-oct-1 { max-width: 444px; min-width: 340px; }
+.edo-dual-piano.is-oct-2 { max-width: 760px; min-width: 580px; }
+.edo-dual-piano.is-oct-3 { max-width: 1050px; min-width: 820px; }
 .edo-manual-row { display: flex; align-items: stretch; gap: 8px; }
 .edo-manual-badge {
   width: 42px;
@@ -547,14 +622,18 @@ body {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.1;
   white-space: nowrap;
 }
 .edo-pk-u-black .edo-pk-sym,
-.edo-pk-l-black .edo-pk-sym { font-size: 11px; }
-.edo-pk-sub { font-size: 9.5px; opacity: 0.82; margin-top: 2px; line-height: 1; }
+.edo-pk-l-black .edo-pk-sym { font-size: 10px; }
+.edo-pk-sub { font-size: 9px; opacity: 0.82; margin-top: 2px; line-height: 1; }
+.edo-dual-piano.is-oct-3 .edo-pk-sym { font-size: 11px; }
+.edo-dual-piano.is-oct-3 .edo-pk-u-black .edo-pk-sym,
+.edo-dual-piano.is-oct-3 .edo-pk-l-black .edo-pk-sym { font-size: 9.5px; }
+.edo-dual-piano.is-oct-3 .edo-pk-sub { font-size: 8.5px; }
 
 /* 정답 / 오답 하이라이트 (피아노 건반) */
 .edo-pk-l-white.is-correct, .edo-pk-u-white.is-correct {
@@ -649,6 +728,40 @@ body {
 .edo-lab-title { font-size: 17px; font-weight: 700; color: var(--text); }
 .edo-lab-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .edo-lab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.edo-lab-oct-group {
+  display: inline-flex;
+  gap: 3px;
+  background: #d8d2c2;
+  border: 1px solid var(--border-dark);
+  padding: 3px;
+}
+.edo-lab-oct-btn {
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  background: transparent;
+  color: #3a4038;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.edo-lab-oct-btn:hover:not(:disabled) { color: var(--text); background: rgba(255, 255, 255, 0.5); }
+.edo-lab-oct-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.edo-lab-oct-btn.is-active {
+  background: var(--border-deep);
+  color: var(--crt-green-soft);
+  border-color: var(--accent);
+}
+.edo-lab-oct-range {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 68px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+}
 .edo-lab-readout {
   font-size: 12px; background: var(--crt-bg); border: 2px solid var(--border-deep);
   padding: 6px 10px; color: #bbf7d0; box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.65);

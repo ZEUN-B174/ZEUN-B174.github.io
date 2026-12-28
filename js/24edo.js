@@ -11,10 +11,51 @@
   const GAME_TOTAL_ROUNDS = 10;
   const BLACK_WIDTH_RATIO = 0.54;
 
+  const MODE_LABELS = {
+    standard: "24음 건반",
+    fourChoice: "4지선다",
+    binary: "12음 vs 미분음"
+  };
+
   const MODE_DESC = {
-    standard: "무작위 24개 쿼터톤 중 정확한 음을 2단 24-EDO 피아노 건반에서 직접 클릭하세요.",
+    standard: "출제된 음의 음이름(옥타브 무관)을 2단 24-EDO 피아노 건반에서 클릭하세요.",
     fourChoice: "비슷한 50센트 격차를 지닌 4개 보기 중 올바른 음을 식별하세요.",
     binary: "방금 들린 음이 표준 12음(12-EDO)인지, 그 사이의 미분음(24-EDO Quarter-tone)인지 판별하세요."
+  };
+
+  const DIFFICULTIES = {
+    easy: {
+      label: "쉬움",
+      shortLabel: "1옥타브",
+      octaves: [4],
+      rangeText: "C4 ~ B+¼4",
+      count: 24,
+      desc: "기준 4옥타브(C4~B+¼4)에서만 출제됩니다."
+    },
+    normal: {
+      label: "보통",
+      shortLabel: "2옥타브",
+      octaves: [3, 4],
+      rangeText: "C3 ~ B+¼4",
+      count: 48,
+      desc: "3~4옥타브(C3~B+¼4) 범위에서 무작위로 출제됩니다."
+    },
+    hard: {
+      label: "어려움",
+      shortLabel: "3옥타브",
+      octaves: [3, 4, 5],
+      rangeText: "C3 ~ B+¼5",
+      count: 72,
+      desc: "3~5옥타브(C3~B+¼5) 넓은 음역에서 출제됩니다."
+    },
+    extreme: {
+      label: "극한",
+      shortLabel: "5옥타브",
+      octaves: [2, 3, 4, 5, 6],
+      rangeText: "C2 ~ B+¼6",
+      count: 120,
+      desc: "극저음 C2부터 초고음 B+¼6까지 5옥타브 전 범위에서 출제됩니다."
+    }
   };
 
   // Vector Stein-Zimmermann accidentals (1-bar half-sharp, 2-bar sharp, 3-bar three-quarter-sharp)
@@ -25,17 +66,31 @@
   };
 
   function renderNoteHtml(note, withOctave = false) {
-    return `${note.letter}${ACC_SVGS[note.acc] || ""}${withOctave ? "4" : ""}`;
+    const oct = note.octave != null ? note.octave : 4;
+    return `${note.letter}${ACC_SVGS[note.acc] || ""}${withOctave ? oct : ""}`;
   }
 
   const GRAND_BASE_URL = "https://tonejs.github.io/audio/salamander/";
-  const GRAND_ANCHORS = [
-    { index: 0,  file: "C4.mp3",  freq: 440 * Math.pow(2, -18 / 24) },
-    { index: 6,  file: "Ds4.mp3", freq: 440 * Math.pow(2, -12 / 24) },
-    { index: 12, file: "Fs4.mp3", freq: 440 * Math.pow(2, -6 / 24)  },
-    { index: 18, file: "A4.mp3",  freq: 440                         },
-    { index: 24, file: "C5.mp3",  freq: 440 * Math.pow(2, 6 / 24)   }
-  ];
+  const GRAND_ANCHORS = [];
+  for (let oct = 2; oct <= 6; oct++) {
+    [
+      { pc: 0,  note: "C"  },
+      { pc: 6,  note: "Ds" },
+      { pc: 12, note: "Fs" },
+      { pc: 18, note: "A"  }
+    ].forEach(({ pc, note }) => {
+      GRAND_ANCHORS.push({
+        octave: oct,
+        file: `${note}${oct}.mp3`,
+        freq: 440 * Math.pow(2, (pc - 18) / 24 + (oct - 4))
+      });
+    });
+  }
+  GRAND_ANCHORS.push({
+    octave: 7,
+    file: "C7.mp3",
+    freq: 440 * Math.pow(2, (0 - 18) / 24 + (7 - 4))
+  });
 
   const PIANO_MANUALS = [
     {
@@ -85,7 +140,21 @@
     { index: 22, letter: "B", acc: "",       name: "B4",   symbol: "B",   display: "B",            kr: "시",           cents: 1100, isMicro: false },
     { index: 23, letter: "B", acc: "half",   name: "B+¼4", symbol: "B+¼", display: "반쪽 ♯ (+¼음)", kr: "시 +¼ (중립)", cents: 1150, isMicro: true  }
   ];
-  NOTES_24EDO.forEach((n) => { n.freq = 440 * Math.pow(2, (n.index - 18) / 24); });
+  NOTES_24EDO.forEach((n) => {
+    n.octave = 4;
+    n.freq = 440 * Math.pow(2, (n.index - 18) / 24);
+  });
+
+  function createNoteInstance(pcIndex, octave = 4) {
+    const base = NOTES_24EDO[pcIndex];
+    const freq = 440 * Math.pow(2, (base.index - 18) / 24 + (octave - 4));
+    return {
+      ...base,
+      octave,
+      name: `${base.symbol}${octave}`,
+      freq
+    };
+  }
 
   // 2. DOM References
   const $ = (id) => document.getElementById(id);
@@ -102,6 +171,10 @@
   const elLabView = $("labView");
   const elGuideView = $("guideView");
 
+  const diffButtons = Array.from(document.querySelectorAll("[data-difficulty]"));
+  const elDiffRangeBadge = $("diffRangeBadge");
+  const elPadRangeTag = $("padRangeTag");
+
   const elModeStd = $("modeStandardBtn");
   const elModeFour = $("modeFourChoiceBtn");
   const elModeBin = $("modeBinaryBtn");
@@ -113,6 +186,7 @@
   const elProgressBar = $("quizProgressBar");
 
   const elSideBest = $("side-best-score");
+  const elSideDiff = $("side-difficulty");
   const elSideScore = $("side-score");
   const elSideMaxStreak = $("side-max-streak");
 
@@ -136,8 +210,13 @@
   const elBinStdBtn = $("binStdBtn");
   const elBinMicroBtn = $("binMicroBtn");
 
+  const elLabOctDown = $("labOctDownBtn");
+  const elLabOctUp = $("labOctUpBtn");
+  const elLabOctRange = $("labOctRangeLabel");
+  const elLabKeyCount = $("labKeyCountBadge");
   const elLabSelectedName = $("labSelectedNoteName");
   const elAbDemoBtn = $("abDemoBtn");
+  const elAbDemoLabel = $("abDemoLabel");
   const elKeyboardCont = $("keyboardContainer");
 
   const elInspectName = $("inspectNoteName");
@@ -150,6 +229,7 @@
 
   const elResultModal = $("resultModal");
   const elCloseModalBtn = $("closeResultModalBtn");
+  const elResultEyebrow = $("resultModalEyebrow");
   const elRankTitle = $("resultRankTitle");
   const elRankDesc = $("resultRankDesc");
   const elFinalScore = $("finalScoreVal");
@@ -172,10 +252,17 @@
   const grandRawBuffers = new Map();
   const grandAudioBuffers = new Map();
   const grandDecoding = new Set();
-  let grandPreloadStarted = false;
+  const grandFetching = new Set();
 
   let activeTab = "test";
   let currentMode = "standard";
+  let currentDifficulty = "easy";
+  let labVisibleOctaves = 1;
+  let labStartOctave = 4;
+  let labUserShifted = false;
+  let labSelectedPc = 0;
+  let labSelectedOctave = 4;
+  let prevTargetKey = null;
   let currentRound = 1;
   let totalScore = 0;
   let currentStreak = 0;
@@ -185,7 +272,7 @@
   let isQuestionAnswered = false;
   let roundHistory = [];
   let bestScores = loadBestScores();
-  const keyButtons = [];
+  const labKeyMap = new Map();
 
   function clearSeqTimers() {
     seqTimers.forEach((id) => clearTimeout(id));
@@ -204,19 +291,23 @@
   function loadBestScores() {
     try {
       const parsed = JSON.parse(C.storageGet(STORAGE_BEST, "{}") || "{}");
-      return {
-        standard: Number(parsed.standard) || 0,
-        fourChoice: Number(parsed.fourChoice) || 0,
-        binary: Number(parsed.binary) || 0
-      };
+      return parsed && typeof parsed === "object" ? parsed : {};
     } catch {
-      return { standard: 0, fourChoice: 0, binary: 0 };
+      return {};
     }
   }
 
-  function saveBestScore(mode, score) {
-    if (score > (bestScores[mode] || 0)) {
-      bestScores[mode] = score;
+  function getBestScore(mode, diff) {
+    const key = `${mode}_${diff}`;
+    if (bestScores[key] != null) return Number(bestScores[key]) || 0;
+    if (diff === "easy" && bestScores[mode] != null) return Number(bestScores[mode]) || 0;
+    return 0;
+  }
+
+  function saveBestScore(mode, diff, score) {
+    const key = `${mode}_${diff}`;
+    if (score > getBestScore(mode, diff)) {
+      bestScores[key] = score;
       C.storageSet(STORAGE_BEST, JSON.stringify(bestScores));
       updateSidebarStats();
       return true;
@@ -225,7 +316,9 @@
   }
 
   function updateSidebarStats() {
-    elSideBest.textContent = `${bestScores[currentMode] || 0} pts`;
+    const diff = DIFFICULTIES[currentDifficulty] || DIFFICULTIES.easy;
+    elSideBest.textContent = `${getBestScore(currentMode, currentDifficulty)} pts`;
+    if (elSideDiff) elSideDiff.textContent = `${diff.label} (${diff.shortLabel})`;
     elSideScore.textContent = `${totalScore} pts`;
     elSideMaxStreak.textContent = `${maxStreak} 연속`;
   }
@@ -242,10 +335,15 @@
     });
   }
 
-  function preloadGrandRaw() {
-    if (grandPreloadStarted || typeof fetch !== "function") return;
-    grandPreloadStarted = true;
+  function preloadGrandOctaves(octaves) {
+    if (typeof fetch !== "function" || !Array.isArray(octaves) || !octaves.length) return;
+    const octSet = new Set(octaves);
+    const maxOct = Math.max(...octaves);
+    const topCFile = `C${maxOct + 1}.mp3`;
     GRAND_ANCHORS.forEach((a) => {
+      if (!octSet.has(a.octave) && a.file !== topCFile) return;
+      if (grandRawBuffers.has(a.file) || grandFetching.has(a.file)) return;
+      grandFetching.add(a.file);
       fetch(GRAND_BASE_URL + a.file)
         .then((res) => (res.ok ? res.arrayBuffer() : null))
         .then((buf) => {
@@ -253,7 +351,8 @@
           grandRawBuffers.set(a.file, buf);
           decodeGrandBuffers();
         })
-        .catch(() => {});
+        .catch(() => {})
+        .finally(() => { grandFetching.delete(a.file); });
     });
   }
 
@@ -387,7 +486,7 @@
 
     const filter = ctx.createBiquadFilter();
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(freq * 3.5, now);
+    filter.frequency.setValueAtTime(Math.min(12000, freq * 3.5), now);
     filter.connect(out);
 
     [["sawtooth", 1], ["triangle", 1.002]].forEach(([type, mult]) => {
@@ -411,7 +510,7 @@
         best = a;
       }
     });
-    if (!best) {
+    if (!best || bestDist > 0.5) {
       synthPiano(ctx, out, now, freq, duration);
       return;
     }
@@ -554,30 +653,43 @@
   }
 
   // 5. Shared Dual-Manual Piano Renderer
-  function renderDualManualPiano(container, { onSelect, storeButtons = null }) {
-    if (storeButtons) storeButtons.length = 0;
+  function renderDualManualPiano(container, {
+    onSelect,
+    keyMap = null,
+    startOctave = 4,
+    octaves = 1,
+    includeHighC = false,
+    showOctaveMeta = true,
+    showOctaveOnC = false
+  }) {
+    if (keyMap) keyMap.clear();
     container.innerHTML = "";
 
     const board = document.createElement("div");
-    board.className = "edo-dual-piano";
-    const u = 100 / 7;
-    const bw = (BLACK_WIDTH_RATIO * 100) / 7;
+    board.className = includeHighC ? `edo-dual-piano is-oct-${octaves}` : "edo-dual-piano";
+    const totalWhites = octaves * 7 + (includeHighC ? 1 : 0);
+    const u = 100 / totalWhites;
+    const bw = (BLACK_WIDTH_RATIO * 100) / totalWhites;
 
-    const createKey = (noteIdx, cls, leftPct, widthPct, showCents) => {
-      const n = NOTES_24EDO[noteIdx];
+    const createKey = (noteIdx, octave, cls, leftPct, widthPct, showCents) => {
+      const n = createNoteInstance(noteIdx, octave);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.dataset.noteIndex = String(n.index);
+      btn.dataset.noteOctave = String(n.octave);
       btn.className = `edo-pk ${cls}`;
       btn.style.left = `${leftPct}%`;
       btn.style.width = `${widthPct}%`;
-      const noteHtml = renderNoteHtml(n);
-      btn.title = `${n.symbol}4 (${n.kr}, ${n.cents}¢, ${n.freq.toFixed(1)} Hz)`;
+      const showOct = showOctaveOnC && (n.index === 0 || n.index === 1);
+      const noteHtml = renderNoteHtml(n, showOct);
+      btn.title = showOctaveMeta
+        ? `${n.symbol}${n.octave} (${n.kr}, ${n.cents}¢, ${n.freq.toFixed(1)} Hz)`
+        : `${n.symbol} (${n.kr}, ${n.cents}¢)`;
       btn.innerHTML = showCents
         ? `<span class="edo-pk-sym">${noteHtml}</span><span class="edo-pk-sub">${n.cents}¢</span>`
         : `<span class="edo-pk-sym">${noteHtml}</span>`;
       btn.addEventListener("click", () => onSelect(n, btn));
-      if (storeButtons) storeButtons[n.index] = btn;
+      if (keyMap) keyMap.set(`${n.octave}_${n.index}`, btn);
       return btn;
     };
 
@@ -592,8 +704,19 @@
 
       const keys = document.createElement("div");
       keys.className = `edo-manual-keys ${m.isUpper ? "is-upper" : "is-lower"}`;
-      m.whites.forEach((idx, i) => keys.appendChild(createKey(idx, m.whiteCls, i * u, u, true)));
-      m.blacks.forEach(([idx, pos]) => keys.appendChild(createKey(idx, m.blackCls, pos * u - bw / 2, bw, false)));
+      for (let o = 0; o < octaves; o++) {
+        const oct = startOctave + o;
+        m.whites.forEach((idx, i) => {
+          keys.appendChild(createKey(idx, oct, m.whiteCls, (o * 7 + i) * u, u, true));
+        });
+        m.blacks.forEach(([idx, pos]) => {
+          keys.appendChild(createKey(idx, oct, m.blackCls, (o * 7 + pos) * u - bw / 2, bw, false));
+        });
+      }
+      if (includeHighC) {
+        const topOct = startOctave + octaves;
+        keys.appendChild(createKey(m.whites[0], topOct, m.whiteCls, octaves * 7 * u, u, true));
+      }
 
       row.appendChild(keys);
       board.appendChild(row);
@@ -618,6 +741,23 @@
     });
 
     if (tab === "test") requestAnimationFrame(resizeScopeCanvas);
+    if (tab === "lab") requestAnimationFrame(() => renderLabKeyboard(false));
+  }
+
+  function setDifficulty(diffId, restart = true) {
+    const diff = DIFFICULTIES[diffId];
+    if (!diff) return;
+    currentDifficulty = diffId;
+    diffButtons.forEach((btn) => {
+      const active = btn.dataset.difficulty === diffId;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    if (elDiffRangeBadge) elDiffRangeBadge.textContent = `${diff.rangeText} · ${diff.count}음`;
+    if (elPadRangeTag) elPadRangeTag.textContent = `출제: ${diff.rangeText} (${diff.shortLabel})`;
+    preloadGrandOctaves(diff.octaves);
+    updateSidebarStats();
+    if (restart) newTestRound(true);
   }
 
   function setGameMode(mode) {
@@ -637,6 +777,7 @@
     totalScore = 0;
     currentStreak = 0;
     maxStreak = 0;
+    prevTargetKey = null;
     roundHistory = [];
     updateScoreboard();
     startQuestion(autoPlay);
@@ -649,7 +790,15 @@
     elFeedback.hidden = true;
     elFeedback.classList.remove("is-exact", "is-close", "is-miss");
 
-    targetNote = NOTES_24EDO[Math.floor(Math.random() * NOTES_24EDO.length)];
+    const diff = DIFFICULTIES[currentDifficulty] || DIFFICULTIES.easy;
+    let pc = Math.floor(Math.random() * NOTES_24EDO.length);
+    let oct = diff.octaves[Math.floor(Math.random() * diff.octaves.length)];
+    if (`${pc}_${oct}` === prevTargetKey) {
+      pc = Math.floor(Math.random() * NOTES_24EDO.length);
+      oct = diff.octaves[Math.floor(Math.random() * diff.octaves.length)];
+    }
+    prevTargetKey = `${pc}_${oct}`;
+    targetNote = createNoteInstance(pc, oct);
     updateInputContainers();
     updateScoreboard();
 
@@ -676,7 +825,14 @@
     if (currentMode !== "fourChoice") elFourCont.innerHTML = "";
 
     if (currentMode === "standard") {
-      renderDualManualPiano(elFull24Cont, { onSelect: (n) => handleAnswerSelect(n) });
+      renderDualManualPiano(elFull24Cont, {
+        onSelect: (n) => handleAnswerSelect(n),
+        startOctave: 4,
+        octaves: 1,
+        includeHighC: false,
+        showOctaveMeta: currentDifficulty === "easy",
+        showOctaveOnC: false
+      });
     } else if (currentMode === "fourChoice") {
       renderFourChoices();
     } else {
@@ -690,12 +846,18 @@
   function renderFourChoices() {
     elFourCont.innerHTML = "";
     const choices = [targetNote];
+    const usedPc = new Set([targetNote.index]);
     const offsets = [-2, -1, 1, 2, -3, 3].sort(() => Math.random() - 0.5);
 
     for (const offset of offsets) {
       if (choices.length >= 4) break;
-      const note = NOTES_24EDO[(targetNote.index + offset + 24) % 24];
-      if (!choices.includes(note)) choices.push(note);
+      const abs = targetNote.octave * 24 + targetNote.index + offset;
+      const oct = Math.floor(abs / 24);
+      const pc = ((abs % 24) + 24) % 24;
+      if (!usedPc.has(pc)) {
+        usedPc.add(pc);
+        choices.push(createNoteInstance(pc, oct));
+      }
     }
     choices.sort(() => Math.random() - 0.5);
 
@@ -707,7 +869,7 @@
       btn.innerHTML = `
         <div>
           <div class="edo-four-title">
-            <span class="edo-four-sym edo-symbol">${renderNoteHtml(n)}</span>
+            <span class="edo-four-sym edo-symbol">${renderNoteHtml(n, false)}</span>
             <span style="font-size:12px; color:var(--muted);">(${n.kr})</span>
           </div>
           <div class="edo-four-sub">${n.isMicro ? "미분음 쿼터톤 (+50¢ 계열)" : "표준 12-EDO 반음 계열"}</div>
@@ -725,7 +887,14 @@
   function handleAnswerSelect(selectedNote) {
     if (isQuestionAnswered || !targetNote) return;
     isQuestionAnswered = true;
-    lastUserChoice = selectedNote;
+
+    let signedSteps = selectedNote.index - targetNote.index;
+    if (signedSteps > 12) signedSteps -= 24;
+    if (signedSteps < -12) signedSteps += 24;
+    const compareAbs = targetNote.octave * 24 + targetNote.index + signedSteps;
+    const compareOct = Math.floor(compareAbs / 24);
+    const comparePc = ((compareAbs % 24) + 24) % 24;
+    lastUserChoice = createNoteInstance(comparePc, compareOct);
 
     const diffSteps = Math.abs(selectedNote.index - targetNote.index);
     const centError = Math.min(diffSteps, 24 - diffSteps) * 50;
@@ -796,7 +965,7 @@
     if (isBinary) {
       elCompareBtn.hidden = true;
       const typeLabel = target.isMicro ? "24-EDO 쿼터톤 미분음" : "12-EDO 표준 음";
-      const targetHtml = renderNoteHtml(target);
+      const targetHtml = renderNoteHtml(target, true);
       if (binaryCorrect) {
         elFeedback.classList.add("is-exact");
         elFeedbackIcon.textContent = "✓";
@@ -812,8 +981,8 @@
       }
     } else {
       elCompareBtn.hidden = false;
-      const targetHtml = renderNoteHtml(target);
-      const chosenHtml = renderNoteHtml(chosen);
+      const targetHtml = renderNoteHtml(target, true);
+      const chosenHtml = renderNoteHtml(chosen, false);
       if (centError === 0) {
         elFeedback.classList.add("is-exact");
         elFeedbackIcon.textContent = "✓";
@@ -841,7 +1010,7 @@
   function playComparisonAudio() {
     if (!lastUserChoice || !targetNote) return;
     clearSeqTimers();
-    C.showToast("비교 청음", `1st: 내 선택(${lastUserChoice.symbol}) → 2nd: 정답(${targetNote.symbol})`);
+    C.showToast("비교 청음", `1st: 내 선택(${lastUserChoice.name}) → 2nd: 정답(${targetNote.name})`);
     playTone(lastUserChoice.freq, 0.8);
     scheduleSeq(() => { if (targetNote) playTone(targetNote.freq, 0.9); }, 1050);
   }
@@ -868,6 +1037,11 @@
       : 0;
     const accuracy = Math.round((zeroErr / GAME_TOTAL_ROUNDS) * 100);
 
+    const diff = DIFFICULTIES[currentDifficulty] || DIFFICULTIES.easy;
+    if (elResultEyebrow) {
+      elResultEyebrow.textContent = `24-EDO REPORT · ${diff.label} (${diff.shortLabel})`;
+    }
+
     elStatZero.textContent = `${zeroErr}회`;
     elStat50.textContent = `${fiftyErr}회`;
     elStat100.textContent = `${largeErr}회`;
@@ -889,8 +1063,8 @@
       elRankDesc.textContent = "미분음의 세계는 낯설고 신기하죠! 24-EDO 건반 탭에서 건반을 눌러보며 귀를 단련해 보세요.";
     }
 
-    if (saveBestScore(currentMode, totalScore)) {
-      C.showToast("신기록 달성!", `현재 모드 최고점을 ${totalScore}점으로 경신했습니다.`);
+    if (saveBestScore(currentMode, currentDifficulty, totalScore)) {
+      C.showToast("신기록 달성!", `현재 난이도·모드 최고점을 ${totalScore}점으로 경신했습니다.`);
     }
     elResultModal.hidden = false;
   }
@@ -911,7 +1085,8 @@
   }
 
   function shareTestResult() {
-    const text = `[24-EDO 테스트 결과]\n점수: ${totalScore}점 | 정답률: ${elFinalAcc.textContent} | 평균오차: ${elFinalErr.textContent}\n칭호: ${elRankTitle.textContent}\n#24EDO #절대음감 #미분음테스트`;
+    const diff = DIFFICULTIES[currentDifficulty] || DIFFICULTIES.easy;
+    const text = `[24-EDO 테스트 결과]\n난이도: ${diff.label} (${diff.shortLabel} · ${diff.rangeText}) | 모드: ${MODE_LABELS[currentMode]}\n점수: ${totalScore}점 | 정답률: ${elFinalAcc.textContent} | 평균오차: ${elFinalErr.textContent}\n칭호: ${elRankTitle.textContent}\n#24EDO #절대음감 #미분음테스트`;
     const done = () => C.showToast("복사 완료", "결과가 클립보드에 복사되었습니다!");
     const fail = () => C.showToast("복사 실패", "클립보드 접근에 실패했습니다.");
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -921,20 +1096,23 @@
     }
   }
 
-  // 7. Interactive Lab Controller
-  function flashKey(idx, ms = 220) {
-    const btn = keyButtons[idx];
+  // 7. Interactive Lab Controller (Responsive 1–3 Octaves + High C)
+  function flashKey(octave, pcIndex, ms = 220) {
+    const btn = labKeyMap.get(`${octave}_${pcIndex}`);
     if (!btn) return;
     btn.classList.add("key-active");
     scheduleSeq(() => btn.classList.remove("key-active"), ms);
   }
 
   function inspectLabNote(n) {
-    elLabSelectedName.innerHTML = `${renderNoteHtml(n)} (${n.freq.toFixed(2)} Hz)`;
-    elInspectName.innerHTML = renderNoteHtml(n);
+    labSelectedPc = n.index;
+    labSelectedOctave = n.octave;
+    const octSuffix = n.octave === 4 ? "" : ` + (${n.octave} - 4)`;
+    elLabSelectedName.innerHTML = `${renderNoteHtml(n, true)} (${n.freq.toFixed(2)} Hz)`;
+    elInspectName.innerHTML = renderNoteHtml(n, true);
     elInspectAlt.textContent = `${n.display} · ${n.kr}`;
     elInspectFreq.textContent = `${n.freq.toFixed(2)} Hz`;
-    elInspectFormula.textContent = `440 × 2^((${n.index} - 18) / 24)`;
+    elInspectFormula.textContent = `440 × 2^((${n.index} - 18) / 24${octSuffix})`;
     elInspectCents.textContent = `${n.cents} ¢`;
 
     elInspectType.textContent = n.isMicro ? "24-EDO 쿼터톤 미분음" : "12-EDO 표준 음";
@@ -945,17 +1123,84 @@
       : "기존 피아노 건반 및 조율과 일치";
   }
 
+  function computeLabVisibleOctaves() {
+    const scrollEl = elKeyboardCont && elKeyboardCont.parentElement;
+    const mainEl = document.querySelector(".explorer-right");
+    const availW = (scrollEl && scrollEl.clientWidth)
+      || (mainEl ? mainEl.clientWidth - 32 : 0)
+      || window.innerWidth;
+    if (availW >= 900) return 3;
+    if (availW >= 620) return 2;
+    return 1;
+  }
+
+  function renderLabKeyboard(force = false) {
+    const nextOctaves = computeLabVisibleOctaves();
+    if (!labUserShifted) {
+      labStartOctave = nextOctaves === 1 ? 4 : 3;
+    }
+    labStartOctave = Math.max(2, Math.min(7 - nextOctaves, labStartOctave));
+
+    if (!force && nextOctaves === labVisibleOctaves && elKeyboardCont.childElementCount > 0) return;
+    labVisibleOctaves = nextOctaves;
+
+    const endOct = labStartOctave + labVisibleOctaves;
+    const visOcts = [];
+    for (let o = labStartOctave; o < endOct; o++) visOcts.push(o);
+    preloadGrandOctaves(visOcts);
+
+    renderDualManualPiano(elKeyboardCont, {
+      keyMap: labKeyMap,
+      startOctave: labStartOctave,
+      octaves: labVisibleOctaves,
+      includeHighC: true,
+      showOctaveMeta: true,
+      showOctaveOnC: true,
+      onSelect: (n) => {
+        flashKey(n.octave, n.index, 220);
+        playTone(n.freq, 0.9);
+        inspectLabNote(n);
+      }
+    });
+
+    if (elLabOctRange) elLabOctRange.textContent = `C${labStartOctave} ~ C${endOct}`;
+    if (elLabOctDown) elLabOctDown.disabled = labStartOctave <= 2;
+    if (elLabOctUp) elLabOctUp.disabled = labStartOctave >= 7 - labVisibleOctaves;
+    if (elLabKeyCount) {
+      elLabKeyCount.textContent = `${labVisibleOctaves * 24 + 2} KEYS · ${labVisibleOctaves} OCT + C`;
+    }
+
+    const demoOct = (4 >= labStartOctave && 4 < endOct) ? 4 : labStartOctave;
+    if (elAbDemoLabel) {
+      elAbDemoLabel.innerHTML = `A/B 데모 (C${demoOct} vs C${ACC_SVGS.half}${demoOct})`;
+    }
+    if (labSelectedOctave < labStartOctave || labSelectedOctave > endOct) {
+      labSelectedOctave = demoOct;
+    }
+    inspectLabNote(createNoteInstance(labSelectedPc, labSelectedOctave));
+  }
+
+  function shiftLabOctave(delta) {
+    const maxStart = 7 - labVisibleOctaves;
+    const next = Math.max(2, Math.min(maxStart, labStartOctave + delta));
+    if (next === labStartOctave) return;
+    labUserShifted = true;
+    labStartOctave = next;
+    renderLabKeyboard(true);
+  }
+
   function playABComparisonDemo() {
     clearSeqTimers();
-    const c4 = NOTES_24EDO[0];
-    const cUp = NOTES_24EDO[1];
-    C.showToast("A/B 청음 데모", "C4(표준 0¢) → C+¼(쿼터톤 +50¢) 비교 중");
-    inspectLabNote(c4);
-    flashKey(c4.index, 750);
-    playTone(c4.freq, 0.8);
+    const demoOct = (4 >= labStartOctave && 4 < labStartOctave + labVisibleOctaves) ? 4 : labStartOctave;
+    const cBase = createNoteInstance(0, demoOct);
+    const cUp = createNoteInstance(1, demoOct);
+    C.showToast("A/B 청음 데모", `C${demoOct}(표준 0¢) → C+¼${demoOct}(쿼터톤 +50¢) 비교 중`);
+    inspectLabNote(cBase);
+    flashKey(cBase.octave, cBase.index, 750);
+    playTone(cBase.freq, 0.8);
     scheduleSeq(() => {
       inspectLabNote(cUp);
-      flashKey(cUp.index, 900);
+      flashKey(cUp.octave, cUp.index, 900);
       playTone(cUp.freq, 1.0);
     }, 1000);
   }
@@ -964,6 +1209,11 @@
   [elTabTest, elTabLab, elTabGuide].forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
+  diffButtons.forEach((btn) => {
+    btn.addEventListener("click", () => setDifficulty(btn.dataset.difficulty, true));
+  });
+  if (elLabOctDown) elLabOctDown.addEventListener("click", () => shiftLabOctave(-1));
+  if (elLabOctUp) elLabOctUp.addEventListener("click", () => shiftLabOctave(1));
   [elModeStd, elModeFour, elModeBin].forEach((btn) => {
     btn.addEventListener("click", () => setGameMode(btn.dataset.mode));
   });
@@ -985,7 +1235,16 @@
   elCloseModalBtn.addEventListener("click", closeResultModal);
   elResultModal.addEventListener("click", (e) => { if (e.target === elResultModal) closeResultModal(); });
 
-  window.addEventListener("resize", () => { if (activeTab === "test") resizeScopeCanvas(); });
+  window.addEventListener("resize", () => {
+    if (activeTab === "test") resizeScopeCanvas();
+    if (activeTab === "lab") renderLabKeyboard(false);
+  });
+  if (typeof ResizeObserver === "function" && elKeyboardCont && elKeyboardCont.parentElement) {
+    const labResizeObserver = new ResizeObserver(() => {
+      if (activeTab === "lab") renderLabKeyboard(false);
+    });
+    labResizeObserver.observe(elKeyboardCont.parentElement);
+  }
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !elResultModal.hidden) { closeResultModal(); return; }
     if (e.target && e.target.matches && e.target.matches("input, select, textarea")) return;
@@ -994,16 +1253,8 @@
     else if (e.key === "Enter" && isQuestionAnswered) { e.preventDefault(); advanceToNextQuestion(); }
   });
 
-  preloadGrandRaw();
-  renderDualManualPiano(elKeyboardCont, {
-    storeButtons: keyButtons,
-    onSelect: (n) => {
-      flashKey(n.index, 220);
-      playTone(n.freq, 0.9);
-      inspectLabNote(n);
-    }
-  });
-  inspectLabNote(NOTES_24EDO[0]);
+  setDifficulty("easy", false);
+  renderLabKeyboard(true);
   newTestRound(false);
   resizeScopeCanvas();
 })();

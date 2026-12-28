@@ -85,6 +85,7 @@
           </p>
           <div style="width:100%; display:flex; flex-direction:column; gap:6px; font-size:12px; text-align:left;">
             <div class="info-box"><span>현재 모드 최고점</span><strong id="side-best-score" class="amber">0 pts</strong></div>
+            <div class="info-box"><span>현재 난이도</span><strong id="side-difficulty">쉬움 (1옥타브)</strong></div>
             <div class="info-box"><span>현재 점수</span><strong id="side-score" class="cyan">0 pts</strong></div>
             <div class="info-box"><span>최대 연속 정답</span><strong id="side-max-streak">0 연속</strong></div>
           </div>
@@ -107,17 +108,42 @@
               <span>10 ROUNDS</span>
             </div>
 
+            <div class="edo-diff-bar">
+              <div class="edo-diff-head">
+                <span>난이도 선택 (출제 옥타브 범위 · 음이름 판정)</span>
+                <span id="diffRangeBadge" class="edo-diff-badge">C4 ~ B+¼4 · 24음</span>
+              </div>
+              <div class="edo-diff-group" role="group" aria-label="난이도 선택">
+                <button type="button" id="diffEasyBtn" class="edo-diff-btn is-active" data-difficulty="easy" aria-pressed="true">
+                  <span class="edo-diff-name">쉬움</span>
+                  <span class="edo-diff-sub">1옥타브 · C4</span>
+                </button>
+                <button type="button" id="diffNormalBtn" class="edo-diff-btn" data-difficulty="normal" aria-pressed="false">
+                  <span class="edo-diff-name">보통</span>
+                  <span class="edo-diff-sub">2옥타브 · C3~B4</span>
+                </button>
+                <button type="button" id="diffHardBtn" class="edo-diff-btn" data-difficulty="hard" aria-pressed="false">
+                  <span class="edo-diff-name">어려움</span>
+                  <span class="edo-diff-sub">3옥타브 · C3~B5</span>
+                </button>
+                <button type="button" id="diffExtremeBtn" class="edo-diff-btn is-extreme" data-difficulty="extreme" aria-pressed="false">
+                  <span class="edo-diff-name">극한</span>
+                  <span class="edo-diff-sub">5옥타브 · C2~B6</span>
+                </button>
+              </div>
+            </div>
+
             <div class="edo-top-grid">
               <div class="edo-card">
                 <div>
                   <div class="edo-card-head"><span>테스트 모드 선택</span></div>
                   <div class="edo-mode-group" style="margin-top:8px;">
-                    <button type="button" id="modeStandardBtn" class="edo-mode-btn is-active" data-mode="standard" aria-pressed="true">24음 전체<br />(Hard)</button>
-                    <button type="button" id="modeFourChoiceBtn" class="edo-mode-btn" data-mode="fourChoice" aria-pressed="false">4지선다<br />(Normal)</button>
+                    <button type="button" id="modeStandardBtn" class="edo-mode-btn is-active" data-mode="standard" aria-pressed="true">24음 건반<br />(직접 입력)</button>
+                    <button type="button" id="modeFourChoiceBtn" class="edo-mode-btn" data-mode="fourChoice" aria-pressed="false">4지선다<br />(객관식)</button>
                     <button type="button" id="modeBinaryBtn" class="edo-mode-btn" data-mode="binary" aria-pressed="false">12음 vs<br />미분음</button>
                   </div>
                 </div>
-                <p id="modeDesc" class="edo-mode-desc">무작위 24개 쿼터톤 중 정확한 음을 2단 24-EDO 피아노 건반에서 직접 클릭하세요.</p>
+                <p id="modeDesc" class="edo-mode-desc">출제된 음의 음이름(옥타브 무관)을 2단 24-EDO 피아노 건반에서 클릭하세요.</p>
               </div>
 
               <div class="edo-card">
@@ -174,8 +200,8 @@
 
           <section class="win-inset">
             <div class="pane-section-title">
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> <span class="edo-symbol">PITCH_PAD // C4 ~ B<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>4</span></span>
-              <span>기준 A4 = 440.00 Hz</span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> <span class="edo-symbol">PITCH_PAD // C ~ B<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg> (음이름 선택)</span></span>
+              <span id="padRangeTag">출제: C4 ~ B+¼4 (A4=440Hz)</span>
             </div>
             <div class="edo-pad-legend">
               <span><span class="edo-dot-std"></span>아래단(아이보리/차콜): 기존 12-EDO 표준 음 (0 / 100¢)</span>
@@ -208,7 +234,7 @@
           <section class="win-inset">
             <div class="pane-section-title">
               <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> INTERACTIVE_KEYBOARD // 24-EDO A/B LAB</span>
-              <span>24 KEYS</span>
+              <span id="labKeyCountBadge">24 KEYS</span>
             </div>
 
             <div class="edo-lab-header">
@@ -217,18 +243,23 @@
                 <p class="edo-lab-sub">각 건반을 눌러보고 표준 12음과 50센트 차이나는 미분음의 사운드를 직접 비교해 보세요.</p>
               </div>
               <div class="edo-lab-controls">
+                <div class="edo-lab-oct-group" role="group" aria-label="건반 옥타브 이동">
+                  <button type="button" id="labOctDownBtn" class="edo-lab-oct-btn" title="1옥타브 낮추기" aria-label="1옥타브 낮추기">◀</button>
+                  <span id="labOctRangeLabel" class="edo-lab-oct-range">C3 ~ C6</span>
+                  <button type="button" id="labOctUpBtn" class="edo-lab-oct-btn" title="1옥타브 높이기" aria-label="1옥타브 높이기">▶</button>
+                </div>
                 <div class="edo-lab-readout">
                   현재 음: <strong id="labSelectedNoteName" class="edo-symbol">C4 (261.63 Hz)</strong>
                 </div>
                 <button type="button" id="abDemoBtn" class="btn-retro amber">
-                  <span data-icon="speaker" data-size="12"></span> <span class="edo-symbol">A/B 데모 (C4 vs C<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>4)</span>
+                  <span data-icon="speaker" data-size="12"></span> <span id="abDemoLabel" class="edo-symbol">A/B 데모 (C4 vs C<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>4)</span>
                 </button>
               </div>
             </div>
 
             <div class="edo-kb-meta">
               <span>위단 건반은 아래단 표준 음보다 정확히 +50¢(¼음) 높습니다</span>
-              <span>아래단: 12-EDO (C~B) · 위단: +50¢ 쿼터톤</span>
+              <span id="labKbMetaRange">아래단: 12-EDO · 위단: +50¢ 쿼터톤 (화면 폭에 따라 최대 3옥타브 + 높은 도)</span>
             </div>
             <div class="edo-piano-scroll">
               <div id="keyboardContainer"></div>
@@ -342,7 +373,7 @@ f(n) = 440 × 2^((n - 18) / 24) [Hz]</pre>
       <div class="edo-modal-body">
         <div class="edo-modal-trophy"><span data-icon="trophy" data-size="30"></span></div>
         <div>
-          <div class="edo-modal-eyebrow">24-EDO MICROTONAL REPORT</div>
+          <div id="resultModalEyebrow" class="edo-modal-eyebrow">24-EDO MICROTONAL REPORT</div>
           <h2 id="resultRankTitle" class="edo-modal-rank">24-EDO 쿼터톤 마스터</h2>
           <p id="resultRankDesc" class="edo-modal-desc">12음의 한계를 넘어 50센트의 미세 음정까지 놀라운 정밀도로 구별해냈습니다!</p>
         </div>
