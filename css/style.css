@@ -536,21 +536,18 @@ body.birthday-mode .bday-crown { display: block; }
 .clickable-stat { cursor: pointer; text-decoration: underline dashed var(--accent); touch-action: manipulation; }
 
 /* =========================================
-   메인으로 승격된 웹 게임 5열 카트리지 그리드
+   메인으로 승격된 웹 게임 6열 카트리지 그리드 (3x2)
    ========================================= */
-.game-grid-5 {
+.game-grid-6 {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
-@media (max-width: 1280px) {
-  .game-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 @media (max-width: 820px) {
-  .game-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .game-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
-  .game-grid-5 { grid-template-columns: 1fr; }
+  .game-grid-6 { grid-template-columns: 1fr; }
 }
 
 .game-card {
@@ -562,7 +559,7 @@ body.birthday-mode .bday-crown { display: block; }
   text-decoration: none;
   border: 2px solid var(--border-deep);
   transition: transform 0.16s ease, box-shadow 0.16s ease;
-  min-height: 204px;
+  min-height: 178px;
 }
 .game-card:hover { transform: translateY(-3px); }
 .game-card-top {
@@ -669,6 +666,30 @@ body.birthday-mode .bday-crown { display: block; }
     inset 2px 2px 0 rgba(255, 42, 133, 0.35),
     0 0 18px rgba(0, 245, 212, 0.32),
     4px 4px 0 rgba(255, 42, 133, 0.55);
+}
+
+.game-card-24edo {
+  background: linear-gradient(155deg, #f3efe4 0%, #dcd5c3 100%);
+  color: #1e231d;
+  border-color: #2b302a;
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    inset -2px -2px 0 #a39c8a,
+    3px 3px 0 rgba(180, 59, 10, 0.35);
+}
+.game-card-24edo .game-card-meta { color: #b43b0a; }
+.game-card-24edo .game-card-title { color: #1e231d; }
+.game-card-24edo .game-card-desc { color: #434941; }
+.game-card-24edo .game-card-cta {
+  color: #14532d;
+  background: #e4efe6;
+  border-color: #146c35;
+}
+.game-card-24edo:hover {
+  box-shadow:
+    inset 2px 2px 0 #ffffff,
+    0 0 14px rgba(74, 222, 128, 0.25),
+    4px 4px 0 rgba(180, 59, 10, 0.5);
 }
 
 /* 순정 레트로 프로젝트 카드 */

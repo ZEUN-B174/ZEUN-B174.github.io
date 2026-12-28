@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24-EDO 테스트 | ZEUN Web</title>
+  <link rel="icon" href="../assets/img/avatar.png" />
+  <meta name="description" content="12음을 넘어 반음 사이 50센트 쿼터톤(¼음)을 식별하는 24-EDO 절대음감 테스트 &amp; 인터랙티브 건반 연구소." />
+  <link rel="canonical" href="https://zeun-b174.github.io/games/24edo.html" />
+  <meta property="og:url" content="https://zeun-b174.github.io/games/24edo.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEUN Web" />
+  <meta property="og:title" content="24-EDO 테스트 | ZEUN Web" />
+  <meta property="og:description" content="12음을 넘어 반음 사이 50센트 쿼터톤(¼음)을 식별하는 24-EDO 절대음감 테스트 &amp; 인터랙티브 건반 연구소." />
+  <meta property="og:image" content="https://zeun-b174.github.io/assets/img/avatar.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/24edo.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 바로가기</a>
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="surface-view">
+    <!-- 상단 타이틀바 -->
+    <div class="win-titlebar">
+      <span style="display:inline-flex; align-items:center; gap:7px;"><span data-icon="pitch" data-size="14"></span> 24-EDO 테스트 — ZEUN Web Browser</span>
+      <div class="win-controls">
+        <a class="win-ctrl-btn" href="../index.html" title="홈으로 돌아가기" aria-label="홈으로 돌아가기" style="text-decoration:none;">✕</a>
+      </div>
+    </div>
+
+    <!-- 메뉴바: 뷰 전환 탭 + 음색/볼륨 컨트롤 -->
+    <div class="win-menubar">
+      <div class="edo-tab-bar" role="tablist" aria-label="24-EDO 메뉴">
+        <button type="button" id="tabTestBtn" class="btn-retro active" role="tab" data-tab="test" aria-selected="true" aria-controls="testView"><span data-icon="check" data-size="12"></span> 음감 테스트</button>
+        <button type="button" id="tabLabBtn" class="btn-retro" role="tab" data-tab="lab" aria-selected="false" aria-controls="labView"><span data-icon="music" data-size="12"></span> 24-EDO 건반</button>
+        <button type="button" id="tabGuideBtn" class="btn-retro" role="tab" data-tab="guide" aria-selected="false" aria-controls="guideView"><span data-icon="doc" data-size="12"></span> 원리 · 표기법</button>
+      </div>
+      <div class="edo-audio-bar">
+        <label class="edo-audio-label" for="timbreSelect">
+          <span data-icon="wave" data-size="12"></span>
+          <span>음색</span>
+          <select id="timbreSelect" class="edo-select" aria-label="음색 선택">
+            <option value="piano" selected>어쿠스틱 피아노 (Piano)</option>
+            <option value="warm">일렉피아노 / 벨 (Warm Bell)</option>
+            <option value="sine">순수 정현파 (Pure Sine)</option>
+            <option value="strings">리치 오케스트라 패드</option>
+          </select>
+        </label>
+        <div class="edo-vol-wrap">
+          <span data-icon="speaker" data-size="13"></span>
+          <input id="volumeSlider" type="range" min="0" max="1" step="0.05" value="0.75" aria-label="볼륨" />
+          <span id="volumeLabel" class="edo-vol-label">75%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 주소창 -->
+    <div class="win-addressbar">
+      <div class="browser-nav-btns">
+        <button type="button" class="btn-retro browser-nav-btn" data-nav-back="../index.html" title="뒤로가기" aria-label="이전 페이지로 뒤로가기"><span data-icon="back" data-size="13"></span></button>
+        <a class="btn-retro browser-nav-btn" href="../index.html" title="홈으로" aria-label="홈으로 이동"><span data-icon="home" data-size="13"></span></a>
+      </div>
+      <span class="mono" style="color:var(--muted);">URL</span>
+      <input type="text" class="address-input" value="https://zeun-b174.github.io/games/24edo.html" aria-label="현재 페이지 URL" readonly />
+      <span class="pixel-tag">A4 = 440Hz · 50¢</span>
+    </div>
+
+    <!-- 2단 탐색기 본문 -->
+    <div class="explorer-split subpage-split">
+      <!-- 좌측 사이드바 -->
+      <aside class="explorer-left">
+        <section class="win-inset profile-box">
+          <div style="margin-bottom:6px;"><span data-icon="pitch" data-size="38"></span></div>
+          <div class="name-row"><h1>24-EDO LAB</h1></div>
+          <div class="name-row" style="margin-bottom:8px;">
+            <span class="pixel-tag cyan">WEB_GAME 06</span>
+            <span class="pixel-tag">50¢ MICROTONE</span>
+          </div>
+          <p class="bio" style="margin-bottom:10px;">
+            12음을 넘어 반음 사이의 쿼터톤(¼음)을 식별하는 진정한 귀의 시험장. 건반 연구소에서 50센트 차이를 직접 비교해 보세요.
+          </p>
+          <div style="width:100%; display:flex; flex-direction:column; gap:6px; font-size:12px; text-align:left;">
+            <div class="info-box"><span>현재 모드 최고점</span><strong id="side-best-score" class="amber">0 pts</strong></div>
+            <div class="info-box"><span>현재 점수</span><strong id="side-score" class="cyan">0 pts</strong></div>
+            <div class="info-box"><span>최대 연속 정답</span><strong id="side-max-streak">0 연속</strong></div>
+          </div>
+        </section>
+
+        <nav class="win-inset mobile-nav-pane" style="flex:1;" aria-label="북마크">
+          <div class="pane-section-title"><span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="bookmark" data-size="12"></span> BOOKMARKS</span></div>
+          <ul class="folder-tree" id="folder-tree"></ul>
+        </nav>
+      </aside>
+
+      <!-- 우측 메인 패널 -->
+      <main class="explorer-right" id="main-content">
+
+        <!-- [VIEW 1] 음감 테스트 -->
+        <div id="testView" class="edo-view" role="tabpanel" aria-labelledby="tabTestBtn">
+          <section class="win-inset">
+            <div class="pane-section-title">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="pitch" data-size="12"></span> PITCH_TEST // CONTROLS &amp; OSCILLOSCOPE</span>
+              <span>10 ROUNDS</span>
+            </div>
+
+            <div class="edo-top-grid">
+              <div class="edo-card">
+                <div>
+                  <div class="edo-card-head"><span>테스트 모드 선택</span></div>
+                  <div class="edo-mode-group" style="margin-top:8px;">
+                    <button type="button" id="modeStandardBtn" class="edo-mode-btn is-active" data-mode="standard" aria-pressed="true">24음 전체<br />(Hard)</button>
+                    <button type="button" id="modeFourChoiceBtn" class="edo-mode-btn" data-mode="fourChoice" aria-pressed="false">4지선다<br />(Normal)</button>
+                    <button type="button" id="modeBinaryBtn" class="edo-mode-btn" data-mode="binary" aria-pressed="false">12음 vs<br />미분음</button>
+                  </div>
+                </div>
+                <p id="modeDesc" class="edo-mode-desc">무작위 24개 쿼터톤 중 정확한 음을 2단 24-EDO 피아노 건반에서 직접 클릭하세요.</p>
+              </div>
+
+              <div class="edo-card">
+                <div class="edo-card-head">
+                  <span>진행 상태 &amp; 점수</span>
+                  <span id="streakBadge" class="edo-streak-badge"><span data-icon="fire" data-size="11"></span> 0연속 정답</span>
+                </div>
+                <div class="edo-score-row">
+                  <div>
+                    <span id="currentRoundText" class="edo-round-big">Q 1</span>
+                    <span class="edo-round-total">/ 10</span>
+                  </div>
+                  <div>
+                    <span id="scoreText" class="edo-score-big">0</span>
+                    <span class="edo-score-unit">pts</span>
+                  </div>
+                </div>
+                <div class="edo-progress-bg"><div id="quizProgressBar" class="edo-progress-fill"></div></div>
+              </div>
+
+              <div class="edo-card">
+                <div class="edo-card-head">
+                  <span>사운드 파형 모니터</span>
+                  <span id="audioPlayingTag" class="edo-playing-tag"><span class="edo-playing-dot"></span> 대기 중</span>
+                </div>
+                <div class="edo-scope-wrap">
+                  <canvas id="scopeCanvas"></canvas>
+                  <div id="visualizerPlaceholder" class="edo-scope-placeholder">▶ 음 듣기 (Space) 를 눌러 시작</div>
+                </div>
+                <div class="edo-scope-actions">
+                  <button type="button" id="playTargetBtn" class="btn-retro primary"><span data-icon="play" data-size="11"></span> 음 듣기 (Space)</button>
+                  <button type="button" id="resetTestBtn" class="btn-retro" title="새로운 게임 시작"><span data-icon="refresh" data-size="12"></span> 초기화</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="feedbackBanner" class="edo-feedback" role="status" aria-live="polite" hidden>
+              <div class="edo-feedback-main">
+                <div id="feedbackIcon" class="edo-feedback-icon"></div>
+                <div>
+                  <div class="edo-feedback-title-row">
+                    <span id="feedbackTitle" class="edo-feedback-title"></span>
+                    <span id="centErrorBadge" class="edo-cent-badge"></span>
+                  </div>
+                  <p id="feedbackDetail" class="edo-feedback-detail"></p>
+                </div>
+              </div>
+              <div class="edo-feedback-actions">
+                <button type="button" id="compareBothBtn" class="btn-retro"><span data-icon="speaker" data-size="12"></span> 내 답 vs 정답 비교</button>
+                <button type="button" id="nextQuestionBtn" class="btn-retro primary">다음 문제 (Enter) →</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="win-inset">
+            <div class="pane-section-title">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> <span class="edo-symbol">PITCH_PAD // C4 ~ B↑4</span></span>
+              <span>기준 A4 = 440.00 Hz</span>
+            </div>
+            <div class="edo-pad-legend">
+              <span><span class="edo-dot-std"></span>아래단(아이보리/차콜): 기존 12-EDO 표준 음 (0 / 100¢)</span>
+              <span><span class="edo-dot-micro"></span>위단(오렌지 · ↑): 24-EDO 쿼터톤 미분음 (+50¢ / +150¢)</span>
+            </div>
+
+            <div id="full24GridContainer" class="edo-piano-scroll"></div>
+            <div id="fourChoiceContainer" class="edo-grid-4" hidden></div>
+            <div id="binaryContainer" class="edo-grid-2" hidden>
+              <button type="button" id="binStdBtn" class="edo-bin-btn is-std" data-binary="std">
+                <div class="edo-bin-top">
+                  <span class="edo-bin-title">12-EDO 표준 음</span>
+                  <span class="edo-bin-tag">0 / 100 ¢</span>
+                </div>
+                <p class="edo-bin-desc">우리가 평소 피아노에서 듣는 친숙한 12개 반음(C, C#, D, D# 등) 중 하나입니다.</p>
+              </button>
+              <button type="button" id="binMicroBtn" class="edo-bin-btn is-micro" data-binary="micro">
+                <div class="edo-bin-top">
+                  <span class="edo-bin-title">24-EDO 미분음</span>
+                  <span class="edo-bin-tag">+50 / +150 ¢</span>
+                </div>
+                <p class="edo-bin-desc">반음 사이 틈새에 위치한 쿼터톤 미분음(도 +¼, 레 +¼ 등 미세음)입니다.</p>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- [VIEW 2] 24-EDO 건반 & A/B 비교 -->
+        <div id="labView" class="edo-view" role="tabpanel" aria-labelledby="tabLabBtn" hidden>
+          <section class="win-inset">
+            <div class="pane-section-title">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> INTERACTIVE_KEYBOARD // 24-EDO A/B LAB</span>
+              <span>24 KEYS</span>
+            </div>
+
+            <div class="edo-lab-header">
+              <div>
+                <div class="edo-lab-title">24-EDO 쿼터톤 건반 연구소</div>
+                <p class="edo-lab-sub">각 건반을 눌러보고 표준 12음과 50센트 차이나는 미분음의 사운드를 직접 비교해 보세요.</p>
+              </div>
+              <div class="edo-lab-controls">
+                <div class="edo-lab-readout">
+                  현재 음: <strong id="labSelectedNoteName" class="edo-symbol">C4 (261.63 Hz)</strong>
+                </div>
+                <button type="button" id="abDemoBtn" class="btn-retro amber">
+                  <span data-icon="speaker" data-size="12"></span> <span class="edo-symbol">A/B 데모 (C4 vs C↑4)</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="edo-kb-meta">
+              <span>위단 건반은 아래단 표준 음보다 정확히 +50¢(¼음) 높습니다</span>
+              <span>아래단: 12-EDO (C~B) · 위단: +50¢ 쿼터톤 (C↑~B↑)</span>
+            </div>
+            <div class="edo-piano-scroll">
+              <div id="keyboardContainer"></div>
+            </div>
+
+            <div class="edo-inspect-grid">
+              <div class="edo-inspect-card">
+                <div class="edo-inspect-label">표기명 (Notation)</div>
+                <div id="inspectNoteName" class="edo-inspect-val cyan edo-symbol">C4</div>
+                <div id="inspectAltName" class="edo-inspect-sub">도 (Natural)</div>
+              </div>
+              <div class="edo-inspect-card">
+                <div class="edo-inspect-label">주파수 (Frequency)</div>
+                <div id="inspectFreq" class="edo-inspect-val">261.63 Hz</div>
+                <div id="inspectFormula" class="edo-inspect-sub">440 × 2^((0 - 18) / 24)</div>
+              </div>
+              <div class="edo-inspect-card">
+                <div class="edo-inspect-label">센트 오프셋 (Cents)</div>
+                <div id="inspectCents" class="edo-inspect-val amber">0 ¢</div>
+                <div class="edo-inspect-sub">옥타브 기준 1200¢ 중</div>
+              </div>
+              <div class="edo-inspect-card">
+                <div class="edo-inspect-label">음계 유형 (Scale Type)</div>
+                <div id="inspectType" class="edo-inspect-val cyan" style="font-size:15px;">12-EDO 표준 음</div>
+                <div id="inspectComment" class="edo-inspect-sub">기존 피아노 건반 및 조율과 일치</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- [VIEW 3] 원리 · 표기법 -->
+        <div id="guideView" class="edo-view" role="tabpanel" aria-labelledby="tabGuideBtn" hidden>
+          <section class="win-inset">
+            <div class="pane-section-title">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="doc" data-size="12"></span> THEORY_DOC // 24-EDO.txt</span>
+              <span>REFERENCE</span>
+            </div>
+
+            <h2 class="edo-guide-head">24-EDO (24 Equal Division of the Octave)란?</h2>
+            <p class="edo-guide-p">
+              우리가 사용하는 통상적인 서양 음악 체계는 한 옥타브를 12개의 반음으로 나누는 <strong>12-EDO</strong>(12평균율)입니다.
+              반면 <strong>24-EDO</strong>는 한 옥타브(1200 Cents)를 24개의 균등한 음으로 나눈 체계로, 각 음 사이의 간격이 정확히
+              <strong>50 Cents (반음의 절반, 즉 쿼터톤 Quarter-tone)</strong>입니다.
+            </p>
+
+            <div class="edo-guide-grid">
+              <div class="edo-guide-box">
+                <h3 class="cyan"><span class="edo-dot-std"></span> 미분음 기호 표기법</h3>
+                <ul class="edo-notation-list">
+                  <li>
+                    <span class="sym-std edo-symbol">♮ (Natural)</span>
+                    <span>원래 음 (0 cents)</span>
+                  </li>
+                  <li>
+                    <span class="sym-micro edo-symbol">↑ (+¼음 · Half-sharp / 전통 기호 𝄲)</span>
+                    <span>반음의 절반 올림 (+50 cents, 위단 건반)</span>
+                  </li>
+                  <li>
+                    <span class="sym-std edo-symbol">♯ (Sharp)</span>
+                    <span>반음 올림 (+100 cents)</span>
+                  </li>
+                  <li>
+                    <span class="sym-micro edo-symbol">♯↑ (+¾음 · Three-quarter sharp / 전통 기호 𝄰)</span>
+                    <span>3/4음 올림 (+150 cents, 위단 흑건)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="edo-guide-box">
+                <h3 class="amber"><span class="edo-dot-micro"></span> 절대음감자도 당황하는 이유</h3>
+                <p class="edo-guide-p" style="font-size:12px;">
+                  기존 12음계 절대음감자는 뇌 속에 12개의 확고한 주파수 서랍(피치 클래스)을 가지고 있습니다.
+                  하지만 50센트 미분음을 들으면 뇌에서 &quot;C음이 플랫된 건가? 아니면 B음이 샤프된 건가?&quot;라는
+                  불일치 인지 오류를 겪게 됩니다. 24-EDO 테스트는 피치의 미세한 50센트 격자를 구별해내는 초감각 테스트입니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="edo-formula-box">
+              <h4><span data-icon="bulb" data-size="13"></span> 주파수 계산 공식</h4>
+              <pre>A4 = 440 Hz (18번째 인덱스) 기준:
+f(n) = 440 × 2^((n - 18) / 24) [Hz]</pre>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+
+    <!-- 하단 작업표시줄 -->
+    <footer class="taskbar">
+      <div class="task-left">
+        <a class="btn-retro primary" href="../index.html"><span data-icon="home" data-size="12"></span> ZEUN Web</a>
+        <span class="mono" style="color:var(--muted);">/games/24edo.html</span>
+      </div>
+      <div class="task-right">
+        <div class="task-clock" id="task-clock">00:00:00</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 최종 결과 모달 -->
+  <div id="resultModal" class="edo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resultRankTitle" hidden>
+    <div class="edo-modal-win">
+      <div class="win-titlebar">
+        <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="trophy" data-size="13"></span> 24-EDO RESULT</span>
+        <div class="win-controls">
+          <button type="button" id="closeResultModalBtn" class="win-ctrl-btn" title="닫기" aria-label="결과 창 닫기">✕</button>
+        </div>
+      </div>
+      <div class="edo-modal-body">
+        <div class="edo-modal-trophy"><span data-icon="trophy" data-size="30"></span></div>
+        <div>
+          <div class="edo-modal-eyebrow">24-EDO MICROTONAL REPORT</div>
+          <h2 id="resultRankTitle" class="edo-modal-rank">24-EDO 쿼터톤 마스터</h2>
+          <p id="resultRankDesc" class="edo-modal-desc">12음의 한계를 넘어 50센트의 미세 음정까지 놀라운 정밀도로 구별해냈습니다!</p>
+        </div>
+
+        <div class="edo-modal-stats">
+          <div>
+            <div class="edo-stat-label">총 점수</div>
+            <div id="finalScoreVal" class="edo-stat-val cyan">0</div>
+          </div>
+          <div>
+            <div class="edo-stat-label">정답률</div>
+            <div id="finalAccuracyVal" class="edo-stat-val amber">0%</div>
+          </div>
+          <div>
+            <div class="edo-stat-label">평균 오차</div>
+            <div id="finalCentErrVal" class="edo-stat-val emerald">0 ¢</div>
+          </div>
+        </div>
+
+        <div class="edo-modal-breakdown">
+          <div class="edo-breakdown-row"><span>0¢ (완벽 일치)</span><strong id="statZeroErr" class="emerald">0회</strong></div>
+          <div class="edo-breakdown-row"><span>50¢ (1 쿼터톤 오차)</span><strong id="stat50Err" class="amber">0회</strong></div>
+          <div class="edo-breakdown-row"><span>100¢ 이상 (반음 이상 오차)</span><strong id="stat100Err" class="rose">0회</strong></div>
+        </div>
+
+        <div class="edo-modal-actions">
+          <button type="button" id="shareResultBtn" class="btn-retro"><span data-icon="doc" data-size="12"></span> 결과 복사하기</button>
+          <button type="button" id="restartModalBtn" class="btn-retro primary"><span data-icon="refresh" data-size="12"></span> 다시 도전하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/icons.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/24edo.js"></script>
+</body>
+</html>

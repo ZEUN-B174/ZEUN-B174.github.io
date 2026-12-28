@@ -200,6 +200,7 @@
       `<li class="tree-sub"><a href="${root}/games/aero.html"${cur("aero")}>${icon("bubble", 13)} 프루티거 에어로</a></li>`,
       `<li class="tree-sub"><a href="${root}/games/blocks.html"${cur("blocks")}>${icon("blocks", 13)} 허접한 블록코딩</a></li>`,
       `<li class="tree-sub"><a href="${root}/games/mangle.html"${cur("mangle")}>${icon("mixer", 13)} 자작곡 고문실</a></li>`,
+      `<li class="tree-sub"><a href="${root}/games/24edo.html"${cur("24edo")}>${icon("pitch", 13)} 24-EDO 음감 테스트</a></li>`,
       `<li><span class="tree-group-label">${icon("folder", 12)} PROJECTS</span></li>`,
       `<li class="tree-sub"><a href="${root}/projects/xewnistan.html"${cur("xewnistan")}>${icon("planet", 13)} XEWNISTAN</a></li>`,
       `<li class="tree-sub" id="nav-lustyx"><a id="nav-lustyx-link" href="${root}/projects/lustyx.html"${cur("lustyx")}>${icon("flask", 13)} Lustyx 가이드</a></li>`,
