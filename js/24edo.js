@@ -17,11 +17,31 @@
     binary: "방금 들린 음이 표준 12음(12-EDO)인지, 그 사이의 미분음(24-EDO Quarter-tone)인지 판별하세요."
   };
 
+  // Vector Stein-Zimmermann accidentals (1-bar half-sharp, 2-bar sharp, 3-bar three-quarter-sharp)
+  const ACC_SVGS = {
+    half: '<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>',
+    sharp: '<svg class="edo-acc" viewBox="0 0 11 14" aria-hidden="true"><line x1="3.6" y1="1.5" x2="3.6" y2="12.5" stroke-width="1.4"/><line x1="7.4" y1="1.2" x2="7.4" y2="12.2" stroke-width="1.4"/><line x1="1.2" y1="5.6" x2="9.8" y2="4.0" stroke-width="1.6"/><line x1="1.2" y1="10.0" x2="9.8" y2="8.4" stroke-width="1.6"/></svg>',
+    threeq: '<svg class="edo-acc" viewBox="0 0 14 14" aria-hidden="true"><line x1="3.2" y1="1.6" x2="3.2" y2="12.6" stroke-width="1.35"/><line x1="7.0" y1="1.4" x2="7.0" y2="12.4" stroke-width="1.35"/><line x1="10.8" y1="1.2" x2="10.8" y2="12.2" stroke-width="1.35"/><line x1="1.0" y1="5.8" x2="13.0" y2="3.8" stroke-width="1.55"/><line x1="1.0" y1="10.2" x2="13.0" y2="8.2" stroke-width="1.55"/></svg>'
+  };
+
+  function renderNoteHtml(note, withOctave = false) {
+    return `${note.letter}${ACC_SVGS[note.acc] || ""}${withOctave ? "4" : ""}`;
+  }
+
+  const GRAND_BASE_URL = "https://tonejs.github.io/audio/salamander/";
+  const GRAND_ANCHORS = [
+    { index: 0,  file: "C4.mp3",  freq: 440 * Math.pow(2, -18 / 24) },
+    { index: 6,  file: "Ds4.mp3", freq: 440 * Math.pow(2, -12 / 24) },
+    { index: 12, file: "Fs4.mp3", freq: 440 * Math.pow(2, -6 / 24)  },
+    { index: 18, file: "A4.mp3",  freq: 440                         },
+    { index: 24, file: "C5.mp3",  freq: 440 * Math.pow(2, 6 / 24)   }
+  ];
+
   const PIANO_MANUALS = [
     {
       isUpper: true,
       badgeTop: "+50¢",
-      badgeSub: "↑",
+      badgeSub: ACC_SVGS.half,
       whites: [1, 5, 9, 11, 15, 19, 23],
       blacks: [[3, 1], [7, 2], [13, 4], [17, 5], [21, 6]],
       whiteCls: "edo-pk-u-white",
@@ -38,32 +58,32 @@
     }
   ];
 
-  // Octave 4 (C4 ~ B↑4), A4 = 440 Hz (index 18)
+  // Octave 4 (C4 ~ B+¼4), A4 = 440 Hz (index 18)
   const NOTES_24EDO = [
-    { index: 0,  name: "C4",   symbol: "C",   display: "C",               kr: "도",           cents: 0,    isMicro: false },
-    { index: 1,  name: "C↑4",  symbol: "C↑",  display: "C↑ (+¼음 · 𝄲)",  kr: "도 +¼",        cents: 50,   isMicro: true  },
-    { index: 2,  name: "C♯4",  symbol: "C♯",  display: "C♯ / D♭",         kr: "도# / 레b",    cents: 100,  isMicro: false },
-    { index: 3,  name: "C♯↑4", symbol: "C♯↑", display: "C♯↑ (+¾음 · 𝄰)", kr: "도# +¼",       cents: 150,  isMicro: true  },
-    { index: 4,  name: "D4",   symbol: "D",   display: "D",               kr: "레",           cents: 200,  isMicro: false },
-    { index: 5,  name: "D↑4",  symbol: "D↑",  display: "D↑ (+¼음 · 𝄲)",  kr: "레 +¼",        cents: 250,  isMicro: true  },
-    { index: 6,  name: "D♯4",  symbol: "D♯",  display: "D♯ / E♭",         kr: "레# / 미b",    cents: 300,  isMicro: false },
-    { index: 7,  name: "D♯↑4", symbol: "D♯↑", display: "D♯↑ (+¾음 · 𝄰)", kr: "레# +¼",       cents: 350,  isMicro: true  },
-    { index: 8,  name: "E4",   symbol: "E",   display: "E",               kr: "미",           cents: 400,  isMicro: false },
-    { index: 9,  name: "E↑4",  symbol: "E↑",  display: "E↑ (+¼음 · 𝄲)",  kr: "미 +¼ (중립)", cents: 450,  isMicro: true  },
-    { index: 10, name: "F4",   symbol: "F",   display: "F",               kr: "파",           cents: 500,  isMicro: false },
-    { index: 11, name: "F↑4",  symbol: "F↑",  display: "F↑ (+¼음 · 𝄲)",  kr: "파 +¼",        cents: 550,  isMicro: true  },
-    { index: 12, name: "F♯4",  symbol: "F♯",  display: "F♯ / G♭",         kr: "파# / 솔b",    cents: 600,  isMicro: false },
-    { index: 13, name: "F♯↑4", symbol: "F♯↑", display: "F♯↑ (+¾음 · 𝄰)", kr: "파# +¼",       cents: 650,  isMicro: true  },
-    { index: 14, name: "G4",   symbol: "G",   display: "G",               kr: "솔",           cents: 700,  isMicro: false },
-    { index: 15, name: "G↑4",  symbol: "G↑",  display: "G↑ (+¼음 · 𝄲)",  kr: "솔 +¼",        cents: 750,  isMicro: true  },
-    { index: 16, name: "G♯4",  symbol: "G♯",  display: "G♯ / A♭",         kr: "솔# / 라b",    cents: 800,  isMicro: false },
-    { index: 17, name: "G♯↑4", symbol: "G♯↑", display: "G♯↑ (+¾음 · 𝄰)", kr: "솔# +¼",       cents: 850,  isMicro: true  },
-    { index: 18, name: "A4",   symbol: "A",   display: "A (440Hz)",       kr: "라",           cents: 900,  isMicro: false },
-    { index: 19, name: "A↑4",  symbol: "A↑",  display: "A↑ (+¼음 · 𝄲)",  kr: "라 +¼",        cents: 950,  isMicro: true  },
-    { index: 20, name: "A♯4",  symbol: "A♯",  display: "A♯ / B♭",         kr: "라# / 시b",    cents: 1000, isMicro: false },
-    { index: 21, name: "A♯↑4", symbol: "A♯↑", display: "A♯↑ (+¾음 · 𝄰)", kr: "라# +¼",       cents: 1050, isMicro: true  },
-    { index: 22, name: "B4",   symbol: "B",   display: "B",               kr: "시",           cents: 1100, isMicro: false },
-    { index: 23, name: "B↑4",  symbol: "B↑",  display: "B↑ (+¼음 · 𝄲)",  kr: "시 +¼ (중립)", cents: 1150, isMicro: true  }
+    { index: 0,  letter: "C", acc: "",       name: "C4",   symbol: "C",   display: "C",            kr: "도",           cents: 0,    isMicro: false },
+    { index: 1,  letter: "C", acc: "half",   name: "C+¼4", symbol: "C+¼", display: "반쪽 ♯ (+¼음)", kr: "도 +¼",        cents: 50,   isMicro: true  },
+    { index: 2,  letter: "C", acc: "sharp",  name: "C♯4",  symbol: "C♯",  display: "C♯ / D♭",      kr: "도# / 레b",    cents: 100,  isMicro: false },
+    { index: 3,  letter: "C", acc: "threeq", name: "C+¾4", symbol: "C+¾", display: "3/4 ♯ (+¾음)", kr: "도 +¾",        cents: 150,  isMicro: true  },
+    { index: 4,  letter: "D", acc: "",       name: "D4",   symbol: "D",   display: "D",            kr: "레",           cents: 200,  isMicro: false },
+    { index: 5,  letter: "D", acc: "half",   name: "D+¼4", symbol: "D+¼", display: "반쪽 ♯ (+¼음)", kr: "레 +¼",        cents: 250,  isMicro: true  },
+    { index: 6,  letter: "D", acc: "sharp",  name: "D♯4",  symbol: "D♯",  display: "D♯ / E♭",      kr: "레# / 미b",    cents: 300,  isMicro: false },
+    { index: 7,  letter: "D", acc: "threeq", name: "D+¾4", symbol: "D+¾", display: "3/4 ♯ (+¾음)", kr: "레 +¾",        cents: 350,  isMicro: true  },
+    { index: 8,  letter: "E", acc: "",       name: "E4",   symbol: "E",   display: "E",            kr: "미",           cents: 400,  isMicro: false },
+    { index: 9,  letter: "E", acc: "half",   name: "E+¼4", symbol: "E+¼", display: "반쪽 ♯ (+¼음)", kr: "미 +¼ (중립)", cents: 450,  isMicro: true  },
+    { index: 10, letter: "F", acc: "",       name: "F4",   symbol: "F",   display: "F",            kr: "파",           cents: 500,  isMicro: false },
+    { index: 11, letter: "F", acc: "half",   name: "F+¼4", symbol: "F+¼", display: "반쪽 ♯ (+¼음)", kr: "파 +¼",        cents: 550,  isMicro: true  },
+    { index: 12, letter: "F", acc: "sharp",  name: "F♯4",  symbol: "F♯",  display: "F♯ / G♭",      kr: "파# / 솔b",    cents: 600,  isMicro: false },
+    { index: 13, letter: "F", acc: "threeq", name: "F+¾4", symbol: "F+¾", display: "3/4 ♯ (+¾음)", kr: "파 +¾",        cents: 650,  isMicro: true  },
+    { index: 14, letter: "G", acc: "",       name: "G4",   symbol: "G",   display: "G",            kr: "솔",           cents: 700,  isMicro: false },
+    { index: 15, letter: "G", acc: "half",   name: "G+¼4", symbol: "G+¼", display: "반쪽 ♯ (+¼음)", kr: "솔 +¼",        cents: 750,  isMicro: true  },
+    { index: 16, letter: "G", acc: "sharp",  name: "G♯4",  symbol: "G♯",  display: "G♯ / A♭",      kr: "솔# / 라b",    cents: 800,  isMicro: false },
+    { index: 17, letter: "G", acc: "threeq", name: "G+¾4", symbol: "G+¾", display: "3/4 ♯ (+¾음)", kr: "솔 +¾",        cents: 850,  isMicro: true  },
+    { index: 18, letter: "A", acc: "",       name: "A4",   symbol: "A",   display: "A (440Hz)",    kr: "라",           cents: 900,  isMicro: false },
+    { index: 19, letter: "A", acc: "half",   name: "A+¼4", symbol: "A+¼", display: "반쪽 ♯ (+¼음)", kr: "라 +¼",        cents: 950,  isMicro: true  },
+    { index: 20, letter: "A", acc: "sharp",  name: "A♯4",  symbol: "A♯",  display: "A♯ / B♭",      kr: "라# / 시b",    cents: 1000, isMicro: false },
+    { index: 21, letter: "A", acc: "threeq", name: "A+¾4", symbol: "A+¾", display: "3/4 ♯ (+¾음)", kr: "라 +¾",        cents: 1050, isMicro: true  },
+    { index: 22, letter: "B", acc: "",       name: "B4",   symbol: "B",   display: "B",            kr: "시",           cents: 1100, isMicro: false },
+    { index: 23, letter: "B", acc: "half",   name: "B+¼4", symbol: "B+¼", display: "반쪽 ♯ (+¼음)", kr: "시 +¼ (중립)", cents: 1150, isMicro: true  }
   ];
   NOTES_24EDO.forEach((n) => { n.freq = 440 * Math.pow(2, (n.index - 18) / 24); });
 
@@ -149,6 +169,10 @@
   let visualizerStarted = false;
   let playingTagTimer = null;
   let seqTimers = [];
+  const grandRawBuffers = new Map();
+  const grandAudioBuffers = new Map();
+  const grandDecoding = new Set();
+  let grandPreloadStarted = false;
 
   let activeTab = "test";
   let currentMode = "standard";
@@ -206,6 +230,33 @@
     elSideMaxStreak.textContent = `${maxStreak} 연속`;
   }
 
+  function decodeGrandBuffers() {
+    if (!audioCtx) return;
+    grandRawBuffers.forEach((raw, file) => {
+      if (grandAudioBuffers.has(file) || grandDecoding.has(file)) return;
+      grandDecoding.add(file);
+      audioCtx.decodeAudioData(raw.slice(0))
+        .then((decoded) => { grandAudioBuffers.set(file, decoded); })
+        .catch(() => {})
+        .finally(() => { grandDecoding.delete(file); });
+    });
+  }
+
+  function preloadGrandRaw() {
+    if (grandPreloadStarted || typeof fetch !== "function") return;
+    grandPreloadStarted = true;
+    GRAND_ANCHORS.forEach((a) => {
+      fetch(GRAND_BASE_URL + a.file)
+        .then((res) => (res.ok ? res.arrayBuffer() : null))
+        .then((buf) => {
+          if (!buf) return;
+          grandRawBuffers.set(a.file, buf);
+          decodeGrandBuffers();
+        })
+        .catch(() => {});
+    });
+  }
+
   // 4. Audio Engine & CRT Oscilloscope
   function initAudio() {
     if (!audioCtx) {
@@ -222,6 +273,7 @@
       masterGain.connect(analyser);
       analyser.connect(audioCtx.destination);
       startVisualizer();
+      decodeGrandBuffers();
     }
     if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
     return true;
@@ -348,7 +400,37 @@
     });
   }
 
+  function synthGrand(ctx, out, now, freq, duration) {
+    let best = null;
+    let bestDist = Infinity;
+    GRAND_ANCHORS.forEach((a) => {
+      if (!grandAudioBuffers.has(a.file)) return;
+      const dist = Math.abs(Math.log2(freq / a.freq));
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = a;
+      }
+    });
+    if (!best) {
+      synthPiano(ctx, out, now, freq, duration);
+      return;
+    }
+
+    const src = ctx.createBufferSource();
+    src.buffer = grandAudioBuffers.get(best.file);
+    src.playbackRate.setValueAtTime(freq / best.freq, now);
+    src.connect(out);
+
+    out.gain.setValueAtTime(0.95, now);
+    out.gain.setValueAtTime(0.95, now + duration * 0.72);
+    out.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.55);
+
+    src.start(now);
+    src.stop(now + duration + 0.6);
+  }
+
   const TIMBRES = {
+    grand: synthGrand,
     piano: synthPiano,
     warm: synthWarm,
     sine: synthSine,
@@ -362,7 +444,7 @@
     voiceGain.connect(masterGain);
     voiceGain.gain.setValueAtTime(0.0001, now);
 
-    const synth = TIMBRES[elTimbre.value] || synthPiano;
+    const synth = TIMBRES[elTimbre.value] || synthGrand;
     synth(audioCtx, voiceGain, now, freq, duration);
 
     elPlayingTag.classList.add("is-playing");
@@ -489,10 +571,11 @@
       btn.className = `edo-pk ${cls}`;
       btn.style.left = `${leftPct}%`;
       btn.style.width = `${widthPct}%`;
+      const noteHtml = renderNoteHtml(n);
       btn.title = `${n.symbol}4 (${n.kr}, ${n.cents}¢, ${n.freq.toFixed(1)} Hz)`;
       btn.innerHTML = showCents
-        ? `<span class="edo-pk-sym">${n.symbol}</span><span class="edo-pk-sub">${n.cents}¢</span>`
-        : `<span class="edo-pk-sym">${n.symbol}</span>`;
+        ? `<span class="edo-pk-sym">${noteHtml}</span><span class="edo-pk-sub">${n.cents}¢</span>`
+        : `<span class="edo-pk-sym">${noteHtml}</span>`;
       btn.addEventListener("click", () => onSelect(n, btn));
       if (storeButtons) storeButtons[n.index] = btn;
       return btn;
@@ -624,7 +707,7 @@
       btn.innerHTML = `
         <div>
           <div class="edo-four-title">
-            <span class="edo-four-sym edo-symbol">${n.symbol}</span>
+            <span class="edo-four-sym edo-symbol">${renderNoteHtml(n)}</span>
             <span style="font-size:12px; color:var(--muted);">(${n.kr})</span>
           </div>
           <div class="edo-four-sub">${n.isMicro ? "미분음 쿼터톤 (+50¢ 계열)" : "표준 12-EDO 반음 계열"}</div>
@@ -713,39 +796,42 @@
     if (isBinary) {
       elCompareBtn.hidden = true;
       const typeLabel = target.isMicro ? "24-EDO 쿼터톤 미분음" : "12-EDO 표준 음";
+      const targetHtml = renderNoteHtml(target);
       if (binaryCorrect) {
         elFeedback.classList.add("is-exact");
         elFeedbackIcon.textContent = "✓";
         elFeedbackTitle.textContent = "정답입니다!";
         elCentBadge.textContent = `+${pts} pts`;
-        elFeedbackDetail.textContent = `재생된 음: ${target.symbol} (${target.cents}¢, ${target.freq.toFixed(1)} Hz) — ${typeLabel}`;
+        elFeedbackDetail.innerHTML = `재생된 음: <span class="edo-symbol">${targetHtml}</span> (${target.cents}¢, ${target.freq.toFixed(1)} Hz) — ${C.escapeHtml(typeLabel)}`;
       } else {
         elFeedback.classList.add("is-miss");
         elFeedbackIcon.textContent = "✕";
         elFeedbackTitle.textContent = "오답입니다!";
         elCentBadge.textContent = "0 pts";
-        elFeedbackDetail.textContent = `실제 정답은 ${target.symbol} (${target.cents}¢)으로, ${typeLabel}이었습니다.`;
+        elFeedbackDetail.innerHTML = `실제 정답은 <span class="edo-symbol">${targetHtml}</span> (${target.cents}¢)으로, ${C.escapeHtml(typeLabel)}이었습니다.`;
       }
     } else {
       elCompareBtn.hidden = false;
+      const targetHtml = renderNoteHtml(target);
+      const chosenHtml = renderNoteHtml(chosen);
       if (centError === 0) {
         elFeedback.classList.add("is-exact");
         elFeedbackIcon.textContent = "✓";
         elFeedbackTitle.textContent = "퍼펙트! 정확한 피치입니다";
         elCentBadge.textContent = `오차: 0¢ (+${pts} pts)`;
-        elFeedbackDetail.textContent = `정답: ${target.symbol} (${target.cents} Cents, ${target.freq.toFixed(1)} Hz)`;
+        elFeedbackDetail.innerHTML = `정답: <span class="edo-symbol">${targetHtml}</span> (${target.cents} Cents, ${target.freq.toFixed(1)} Hz)`;
       } else if (centError === 50) {
         elFeedback.classList.add("is-close");
         elFeedbackIcon.textContent = "≈";
         elFeedbackTitle.textContent = "근소한 차이! (단 1 쿼터톤 오차)";
         elCentBadge.textContent = `오차: 50¢ (+${pts} pts)`;
-        elFeedbackDetail.textContent = `내 선택: ${chosen.symbol} vs 실제 정답: ${target.symbol} (${target.freq.toFixed(1)} Hz)`;
+        elFeedbackDetail.innerHTML = `내 선택: <span class="edo-symbol">${chosenHtml}</span> vs 실제 정답: <span class="edo-symbol">${targetHtml}</span> (${target.freq.toFixed(1)} Hz)`;
       } else {
         elFeedback.classList.add("is-miss");
         elFeedbackIcon.textContent = "✕";
         elFeedbackTitle.textContent = "빗나갔습니다!";
         elCentBadge.textContent = `오차: ${centError}¢`;
-        elFeedbackDetail.textContent = `내 선택: ${chosen.symbol} vs 실제 정답: ${target.symbol} (${target.cents} Cents, ${target.freq.toFixed(1)} Hz)`;
+        elFeedbackDetail.innerHTML = `내 선택: <span class="edo-symbol">${chosenHtml}</span> vs 실제 정답: <span class="edo-symbol">${targetHtml}</span> (${target.cents} Cents, ${target.freq.toFixed(1)} Hz)`;
       }
     }
 
@@ -844,8 +930,8 @@
   }
 
   function inspectLabNote(n) {
-    elLabSelectedName.textContent = `${n.symbol} (${n.freq.toFixed(2)} Hz)`;
-    elInspectName.textContent = n.symbol;
+    elLabSelectedName.innerHTML = `${renderNoteHtml(n)} (${n.freq.toFixed(2)} Hz)`;
+    elInspectName.innerHTML = renderNoteHtml(n);
     elInspectAlt.textContent = `${n.display} · ${n.kr}`;
     elInspectFreq.textContent = `${n.freq.toFixed(2)} Hz`;
     elInspectFormula.textContent = `440 × 2^((${n.index} - 18) / 24)`;
@@ -863,7 +949,7 @@
     clearSeqTimers();
     const c4 = NOTES_24EDO[0];
     const cUp = NOTES_24EDO[1];
-    C.showToast("A/B 청음 데모", "C4(표준 0¢) → C↑4(쿼터톤 +50¢) 비교 중");
+    C.showToast("A/B 청음 데모", "C4(표준 0¢) → C+¼(쿼터톤 +50¢) 비교 중");
     inspectLabNote(c4);
     flashKey(c4.index, 750);
     playTone(c4.freq, 0.8);
@@ -908,6 +994,7 @@
     else if (e.key === "Enter" && isQuestionAnswered) { e.preventDefault(); advanceToNextQuestion(); }
   });
 
+  preloadGrandRaw();
   renderDualManualPiano(elKeyboardCont, {
     storeButtons: keyButtons,
     onSelect: (n) => {

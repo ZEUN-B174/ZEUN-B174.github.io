@@ -56,11 +56,22 @@ body {
   font-family: var(--font-mono);
 }
 
-/* 음악 기호(↑, ♯, ♮, 𝄲, 𝄰) 렌더링 안전 스택 */
+/* 음악 기호 렌더링 안전 스택 & 벡터 미분음 임시표 */
 .edo-symbol {
   font-family: "IBM Plex Mono", "IBM Plex Sans KR", "Segoe UI Symbol", "Apple Symbols", "Noto Music", monospace;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
+}
+.edo-acc {
+  display: inline-block;
+  height: 0.96em;
+  width: auto;
+  vertical-align: -0.1em;
+  margin-left: 0.04em;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  overflow: visible;
 }
 
 /* 브라우저 크롬 */
@@ -532,9 +543,17 @@ body {
   padding-bottom: 5px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 3px 4px rgba(0, 0, 0, 0.45);
 }
-.edo-pk-sym { font-size: 13px; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.edo-pk-sym {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
 .edo-pk-u-black .edo-pk-sym,
-.edo-pk-l-black .edo-pk-sym { font-size: 10.5px; }
+.edo-pk-l-black .edo-pk-sym { font-size: 11px; }
 .edo-pk-sub { font-size: 9.5px; opacity: 0.82; margin-top: 2px; line-height: 1; }
 
 /* 정답 / 오답 하이라이트 (피아노 건반) */

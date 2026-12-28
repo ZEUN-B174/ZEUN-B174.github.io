@@ -43,7 +43,8 @@
           <span data-icon="wave" data-size="12"></span>
           <span>음색</span>
           <select id="timbreSelect" class="edo-select" aria-label="음색 선택">
-            <option value="piano" selected>어쿠스틱 피아노 (Piano)</option>
+            <option value="grand" selected>그랜드 피아노 (Yamaha C5 실음)</option>
+            <option value="piano">신스 피아노 (Web Audio)</option>
             <option value="warm">일렉피아노 / 벨 (Warm Bell)</option>
             <option value="sine">순수 정현파 (Pure Sine)</option>
             <option value="strings">리치 오케스트라 패드</option>
@@ -173,12 +174,12 @@
 
           <section class="win-inset">
             <div class="pane-section-title">
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> <span class="edo-symbol">PITCH_PAD // C4 ~ B↑4</span></span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> <span class="edo-symbol">PITCH_PAD // C4 ~ B<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>4</span></span>
               <span>기준 A4 = 440.00 Hz</span>
             </div>
             <div class="edo-pad-legend">
               <span><span class="edo-dot-std"></span>아래단(아이보리/차콜): 기존 12-EDO 표준 음 (0 / 100¢)</span>
-              <span><span class="edo-dot-micro"></span>위단(오렌지 · ↑): 24-EDO 쿼터톤 미분음 (+50¢ / +150¢)</span>
+              <span><span class="edo-dot-micro"></span>위단(오렌지 · <svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>): 24-EDO 쿼터톤 미분음 (+50¢ / +150¢)</span>
             </div>
 
             <div id="full24GridContainer" class="edo-piano-scroll"></div>
@@ -220,14 +221,14 @@
                   현재 음: <strong id="labSelectedNoteName" class="edo-symbol">C4 (261.63 Hz)</strong>
                 </div>
                 <button type="button" id="abDemoBtn" class="btn-retro amber">
-                  <span data-icon="speaker" data-size="12"></span> <span class="edo-symbol">A/B 데모 (C4 vs C↑4)</span>
+                  <span data-icon="speaker" data-size="12"></span> <span class="edo-symbol">A/B 데모 (C4 vs C<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>4)</span>
                 </button>
               </div>
             </div>
 
             <div class="edo-kb-meta">
               <span>위단 건반은 아래단 표준 음보다 정확히 +50¢(¼음) 높습니다</span>
-              <span>아래단: 12-EDO (C~B) · 위단: +50¢ 쿼터톤 (C↑~B↑)</span>
+              <span>아래단: 12-EDO (C~B) · 위단: +50¢ 쿼터톤</span>
             </div>
             <div class="edo-piano-scroll">
               <div id="keyboardContainer"></div>
@@ -282,16 +283,16 @@
                     <span>원래 음 (0 cents)</span>
                   </li>
                   <li>
-                    <span class="sym-micro edo-symbol">↑ (+¼음 · Half-sharp / 전통 기호 𝄲)</span>
-                    <span>반음의 절반 올림 (+50 cents, 위단 건반)</span>
+                    <span class="sym-micro edo-symbol"><svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg> 반쪽 ♯ (Half-sharp · +¼음)</span>
+                    <span>반음의 절반 올림 (+50 cents, 세로줄 1개)</span>
                   </li>
                   <li>
-                    <span class="sym-std edo-symbol">♯ (Sharp)</span>
-                    <span>반음 올림 (+100 cents)</span>
+                    <span class="sym-std edo-symbol"><svg class="edo-acc" viewBox="0 0 11 14" aria-hidden="true"><line x1="3.6" y1="1.5" x2="3.6" y2="12.5" stroke-width="1.4"/><line x1="7.4" y1="1.2" x2="7.4" y2="12.2" stroke-width="1.4"/><line x1="1.2" y1="5.6" x2="9.8" y2="4.0" stroke-width="1.6"/><line x1="1.2" y1="10.0" x2="9.8" y2="8.4" stroke-width="1.6"/></svg> 표준 ♯ (Sharp · +½음)</span>
+                    <span>반음 올림 (+100 cents, 세로줄 2개)</span>
                   </li>
                   <li>
-                    <span class="sym-micro edo-symbol">♯↑ (+¾음 · Three-quarter sharp / 전통 기호 𝄰)</span>
-                    <span>3/4음 올림 (+150 cents, 위단 흑건)</span>
+                    <span class="sym-micro edo-symbol"><svg class="edo-acc" viewBox="0 0 14 14" aria-hidden="true"><line x1="3.2" y1="1.6" x2="3.2" y2="12.6" stroke-width="1.35"/><line x1="7.0" y1="1.4" x2="7.0" y2="12.4" stroke-width="1.35"/><line x1="10.8" y1="1.2" x2="10.8" y2="12.2" stroke-width="1.35"/><line x1="1.0" y1="5.8" x2="13.0" y2="3.8" stroke-width="1.55"/><line x1="1.0" y1="10.2" x2="13.0" y2="8.2" stroke-width="1.55"/></svg> 3/4 ♯ (Three-quarter sharp · +¾음)</span>
+                    <span>3/4음 올림 (+150 cents, 세로줄 3개)</span>
                   </li>
                 </ul>
               </div>
