@@ -208,6 +208,9 @@
      [2] 비밀 아지트 (deepweb/hideout.html)
      ========================================= */
   function initHideout() {
+    console.log("%c[SIGNAL] 이 페이지는 실제 onion-location 을 품고 있습니다.", "color:#a855f7; font-size:13px; font-weight:bold;");
+    console.log("%c진짜 딥 웹이 궁금하다면 Tor Browser로 여길 열어보세요. (주인장 노트북이 켜져 있다면요...)", "color:#938bb8; font-size:12px;");
+
     let saved = C.storageGet(C.STORAGE_DEEPWEB);
     if (!saved) {
       saved = "intruder";
@@ -455,7 +458,8 @@
       "SecurityNotice: F12 개발자 도구를 열면 뭔가 보일지도 모릅니다.",
       "BatteryLow: 주인장의 집중력이 2% 남았습니다. 즉시 충전하세요.",
       "Windows 98: 키보드가 감지되지 않았습니다. F1 키를 눌러 계속하세요.",
-      "Kernel: 사실 이 에러창을 닫아도 아무 일도 일어나지 않습니다."
+      "Kernel: 사실 이 에러창을 닫아도 아무 일도 일어나지 않습니다.",
+      "OnionNotice: 가짜 딥웹 말고 진짜 .onion 도 어딘가에 열려 있습니다. (Tor Browser 권장)"
     ];
     let popupCount = 0;
     let topPopupZ = 7000;
