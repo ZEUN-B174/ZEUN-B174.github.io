@@ -191,15 +191,53 @@ body.deepweb-body *::-webkit-scrollbar-thumb:hover {
 }
 .onion-url {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   background: #050509;
   border: 1px solid var(--dw-border);
   color: var(--dw-neon);
-  padding: 4px 10px;
+  padding: 4px 8px 4px 10px;
   font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
   font-size: 12px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.onion-url-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.onion-avail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 2px 8px;
+  background: rgba(168, 85, 247, 0.24);
+  border: 1px solid var(--dw-purple);
+  color: #e9d5ff;
+  text-decoration: none;
+  font-family: "NeoDunggeunmo Code", "Galmuri11", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.onion-avail-btn:hover {
+  background: var(--dw-purple);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+}
+.onion-avail-btn:active {
+  transform: translate(1px, 1px);
 }
 .onion-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 

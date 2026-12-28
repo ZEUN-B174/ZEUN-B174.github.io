@@ -208,8 +208,8 @@
      [2] 비밀 아지트 (deepweb/hideout.html)
      ========================================= */
   function initHideout() {
-    console.log("%c[SIGNAL] 이 페이지는 실제 onion-location 을 품고 있습니다.", "color:#a855f7; font-size:13px; font-weight:bold;");
-    console.log("%c진짜 딥 웹이 궁금하다면 Tor Browser로 여길 열어보세요. (주인장 노트북이 켜져 있다면요...)", "color:#938bb8; font-size:12px;");
+    console.log("%c[SIGNAL] 상단 주소창의 .onion available 게이트는 진짜입니다.", "color:#a855f7; font-size:13px; font-weight:bold;");
+    console.log("%c진짜 딥 웹이 궁금하다면 Tor Browser로 눌러보세요. (주인장 PC가 켜져 있다면요...)", "color:#938bb8; font-size:12px;");
 
     let saved = C.storageGet(C.STORAGE_DEEPWEB);
     if (!saved) {
