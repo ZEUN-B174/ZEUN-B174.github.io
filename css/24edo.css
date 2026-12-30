@@ -61,8 +61,8 @@ body {
 .edo-notation-btn,
 .edo-preset-root,
 .edo-preset-chip,
-.edo-moza-badge,
-.edo-moza-strip {
+.edo-monera-badge,
+.edo-monera-strip {
   font-family: var(--font-mono);
 }
 
@@ -672,16 +672,16 @@ body {
 .edo-dual-piano.is-oct-3 .edo-pk-l-black .edo-pk-sym { font-size: 9.5px; }
 .edo-dual-piano.is-oct-3 .edo-pk-sub { font-size: 8.5px; }
 
-/* mo–za 표기 건반 타이포그래피 보정 (3~4글자 검은 건반 오버플로 방지) */
-.edo-dual-piano.is-moza .edo-pk-u-black,
-.edo-dual-piano.is-moza .edo-pk-l-black { padding: 0 1px 5px; }
-.edo-dual-piano.is-moza .edo-pk-u-black .edo-pk-sym,
-.edo-dual-piano.is-moza .edo-pk-l-black .edo-pk-sym { font-size: 9.5px; letter-spacing: -0.04em; }
-.edo-dual-piano.is-moza.is-oct-2 .edo-pk-u-black .edo-pk-sym,
-.edo-dual-piano.is-moza.is-oct-2 .edo-pk-l-black .edo-pk-sym,
-.edo-dual-piano.is-moza.is-oct-3 .edo-pk-u-black .edo-pk-sym,
-.edo-dual-piano.is-moza.is-oct-3 .edo-pk-l-black .edo-pk-sym { font-size: 8.5px; letter-spacing: -0.06em; }
-.edo-dual-piano.is-moza.is-oct-3 .edo-pk-sym { font-size: 10px; letter-spacing: -0.03em; }
+/* Monera 표기 건반 타이포그래피 보정 (3~4글자 검은 건반 오버플로 방지) */
+.edo-dual-piano.is-monera .edo-pk-u-black,
+.edo-dual-piano.is-monera .edo-pk-l-black { padding: 0 1px 5px; }
+.edo-dual-piano.is-monera .edo-pk-u-black .edo-pk-sym,
+.edo-dual-piano.is-monera .edo-pk-l-black .edo-pk-sym { font-size: 9.5px; letter-spacing: -0.04em; }
+.edo-dual-piano.is-monera.is-oct-2 .edo-pk-u-black .edo-pk-sym,
+.edo-dual-piano.is-monera.is-oct-2 .edo-pk-l-black .edo-pk-sym,
+.edo-dual-piano.is-monera.is-oct-3 .edo-pk-u-black .edo-pk-sym,
+.edo-dual-piano.is-monera.is-oct-3 .edo-pk-l-black .edo-pk-sym { font-size: 8.5px; letter-spacing: -0.06em; }
+.edo-dual-piano.is-monera.is-oct-3 .edo-pk-sym { font-size: 10px; letter-spacing: -0.03em; }
 .edo-pk.is-preset-note {
   box-shadow: 0 0 0 2px #f59e0b, 0 0 10px rgba(245, 158, 11, 0.55) !important;
 }
@@ -980,15 +980,15 @@ body {
 }
 .edo-formula-box pre { font-size: 12.5px; color: var(--crt-green); white-space: pre-wrap; line-height: 1.6; }
 
-/* 가이드: mo–za 요약 & ZASARI 링크 카드 */
-.edo-moza-badge {
+/* 가이드: Monera 요약 & ZASARI 링크 카드 */
+.edo-monera-badge {
   font-size: 10px;
   padding: 2px 7px;
   background: var(--crt-bg);
   color: var(--crt-green-soft);
   border: 1px solid var(--border-deep);
 }
-.edo-moza-summary {
+.edo-monera-summary {
   margin: 12px 0;
   padding: 12px 14px 12px 28px;
   background: #f5f2e9;
@@ -1001,8 +1001,8 @@ body {
   line-height: 1.5;
   color: var(--border-deep);
 }
-.edo-moza-summary strong { color: var(--text); }
-.edo-moza-strip {
+.edo-monera-summary strong { color: var(--text); }
+.edo-monera-strip {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
@@ -1010,13 +1010,13 @@ body {
   font-size: 11.5px;
   font-weight: 700;
 }
-.edo-moza-strip span {
+.edo-monera-strip span {
   padding: 4px 8px;
   background: #ece7da;
   border: 1.5px solid #454b43;
   color: var(--text);
 }
-.edo-moza-links {
+.edo-monera-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
