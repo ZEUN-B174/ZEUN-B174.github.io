@@ -348,6 +348,7 @@
   let analyser = null;
   let noiseBuffer = null;
   let visualizerStarted = false;
+  let scopeWasSilent = false;
   let playingTagTimer = null;
   let seqTimers = [];
   const grandRawBuffers = new Map();
@@ -660,8 +661,11 @@
     const synth = TIMBRES[elTimbre.value] || synthGrand;
     synth(audioCtx, voiceGain, now, freq, duration);
 
+    const hideFreq = activeTab === "test" && !isQuestionAnswered;
     elPlayingTag.classList.add("is-playing");
-    elPlayingTag.innerHTML = `<span class="edo-playing-dot"></span> ${freq.toFixed(1)} Hz 재생 중`;
+    elPlayingTag.innerHTML = hideFreq
+      ? `<span class="edo-playing-dot"></span> 음 재생 중`
+      : `<span class="edo-playing-dot"></span> ${freq.toFixed(1)} Hz 재생 중`;
     clearTimeout(playingTagTimer);
     playingTagTimer = setTimeout(() => {
       elPlayingTag.classList.remove("is-playing");
@@ -699,6 +703,9 @@
     const ctx = elScopeCanvas.getContext("2d");
     if (elScopeCanvas.width > 1 && elScopeCanvas.height > 1) {
       drawScopeBg(ctx, elScopeCanvas.width, elScopeCanvas.height, false);
+      scopeWasSilent = true;
+    } else {
+      scopeWasSilent = false;
     }
   }
 
@@ -739,11 +746,15 @@
       }
 
       if (isSilent) {
-        drawScopeBg(ctx, w, h, false);
-        elVisPlaceholder.style.opacity = "1";
+        if (!scopeWasSilent) {
+          drawScopeBg(ctx, w, h, false);
+          elVisPlaceholder.style.opacity = "1";
+          scopeWasSilent = true;
+        }
         return;
       }
 
+      scopeWasSilent = false;
       elVisPlaceholder.style.opacity = "0";
       drawScopeBg(ctx, w, h, true);
 
@@ -1075,7 +1086,7 @@
         startOctave: 4,
         octaves: 1,
         includeHighC: false,
-        showOctaveMeta: currentDifficulty === "easy",
+        showOctaveMeta: false,
         showOctaveOnC: false
       });
     } else if (currentMode === "fourChoice") {
@@ -1133,7 +1144,7 @@
         </div>
         <div class="edo-four-right">
           <span class="edo-four-cents">${n.cents} Cents</span>
-          <div class="edo-four-hz">${n.freq.toFixed(1)} Hz</div>
+          <div class="edo-four-hz" data-hz="${n.freq.toFixed(1)} Hz">${isQuestionAnswered ? `${n.freq.toFixed(1)} Hz` : "??? Hz"}</div>
         </div>
       `;
       btn.addEventListener("click", () => handleAnswerSelect(n));
@@ -1173,6 +1184,11 @@
 
     const activeCont = currentMode === "standard" ? elFull24Cont : elFourCont;
     activeCont.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+    if (currentMode === "fourChoice") {
+      elFourCont.querySelectorAll(".edo-four-hz[data-hz]").forEach((el) => {
+        el.textContent = el.dataset.hz;
+      });
+    }
     const targetBtn = activeCont.querySelector(`[data-note-index="${targetNote.index}"]`);
     const chosenBtn = activeCont.querySelector(`[data-note-index="${selectedNote.index}"]`);
     if (targetBtn) targetBtn.classList.add("is-correct");
@@ -1305,9 +1321,23 @@
     elStat100.textContent = `${largeErr}회`;
     elFinalScore.textContent = String(totalScore);
     elFinalAcc.textContent = `${accuracy}%`;
-    elFinalErr.textContent = `${avgErr} ¢`;
+    elFinalErr.textContent = currentMode === "binary" ? "-" : `${avgErr} ¢`;
 
-    if (accuracy >= 90) {
+    if (currentMode === "binary") {
+      if (accuracy >= 90) {
+        elRankTitle.textContent = "신인류 쿼터톤 감별사 (Microtone Radar)";
+        elRankDesc.textContent = "표준 12음과 50센트 미분음의 미세한 어긋남을 거의 완벽하게 포착해냈습니다!";
+      } else if (accuracy >= 70) {
+        elRankTitle.textContent = "24-EDO 미분음 감각 보유자";
+        elRankDesc.textContent = "반음 사이의 50센트 미분음을 높은 확률로 구분해냈습니다. 이제 4지선다나 24음 건반 모드에도 도전해 보세요!";
+      } else if (accuracy >= 50) {
+        elRankTitle.textContent = "미분음 입문자 (반반의 감각)";
+        elRankDesc.textContent = "표준 12음과 미분음의 경계가 슬슬 들리기 시작합니다. 건반 연구소에서 A/B 데모를 비교해 보면 감이 확 잡힙니다!";
+      } else {
+        elRankTitle.textContent = "12-EDO의 충실한 시민 (인간미 만점)";
+        elRankDesc.textContent = "미분음의 세계는 낯설고 신기하죠! 24-EDO 건반 탭에서 건반을 눌러보며 귀를 단련해 보세요.";
+      }
+    } else if (accuracy >= 90) {
       elRankTitle.textContent = "신인류 외계인 절대음감 (Microtone God)";
       elRankDesc.textContent = "기존 12음의 한계를 완전히 초월했습니다. 50센트 미분음의 미세한 주파수 격차마저 꿰뚫어 보는 경이로운 청각입니다!";
     } else if (accuracy >= 70 || avgErr <= 25) {
@@ -1612,8 +1642,22 @@
   }
 
   // 8. Event Wiring & Init
-  [elTabTest, elTabLab, elTabGuide].forEach((btn) => {
+  const tabButtons = [elTabTest, elTabLab, elTabGuide];
+  tabButtons.forEach((btn, idx) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    btn.addEventListener("keydown", (e) => {
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabButtons.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+      else if (e.key === "Home") nextIdx = 0;
+      else if (e.key === "End") nextIdx = tabButtons.length - 1;
+      if (nextIdx >= 0) {
+        e.preventDefault();
+        const nextBtn = tabButtons[nextIdx];
+        switchTab(nextBtn.dataset.tab);
+        nextBtn.focus();
+      }
+    });
   });
   [elNotationStd, elNotationMonera].forEach((btn) => {
     if (btn) btn.addEventListener("click", () => setNotation(btn.dataset.notation, true));

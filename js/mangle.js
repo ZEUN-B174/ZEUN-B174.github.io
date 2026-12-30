@@ -308,6 +308,19 @@
     return rev;
   }
 
+  function ensureReverseBuffer() {
+    if (currentRevBuffer) return currentRevBuffer;
+    if (!currentFwdBuffer) return null;
+    ensureAudioGraph();
+    if (!audioCtx) return null;
+    currentRevBuffer = makeReverseBuffer(audioCtx, currentFwdBuffer);
+    const cached = activeKey !== null && bufferCache.get(activeKey);
+    if (cached && cached.forward === currentFwdBuffer) {
+      cached.reverse = currentRevBuffer;
+    }
+    return currentRevBuffer;
+  }
+
   function buildCeilingCurve() {
     const samples = 2048;
     const curve = new Float32Array(samples);
@@ -693,8 +706,9 @@
     elVisWrap.classList.remove("overheating", "chaos-shake");
     elVisWrap.classList.add("exploded");
     elVisWrap.style.setProperty("--overheat", "0%");
-    if (elDjRack) elDjRack.classList.add("exploded-locked");
-    if (elTransportRow) elTransportRow.classList.add("exploded-locked");
+    if (elDjRack) { elDjRack.classList.add("exploded-locked"); elDjRack.inert = true; }
+    if (elTransportRow) { elTransportRow.classList.add("exploded-locked"); elTransportRow.inert = true; }
+    if (elSeek) elSeek.disabled = true;
     if (elMeltdownOverlay) elMeltdownOverlay.hidden = false;
 
     updateTransportUI();
@@ -712,8 +726,9 @@
 
     elVisWrap.classList.remove("exploded", "overheating", "chaos-shake");
     elVisWrap.style.setProperty("--overheat", "0%");
-    if (elDjRack) elDjRack.classList.remove("exploded-locked");
-    if (elTransportRow) elTransportRow.classList.remove("exploded-locked");
+    if (elDjRack) { elDjRack.classList.remove("exploded-locked"); elDjRack.inert = false; }
+    if (elTransportRow) { elTransportRow.classList.remove("exploded-locked"); elTransportRow.inert = false; }
+    if (elSeek) elSeek.disabled = false;
     if (elMeltdownOverlay) elMeltdownOverlay.hidden = true;
 
     applyPreset("normal");
@@ -744,7 +759,7 @@
   }
 
   function startSourceAt(offsetSec) {
-    const buf = fx.reverse ? currentRevBuffer : currentFwdBuffer;
+    const buf = fx.reverse ? ensureReverseBuffer() : currentFwdBuffer;
     if (!buf) return;
     ensureAudioGraph();
     stopSourceNode();
@@ -858,9 +873,8 @@
       ensureAudioGraph();
       const fwd = await audioCtx.decodeAudioData(arr);
       if (seq !== loadSeq) return;
-      const rev = makeReverseBuffer(audioCtx, fwd);
       const normGain = computeNormGain(fwd);
-      const cached = { forward: fwd, reverse: rev, title: track.title, normGain };
+      const cached = { forward: fwd, reverse: null, title: track.title, normGain };
       bufferCache.set(key, cached);
       applyCachedTrack(idx, cached, autoPlay);
     } catch {
@@ -893,9 +907,8 @@
       ensureAudioGraph();
       const fwd = await audioCtx.decodeAudioData(arr);
       if (seq !== loadSeq) return;
-      const rev = makeReverseBuffer(audioCtx, fwd);
       currentFwdBuffer = fwd;
-      currentRevBuffer = rev;
+      currentRevBuffer = null;
       currentNormGain = computeNormGain(fwd);
       if (nodes) nodes.trackNormGain.gain.value = currentNormGain;
       duration = fwd.duration;
@@ -935,9 +948,13 @@
     }
   });
 
-  elStopBtn.addEventListener("click", stopPlayback);
+  elStopBtn.addEventListener("click", () => {
+    if (isExploded) return;
+    stopPlayback();
+  });
 
   elRevBtn.addEventListener("click", () => {
+    if (isExploded) return;
     const wasPlaying = isPlaying;
     fx.reverse = !fx.reverse;
     if (duration > 0) {
@@ -948,12 +965,14 @@
   });
 
   elLoopBtn.addEventListener("click", () => {
+    if (isExploded) return;
     fx.loop = !fx.loop;
     if (currentSource) currentSource.loop = fx.loop;
     updateReadouts();
   });
 
   elJumpBtn.addEventListener("click", () => {
+    if (isExploded) return;
     if (duration <= 0) return;
     const target = Math.random() * Math.max(0.5, duration - 1);
     if (isPlaying) {
@@ -967,6 +986,7 @@
   });
 
   elSeek.addEventListener("input", () => {
+    if (isExploded) return;
     seeking = true;
     syncRangeFill(elSeek);
     if (duration > 0) {
@@ -974,6 +994,7 @@
     }
   });
   elSeek.addEventListener("change", () => {
+    if (isExploded) { seeking = false; return; }
     if (duration > 0) {
       const target = (parseFloat(elSeek.value) / 100) * duration;
       if (isPlaying) {
@@ -991,6 +1012,7 @@
   });
 
   elVol.addEventListener("input", () => {
+    if (isExploded) return;
     fx.volume = parseFloat(elVol.value);
     applyDSP();
   });
@@ -1033,14 +1055,14 @@
   });
 
   // 정밀 DSP 슬라이더 연결
-  elSpeed.addEventListener("input", () => { fx.speed = parseFloat(elSpeed.value); applyDSP(); });
-  elDist.addEventListener("input", () => { fx.dist = parseInt(elDist.value, 10); applyDSP(); });
-  elCrush.addEventListener("input", () => { fx.crush = parseInt(elCrush.value, 10); applyDSP(); });
-  elReverb.addEventListener("input", () => { fx.reverb = parseInt(elReverb.value, 10); applyDSP(); });
-  elEcho.addEventListener("input", () => { fx.echo = parseInt(elEcho.value, 10); applyDSP(); });
-  elPan.addEventListener("input", () => { fx.pan = parseInt(elPan.value, 10); applyDSP(); });
-  elFilterType.addEventListener("change", () => { fx.filterType = elFilterType.value; applyDSP(); });
-  elFilterFreq.addEventListener("input", () => { fx.filterFreq = parseInt(elFilterFreq.value, 10); applyDSP(); });
+  elSpeed.addEventListener("input", () => { if (isExploded) return; fx.speed = parseFloat(elSpeed.value); applyDSP(); });
+  elDist.addEventListener("input", () => { if (isExploded) return; fx.dist = parseInt(elDist.value, 10); applyDSP(); });
+  elCrush.addEventListener("input", () => { if (isExploded) return; fx.crush = parseInt(elCrush.value, 10); applyDSP(); });
+  elReverb.addEventListener("input", () => { if (isExploded) return; fx.reverb = parseInt(elReverb.value, 10); applyDSP(); });
+  elEcho.addEventListener("input", () => { if (isExploded) return; fx.echo = parseInt(elEcho.value, 10); applyDSP(); });
+  elPan.addEventListener("input", () => { if (isExploded) return; fx.pan = parseInt(elPan.value, 10); applyDSP(); });
+  elFilterType.addEventListener("change", () => { if (isExploded) return; fx.filterType = elFilterType.value; applyDSP(); });
+  elFilterFreq.addEventListener("input", () => { if (isExploded) return; fx.filterFreq = parseInt(elFilterFreq.value, 10); applyDSP(); });
 
   // 원클릭 밈 프리셋
   const PRESETS = {
@@ -1053,6 +1075,7 @@
   };
 
   function applyPreset(name) {
+    if (isExploded) return;
     let target;
     if (name === "chaos") {
       const ftypes = ["off", "lowpass", "highpass", "bandpass"];
@@ -1096,6 +1119,7 @@
     let active = false;
     const start = (e) => {
       e.preventDefault();
+      if (isExploded) return;
       if (active) return;
       active = true;
       btn.classList.add("held");
