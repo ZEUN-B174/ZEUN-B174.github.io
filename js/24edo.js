@@ -130,21 +130,6 @@
     }
   ];
 
-  const LEGACY_12_PAIRS = [
-    ["C", "C‡"],
-    ["C#", "C#‡"],
-    ["D", "D‡"],
-    ["D#", "D#‡"],
-    ["E", "E‡"],
-    ["F", "F‡"],
-    ["F#", "F#‡"],
-    ["G", "G‡"],
-    ["G#", "G#‡"],
-    ["A", "A‡"],
-    ["A#", "A#‡"],
-    ["B", "B‡"]
-  ];
-
   // Vector Stein-Zimmermann accidentals (1-bar half-sharp, 2-bar sharp, 3-bar three-quarter-sharp)
   const ACC_SVGS = {
     half: '<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>',
@@ -215,32 +200,32 @@
     }
   ];
 
-  // Octave 4 (C4 ~ B+¼4 / mo4 ~ za#4), A4 = ra4 = 440 Hz (index 18)
+  // Octave 4 (C4 ~ B+¼4 / mo4 ~ za#4), A4 = bel4 = 440 Hz (index 18) — mo–za v2
   const NOTES_24EDO = [
-    { index: 0,  letter: "C", acc: "",       name: "C4",   symbol: "C",   display: "C",            kr: "도",           cents: 0,    isMicro: false, moza: "mo",   mozaBase: "mo",  mozaAbbr: "M",  mozaAltAbbr: "M",  isTritoneAxis: false },
-    { index: 1,  letter: "C", acc: "half",   name: "C+¼4", symbol: "C+¼", display: "반쪽 ♯ (+¼음)", kr: "도 +¼",        cents: 50,   isMicro: true,  moza: "mo#",  mozaBase: "mo",  mozaAbbr: "M#", mozaAltAbbr: "M'", isTritoneAxis: false },
-    { index: 2,  letter: "C", acc: "sharp",  name: "C♯4",  symbol: "C♯",  display: "C♯ / D♭",      kr: "도# / 레b",    cents: 100,  isMicro: false, moza: "ne",   mozaBase: "ne",  mozaAbbr: "N",  mozaAltAbbr: "N",  isTritoneAxis: false },
-    { index: 3,  letter: "C", acc: "threeq", name: "C+¾4", symbol: "C+¾", display: "3/4 ♯ (+¾음)", kr: "도 +¾",        cents: 150,  isMicro: true,  moza: "ne#",  mozaBase: "ne",  mozaAbbr: "N#", mozaAltAbbr: "N'", isTritoneAxis: false },
-    { index: 4,  letter: "D", acc: "",       name: "D4",   symbol: "D",   display: "D",            kr: "레",           cents: 200,  isMicro: false, moza: "pi",   mozaBase: "pi",  mozaAbbr: "P",  mozaAltAbbr: "P",  isTritoneAxis: false },
-    { index: 5,  letter: "D", acc: "half",   name: "D+¼4", symbol: "D+¼", display: "반쪽 ♯ (+¼음)", kr: "레 +¼",        cents: 250,  isMicro: true,  moza: "pi#",  mozaBase: "pi",  mozaAbbr: "P#", mozaAltAbbr: "P'", isTritoneAxis: false },
-    { index: 6,  letter: "D", acc: "sharp",  name: "D♯4",  symbol: "D♯",  display: "D♯ / E♭",      kr: "레# / 미b",    cents: 300,  isMicro: false, moza: "ta",   mozaBase: "ta",  mozaAbbr: "T",  mozaAltAbbr: "T",  isTritoneAxis: false },
-    { index: 7,  letter: "D", acc: "threeq", name: "D+¾4", symbol: "D+¾", display: "3/4 ♯ (+¾음)", kr: "레 +¾",        cents: 350,  isMicro: true,  moza: "ta#",  mozaBase: "ta",  mozaAbbr: "T#", mozaAltAbbr: "T'", isTritoneAxis: false },
-    { index: 8,  letter: "E", acc: "",       name: "E4",   symbol: "E",   display: "E",            kr: "미",           cents: 400,  isMicro: false, moza: "jen",  mozaBase: "jen", mozaAbbr: "J",  mozaAltAbbr: "J",  isTritoneAxis: true  },
-    { index: 9,  letter: "E", acc: "half",   name: "E+¼4", symbol: "E+¼", display: "반쪽 ♯ (+¼음)", kr: "미 +¼ (중립)", cents: 450,  isMicro: true,  moza: "jen#", mozaBase: "jen", mozaAbbr: "J#", mozaAltAbbr: "J'", isTritoneAxis: false },
-    { index: 10, letter: "F", acc: "",       name: "F4",   symbol: "F",   display: "F",            kr: "파",           cents: 500,  isMicro: false, moza: "vo",   mozaBase: "vo",  mozaAbbr: "V",  mozaAltAbbr: "V",  isTritoneAxis: false },
-    { index: 11, letter: "F", acc: "half",   name: "F+¼4", symbol: "F+¼", display: "반쪽 ♯ (+¼음)", kr: "파 +¼",        cents: 550,  isMicro: true,  moza: "vo#",  mozaBase: "vo",  mozaAbbr: "V#", mozaAltAbbr: "V'", isTritoneAxis: false },
-    { index: 12, letter: "F", acc: "sharp",  name: "F♯4",  symbol: "F♯",  display: "F♯ / G♭",      kr: "파# / 솔b",    cents: 600,  isMicro: false, moza: "di",   mozaBase: "di",  mozaAbbr: "D",  mozaAltAbbr: "D",  isTritoneAxis: false },
-    { index: 13, letter: "F", acc: "threeq", name: "F+¾4", symbol: "F+¾", display: "3/4 ♯ (+¾음)", kr: "파 +¾",        cents: 650,  isMicro: true,  moza: "di#",  mozaBase: "di",  mozaAbbr: "D#", mozaAltAbbr: "D'", isTritoneAxis: false },
-    { index: 14, letter: "G", acc: "",       name: "G4",   symbol: "G",   display: "G",            kr: "솔",           cents: 700,  isMicro: false, moza: "lo",   mozaBase: "lo",  mozaAbbr: "L",  mozaAltAbbr: "L",  isTritoneAxis: false },
-    { index: 15, letter: "G", acc: "half",   name: "G+¼4", symbol: "G+¼", display: "반쪽 ♯ (+¼음)", kr: "솔 +¼",        cents: 750,  isMicro: true,  moza: "lo#",  mozaBase: "lo",  mozaAbbr: "L#", mozaAltAbbr: "L'", isTritoneAxis: false },
-    { index: 16, letter: "G", acc: "sharp",  name: "G♯4",  symbol: "G♯",  display: "G♯ / A♭",      kr: "솔# / 라b",    cents: 800,  isMicro: false, moza: "fe",   mozaBase: "fe",  mozaAbbr: "F",  mozaAltAbbr: "F",  isTritoneAxis: false },
-    { index: 17, letter: "G", acc: "threeq", name: "G+¾4", symbol: "G+¾", display: "3/4 ♯ (+¾음)", kr: "솔 +¾",        cents: 850,  isMicro: true,  moza: "fe#",  mozaBase: "fe",  mozaAbbr: "F#", mozaAltAbbr: "F'", isTritoneAxis: false },
-    { index: 18, letter: "A", acc: "",       name: "A4",   symbol: "A",   display: "A (440Hz)",    kr: "라",           cents: 900,  isMicro: false, moza: "ra",   mozaBase: "ra",  mozaAbbr: "R",  mozaAltAbbr: "R",  isTritoneAxis: false },
-    { index: 19, letter: "A", acc: "half",   name: "A+¼4", symbol: "A+¼", display: "반쪽 ♯ (+¼음)", kr: "라 +¼",        cents: 950,  isMicro: true,  moza: "ra#",  mozaBase: "ra",  mozaAbbr: "R#", mozaAltAbbr: "R'", isTritoneAxis: false },
-    { index: 20, letter: "A", acc: "sharp",  name: "A♯4",  symbol: "A♯",  display: "A♯ / B♭",      kr: "라# / 시b",    cents: 1000, isMicro: false, moza: "bel",  mozaBase: "bel", mozaAbbr: "B",  mozaAltAbbr: "B",  isTritoneAxis: true  },
-    { index: 21, letter: "A", acc: "threeq", name: "A+¾4", symbol: "A+¾", display: "3/4 ♯ (+¾음)", kr: "라 +¾",        cents: 1050, isMicro: true,  moza: "bel#", mozaBase: "bel", mozaAbbr: "B#", mozaAltAbbr: "B'", isTritoneAxis: false },
-    { index: 22, letter: "B", acc: "",       name: "B4",   symbol: "B",   display: "B",            kr: "시",           cents: 1100, isMicro: false, moza: "za",   mozaBase: "za",  mozaAbbr: "Z",  mozaAltAbbr: "Z",  isTritoneAxis: false },
-    { index: 23, letter: "B", acc: "half",   name: "B+¼4", symbol: "B+¼", display: "반쪽 ♯ (+¼음)", kr: "시 +¼ (중립)", cents: 1150, isMicro: true,  moza: "za#",  mozaBase: "za",  mozaAbbr: "Z#", mozaAltAbbr: "Z'", isTritoneAxis: false }
+    { index: 0,  letter: "C", acc: "",       name: "C4",   symbol: "C",   display: "C",            kr: "도",           cents: 0,    isMicro: false, moza: "mo",   mozaBase: "mo",  mozaAbbr: "M",  mozaAltAbbr: "M"  },
+    { index: 1,  letter: "C", acc: "half",   name: "C+¼4", symbol: "C+¼", display: "반쪽 ♯ (+¼음)", kr: "도 +¼",        cents: 50,   isMicro: true,  moza: "mo#",  mozaBase: "mo",  mozaAbbr: "M#", mozaAltAbbr: "M'" },
+    { index: 2,  letter: "C", acc: "sharp",  name: "C♯4",  symbol: "C♯",  display: "C♯ / D♭",      kr: "도# / 레b",    cents: 100,  isMicro: false, moza: "ne",   mozaBase: "ne",  mozaAbbr: "N",  mozaAltAbbr: "N"  },
+    { index: 3,  letter: "C", acc: "threeq", name: "C+¾4", symbol: "C+¾", display: "3/4 ♯ (+¾음)", kr: "도 +¾",        cents: 150,  isMicro: true,  moza: "ne#",  mozaBase: "ne",  mozaAbbr: "N#", mozaAltAbbr: "N'" },
+    { index: 4,  letter: "D", acc: "",       name: "D4",   symbol: "D",   display: "D",            kr: "레",           cents: 200,  isMicro: false, moza: "ra",   mozaBase: "ra",  mozaAbbr: "R",  mozaAltAbbr: "R"  },
+    { index: 5,  letter: "D", acc: "half",   name: "D+¼4", symbol: "D+¼", display: "반쪽 ♯ (+¼음)", kr: "레 +¼",        cents: 250,  isMicro: true,  moza: "ra#",  mozaBase: "ra",  mozaAbbr: "R#", mozaAltAbbr: "R'" },
+    { index: 6,  letter: "D", acc: "sharp",  name: "D♯4",  symbol: "D♯",  display: "D♯ / E♭",      kr: "레# / 미b",    cents: 300,  isMicro: false, moza: "fe",   mozaBase: "fe",  mozaAbbr: "F",  mozaAltAbbr: "F"  },
+    { index: 7,  letter: "D", acc: "threeq", name: "D+¾4", symbol: "D+¾", display: "3/4 ♯ (+¾음)", kr: "레 +¾",        cents: 350,  isMicro: true,  moza: "fe#",  mozaBase: "fe",  mozaAbbr: "F#", mozaAltAbbr: "F'" },
+    { index: 8,  letter: "E", acc: "",       name: "E4",   symbol: "E",   display: "E",            kr: "미",           cents: 400,  isMicro: false, moza: "pi",   mozaBase: "pi",  mozaAbbr: "P",  mozaAltAbbr: "P"  },
+    { index: 9,  letter: "E", acc: "half",   name: "E+¼4", symbol: "E+¼", display: "반쪽 ♯ (+¼음)", kr: "미 +¼ (중립)", cents: 450,  isMicro: true,  moza: "pi#",  mozaBase: "pi",  mozaAbbr: "P#", mozaAltAbbr: "P'" },
+    { index: 10, letter: "F", acc: "",       name: "F4",   symbol: "F",   display: "F",            kr: "파",           cents: 500,  isMicro: false, moza: "ta",   mozaBase: "ta",  mozaAbbr: "T",  mozaAltAbbr: "T"  },
+    { index: 11, letter: "F", acc: "half",   name: "F+¼4", symbol: "F+¼", display: "반쪽 ♯ (+¼음)", kr: "파 +¼",        cents: 550,  isMicro: true,  moza: "ta#",  mozaBase: "ta",  mozaAbbr: "T#", mozaAltAbbr: "T'" },
+    { index: 12, letter: "F", acc: "sharp",  name: "F♯4",  symbol: "F♯",  display: "F♯ / G♭",      kr: "파# / 솔b",    cents: 600,  isMicro: false, moza: "lo",   mozaBase: "lo",  mozaAbbr: "L",  mozaAltAbbr: "L"  },
+    { index: 13, letter: "F", acc: "threeq", name: "F+¾4", symbol: "F+¾", display: "3/4 ♯ (+¾음)", kr: "파 +¾",        cents: 650,  isMicro: true,  moza: "lo#",  mozaBase: "lo",  mozaAbbr: "L#", mozaAltAbbr: "L'" },
+    { index: 14, letter: "G", acc: "",       name: "G4",   symbol: "G",   display: "G",            kr: "솔",           cents: 700,  isMicro: false, moza: "jen",  mozaBase: "jen", mozaAbbr: "J",  mozaAltAbbr: "J"  },
+    { index: 15, letter: "G", acc: "half",   name: "G+¼4", symbol: "G+¼", display: "반쪽 ♯ (+¼음)", kr: "솔 +¼",        cents: 750,  isMicro: true,  moza: "jen#", mozaBase: "jen", mozaAbbr: "J#", mozaAltAbbr: "J'" },
+    { index: 16, letter: "G", acc: "sharp",  name: "G♯4",  symbol: "G♯",  display: "G♯ / A♭",      kr: "솔# / 라b",    cents: 800,  isMicro: false, moza: "vo",   mozaBase: "vo",  mozaAbbr: "V",  mozaAltAbbr: "V"  },
+    { index: 17, letter: "G", acc: "threeq", name: "G+¾4", symbol: "G+¾", display: "3/4 ♯ (+¾음)", kr: "솔 +¾",        cents: 850,  isMicro: true,  moza: "vo#",  mozaBase: "vo",  mozaAbbr: "V#", mozaAltAbbr: "V'" },
+    { index: 18, letter: "A", acc: "",       name: "A4",   symbol: "A",   display: "A (440Hz)",    kr: "라",           cents: 900,  isMicro: false, moza: "bel",  mozaBase: "bel", mozaAbbr: "B",  mozaAltAbbr: "B"  },
+    { index: 19, letter: "A", acc: "half",   name: "A+¼4", symbol: "A+¼", display: "반쪽 ♯ (+¼음)", kr: "라 +¼",        cents: 950,  isMicro: true,  moza: "bel#", mozaBase: "bel", mozaAbbr: "B#", mozaAltAbbr: "B'" },
+    { index: 20, letter: "A", acc: "sharp",  name: "A♯4",  symbol: "A♯",  display: "A♯ / B♭",      kr: "라# / 시b",    cents: 1000, isMicro: false, moza: "di",   mozaBase: "di",  mozaAbbr: "D",  mozaAltAbbr: "D"  },
+    { index: 21, letter: "A", acc: "threeq", name: "A+¾4", symbol: "A+¾", display: "3/4 ♯ (+¾음)", kr: "라 +¾",        cents: 1050, isMicro: true,  moza: "di#",  mozaBase: "di",  mozaAbbr: "D#", mozaAltAbbr: "D'" },
+    { index: 22, letter: "B", acc: "",       name: "B4",   symbol: "B",   display: "B",            kr: "시",           cents: 1100, isMicro: false, moza: "za",   mozaBase: "za",  mozaAbbr: "Z",  mozaAltAbbr: "Z"  },
+    { index: 23, letter: "B", acc: "half",   name: "B+¼4", symbol: "B+¼", display: "반쪽 ♯ (+¼음)", kr: "시 +¼ (중립)", cents: 1150, isMicro: true,  moza: "za#",  mozaBase: "za",  mozaAbbr: "Z#", mozaAltAbbr: "Z'" }
   ];
   NOTES_24EDO.forEach((n) => {
     n.octave = 4;
@@ -334,8 +319,6 @@
   const elChordPresetList = $("chordPresetList");
   const elScalePresetList = $("scalePresetList");
   const elPresetReadout = $("presetReadout");
-  const elMozaRefTableBody = $("mozaRefTableBody");
-  const elGuideExampleGrid = $("guideExampleGrid");
 
   const elInspectName = $("inspectNoteName");
   const elInspectAlt = $("inspectAltName");
@@ -919,7 +902,7 @@
       elGuideToggleMoza.classList.toggle("active", moza);
     }
     if (elTuningRefTag) {
-      elTuningRefTag.textContent = moza ? "ra4 = 440Hz · 50¢" : "A4 = 440Hz · 50¢";
+      elTuningRefTag.textContent = moza ? "bel4 = 440Hz · 50¢" : "A4 = 440Hz · 50¢";
     }
     document.querySelectorAll("[data-diff-sub]").forEach((el) => {
       const d = DIFFICULTIES[el.dataset.diffSub];
@@ -946,12 +929,12 @@
     }
     if (elBinStdDesc) {
       elBinStdDesc.textContent = moza
-        ? "보조표(#) 없는 12개 독립 기본음(mo, ne, pi, ta, jen, ...) 중 하나입니다."
+        ? "보조표(#) 없는 12개 독립 기본음(mo, ne, ra, fe, pi, ...) 중 하나입니다."
         : "우리가 평소 피아노에서 듣는 친숙한 12개 반음(C, C#, D, D# 등) 중 하나입니다.";
     }
     if (elBinMicroDesc) {
       elBinMicroDesc.textContent = moza
-        ? "기본음에서 정확히 +50¢ 올린 사분음(mo#, ne#, pi#, ta#, ...) 중 하나입니다."
+        ? "기본음에서 정확히 +50¢ 올린 사분음(mo#, ne#, ra#, fe#, ...) 중 하나입니다."
         : "반음 사이 틈새에 위치한 쿼터톤 미분음(도 +¼, 레 +¼ 등 미세음)입니다.";
     }
   }
@@ -1395,11 +1378,9 @@
       elInspectType.textContent = n.isMicro ? "사분음 +50¢ (홀수 스텝 · #)" : "기본음 (짝수 스텝 · 12-EDO)";
       elInspectType.classList.toggle("amber", n.isMicro);
       elInspectType.classList.toggle("cyan", !n.isMicro);
-      elInspectComment.textContent = n.isTritoneAxis
-        ? "증4도(Tritone) 받침 대칭 중심축 (3글자 음절)"
-        : n.isMicro
-          ? `${n.mozaBase}에서 +50¢ 올림 (쿼터톤)`
-          : "독립 초성 기본음 (기존 12-EDO와 일치)";
+      elInspectComment.textContent = n.isMicro
+        ? `${n.mozaBase}에서 +50¢ 올림 (쿼터톤)`
+        : "독립 초성 기본음 (기존 12-EDO와 일치)";
     } else {
       elInspectAlt.textContent = `${n.display} · ${n.kr} · mo–za: ${n.moza}${n.octave}`;
       elInspectType.textContent = n.isMicro ? "24-EDO 쿼터톤 미분음" : "12-EDO 표준 음";
@@ -1510,7 +1491,7 @@
     }, 1000);
   }
 
-  // 7b. Chord & 24-EDO Scale Presets + Guide Reference Table
+  // 7b. Chord & 24-EDO Scale Presets
   function getPresetNotes(preset, baseOct) {
     return preset.steps.map((step) => createNoteInstance(step % 24, baseOct + Math.floor(step / 24)));
   }
@@ -1630,76 +1611,6 @@
     }
   }
 
-  function renderGuideMozaTable() {
-    if (!elMozaRefTableBody) return;
-    elMozaRefTableBody.innerHTML = "";
-
-    for (let i = 0; i < 12; i++) {
-      const even = NOTES_24EDO[i * 2];
-      const odd = NOTES_24EDO[i * 2 + 1];
-      const [legacyEven, legacyOdd] = LEGACY_12_PAIRS[i];
-      const tr = document.createElement("tr");
-      if (even.isTritoneAxis) tr.className = "is-tritone-row";
-
-      const axisPill = even.isTritoneAxis
-        ? `<span class="edo-axis-pill">축</span>`
-        : "";
-
-      tr.innerHTML = `
-        <td>${even.index} / ${odd.index}</td>
-        <td>${even.cents}¢ / ${odd.cents}¢</td>
-        <td>${legacyEven} / ${legacyOdd}</td>
-        <td><button type="button" class="edo-ref-play" data-step="${even.index}" title="${even.moza}4 (${even.freq.toFixed(1)} Hz) 재생">${even.moza}${axisPill}</button></td>
-        <td><button type="button" class="edo-ref-play is-micro" data-step="${odd.index}" title="${odd.moza}4 (${odd.freq.toFixed(1)} Hz) 재생">${odd.moza}</button></td>
-        <td><code>${even.mozaAbbr}</code> / <code>${odd.mozaAbbr}</code></td>
-      `;
-      elMozaRefTableBody.appendChild(tr);
-    }
-
-    elMozaRefTableBody.querySelectorAll(".edo-ref-play").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const step = Number(btn.dataset.step);
-        const n = createNoteInstance(step, 4);
-        playTone(n.freq, 0.85);
-        btn.classList.add("is-playing");
-        setTimeout(() => btn.classList.remove("is-playing"), 350);
-      });
-    });
-  }
-
-  function renderGuideExamples() {
-    if (!elGuideExampleGrid) return;
-    elGuideExampleGrid.innerHTML = "";
-
-    LAB_PRESETS.forEach((preset) => {
-      const card = document.createElement("div");
-      card.className = "edo-example-card";
-      const noteText = preset.steps
-        .map((s) => NOTES_24EDO[s % 24].moza)
-        .join(" – ");
-      const typeLabel = preset.type === "chord" ? "CHORD" : "SCALE";
-      card.innerHTML = `
-        <div class="edo-example-head">
-          <span class="edo-example-title">${C.escapeHtml(preset.name)}</span>
-          <span class="edo-example-type${preset.type === "scale" ? " is-scale" : ""}">${typeLabel}</span>
-        </div>
-        <div class="edo-example-notes">${C.escapeHtml(noteText)}</div>
-        <div class="edo-example-actions">
-          <button type="button" class="btn-retro primary" data-ex-play="${preset.id}">▶ 바로 듣기</button>
-          <button type="button" class="btn-retro" data-ex-lab="${preset.id}">건반에서 보기 →</button>
-        </div>
-      `;
-      elGuideExampleGrid.appendChild(card);
-    });
-
-    elGuideExampleGrid.querySelectorAll("[data-ex-play]").forEach((btn) => {
-      btn.addEventListener("click", () => playPreset(btn.dataset.exPlay, { switchToLab: false }));
-    });
-    elGuideExampleGrid.querySelectorAll("[data-ex-lab]").forEach((btn) => {
-      btn.addEventListener("click", () => playPreset(btn.dataset.exLab, { switchToLab: true }));
-    });
-  }
-
   // 8. Event Wiring & Init
   [elTabTest, elTabLab, elTabGuide].forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
@@ -1759,8 +1670,6 @@
 
   updateNotationLabels();
   setDifficulty("easy", false);
-  renderGuideMozaTable();
-  renderGuideExamples();
   renderLabKeyboard(true);
   renderLabPresets();
   renderPresetReadout(activePresetId);

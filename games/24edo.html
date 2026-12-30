@@ -301,7 +301,10 @@
                   <span class="edo-preset-title">화음 · 24-EDO 스케일 프리셋</span>
                   <span id="presetRootTag" class="edo-preset-root">기준: C4</span>
                 </div>
-                <button type="button" id="presetStopBtn" class="btn-retro" hidden>■ 정지</button>
+                <div class="edo-preset-head-actions">
+                  <a class="btn-retro" href="https://zeun-b174.github.io/ZASARI-24EDO/moza.html" target="_blank" rel="noopener">mo–za 배우기 ↗</a>
+                  <button type="button" id="presetStopBtn" class="btn-retro" hidden>■ 정지</button>
+                </div>
               </div>
               <div class="edo-preset-groups">
                 <div class="edo-preset-group" data-preset-group="chord">
@@ -376,86 +379,30 @@ f(n) = 440 × 2^((n - 18) / 24) [Hz]</pre>
           <section class="win-inset">
             <div class="pane-section-title">
               <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="doc" data-size="12"></span> CUSTOM_NOTATION // mo-za.txt</span>
-              <button type="button" id="guideToggleMozaBtn" class="btn-retro">mo–za 표기로 전환</button>
+              <span class="edo-moza-badge">ZASARI 24-EDO</span>
             </div>
 
             <h2 class="edo-guide-head">24-EDO 커스텀 음이름 체계 (<code>mo</code>–<code>za</code>)</h2>
             <p class="edo-guide-p">
-              12개 반음(짝수 스텝)에 각각 고유한 음이름을 부여하고, 24-EDO의 사분음(홀수 스텝, +50¢)에만 단일 보조표(<code>#</code>)를 붙이는
-              순수 ASCII 미분음 표기 체계입니다. 특수 유니코드 기호 없이 키보드만으로 24음 전체를 명확하게 구분하고 입으로 부를 수 있습니다.
+              12개 반음(짝수 스텝)마다 고유한 초성·음절을 부여하고, 사분음(+50¢)에만 단일 보조표(<code>#</code>)를 붙이는 순수 ASCII 미분음 표기 체계입니다.
+              상세 원리, 인터랙티브 대응표, 텍스트 악보 플레이어, 암기·청음 트레이너는 <strong>ZASARI 자작곡 채널 홈페이지</strong>에서 이용할 수 있습니다.
             </p>
 
-            <div class="edo-principle-grid">
-              <div class="edo-principle-card">
-                <strong>01. 이명동음 최소화</strong>
-                <span>12개 기본음이 독립되어 모든 24음이 최대 1개의 보조표(<code>#</code>)만으로 표기됩니다.</span>
-              </div>
-              <div class="edo-principle-card">
-                <strong>02. 12개 고유 초성</strong>
-                <span><code>m, n, p, t, j, v, d, l, f, r, b, z</code>로 시작해 1글자 약어에서 충돌이 없습니다.</span>
-              </div>
-              <div class="edo-principle-card">
-                <strong>03. 인접 모음 분리</strong>
-                <span>옥타브 경계(<code>za → mo</code>)까지 포함해 연속된 반음끼리 모음이 겹치지 않습니다.</span>
-              </div>
-              <div class="edo-principle-card is-axis">
-                <strong>04. 증4도 받침 대칭</strong>
-                <span>받침이 들어간 3글자 음절 <code>jen</code>(400¢)과 <code>bel</code>(1000¢)이 옥타브의 중심축 역할을 합니다.</span>
-              </div>
-              <div class="edo-principle-card">
-                <strong>05. 보조표 # 재정의</strong>
-                <span>반음 개념이 기본 음이름에 흡수되었으므로 <code>#</code>은 오직 <strong>+50¢(사분음 올림)</strong> 전용입니다.</span>
-              </div>
+            <ul class="edo-moza-summary">
+              <li><strong>12개 독립 기본음 (<code>mo</code>–<code>za</code>)</strong> — 고유 초성(<code>m,n,r,f,p,t,l,j,v,b,d,z</code>) &amp; 인접 모음 분리로 약어 충돌 없이 발음 가능</li>
+              <li><strong><code>#</code> = +50¢ 전용</strong> — 반음 개념이 기본음에 흡수되어 모든 24음이 최대 1개 보조표로 표기됨</li>
+              <li><strong>기준 피치 &amp; 옥타브 표기</strong> — 음이름 + <code>#</code> + 옥타브 순 (<code>mo4 = C4 · 261.63 Hz</code>, <code>bel4 = A4 · 440 Hz</code>)</li>
+            </ul>
+
+            <div class="edo-moza-strip" aria-label="mo-za 12개 기본음">
+              <span>mo</span><span>ne</span><span>ra</span><span>fe</span><span>pi</span><span>ta</span><span>lo</span><span>jen</span><span>vo</span><span>bel</span><span>di</span><span>za</span>
             </div>
 
-            <div class="edo-guide-grid">
-              <div class="edo-guide-box">
-                <h3 class="cyan"><span class="edo-dot-std"></span> 옥타브 표기 규칙</h3>
-                <p class="edo-guide-p" style="font-size:12px;">
-                  <strong>음이름 + 보조표 + 옥타브 숫자</strong> 순서를 따릅니다.
-                </p>
-                <div class="edo-rule-samples">
-                  <span><code>mo4</code> = C4 (261.63 Hz)</span>
-                  <span><code>mo#4</code> = C4 +50¢</span>
-                  <span><code>ra4</code> = A4 (440 Hz)</span>
-                  <span><code>bel#3</code> = A#3 +50¢</span>
-                </div>
-              </div>
-              <div class="edo-guide-box">
-                <h3 class="amber"><span class="edo-dot-micro"></span> 1글자 약어 사용 시 주의</h3>
-                <p class="edo-guide-p" style="font-size:12px;">
-                  전체 음절(<code>di#</code>, <code>fe#</code>, <code>bel#</code>)은 12-EDO와 완전히 분리되지만,
-                  1글자 약어(<code>D#</code>, <code>F#</code>, <code>B#</code>)는 기존 샵 표기와 겹칠 수 있습니다.
-                  약어 위주 환경에서는 <code>'</code> 또는 <code>^</code>(예: <code>D'</code>, <code>F'</code>, <code>B'</code> / <code>D^</code>, <code>F^</code>, <code>B^</code>)로 대체할 수 있습니다.
-                </p>
-              </div>
+            <div class="edo-moza-links">
+              <button type="button" id="guideToggleMozaBtn" class="btn-retro">mo–za 표기로 전환</button>
+              <a class="btn-retro primary" href="https://zeun-b174.github.io/ZASARI-24EDO/moza.html" target="_blank" rel="noopener">ZASARI에서 mo–za 자세히 배우기 ↗</a>
+              <a class="btn-retro" href="https://zeun-b174.github.io/ZASARI-24EDO/" target="_blank" rel="noopener">ZASARI 자작곡 채널 홈페이지 ↗</a>
             </div>
-
-            <div class="edo-guide-subhead">
-              <span>24-EDO 전체 대응표 (기준: <code>C4 = mo4 = 261.63 Hz</code>, 1스텝 = 50¢)</span>
-              <span class="edo-guide-hint">※ 기본음/사분음 버튼을 클릭하면 4옥타브 해당 음이 바로 재생됩니다.</span>
-            </div>
-            <div class="edo-table-wrap">
-              <table class="edo-ref-table" id="mozaRefTable">
-                <thead>
-                  <tr>
-                    <th>스텝</th>
-                    <th>센트</th>
-                    <th>기존 12-EDO</th>
-                    <th>기본음 (짝수)</th>
-                    <th>사분음 +50¢ (홀수)</th>
-                    <th>1글자 약어</th>
-                  </tr>
-                </thead>
-                <tbody id="mozaRefTableBody"></tbody>
-              </table>
-            </div>
-
-            <div class="edo-guide-subhead" style="margin-top:16px;">
-              <span>실전 표기 예시 (<code>mo</code> 근음 기준)</span>
-              <span class="edo-guide-hint">※ 카드를 눌러 바로 청음하거나 건반 탭에서 확인할 수 있습니다.</span>
-            </div>
-            <div id="guideExampleGrid" class="edo-example-grid"></div>
           </section>
         </div>
 
