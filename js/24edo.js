@@ -30,7 +30,7 @@
       shortLabel: "1옥타브",
       octaves: [4],
       rangeText: "C4 ~ B+¼4",
-      moneraRangeText: "mo4 ~ za#4",
+      moneraRangeText: "mo4 ~ ze#4",
       subStandard: "1옥타브 · C4",
       subMonera: "1옥타브 · mo4",
       count: 24,
@@ -41,9 +41,9 @@
       shortLabel: "2옥타브",
       octaves: [3, 4],
       rangeText: "C3 ~ B+¼4",
-      moneraRangeText: "mo3 ~ za#4",
+      moneraRangeText: "mo3 ~ ze#4",
       subStandard: "2옥타브 · C3~B4",
-      subMonera: "2옥타브 · mo3~za4",
+      subMonera: "2옥타브 · mo3~ze4",
       count: 48,
       desc: "3~4옥타브(C3~B+¼4) 범위에서 무작위로 출제됩니다."
     },
@@ -52,9 +52,9 @@
       shortLabel: "3옥타브",
       octaves: [3, 4, 5],
       rangeText: "C3 ~ B+¼5",
-      moneraRangeText: "mo3 ~ za#5",
+      moneraRangeText: "mo3 ~ ze#5",
       subStandard: "3옥타브 · C3~B5",
-      subMonera: "3옥타브 · mo3~za5",
+      subMonera: "3옥타브 · mo3~ze5",
       count: 72,
       desc: "3~5옥타브(C3~B+¼5) 넓은 음역에서 출제됩니다."
     },
@@ -63,9 +63,9 @@
       shortLabel: "5옥타브",
       octaves: [2, 3, 4, 5, 6],
       rangeText: "C2 ~ B+¼6",
-      moneraRangeText: "mo2 ~ za#6",
+      moneraRangeText: "mo2 ~ ze#6",
       subStandard: "5옥타브 · C2~B6",
-      subMonera: "5옥타브 · mo2~za6",
+      subMonera: "5옥타브 · mo2~ze6",
       count: 120,
       desc: "극저음 C2부터 초고음 B+¼6까지 5옥타브 전 범위에서 출제됩니다."
     }
@@ -125,8 +125,8 @@
       id: "hijaz24",
       type: "scale",
       name: "히자즈 (Hijaz 24-EDO)",
-      steps: [0, 3, 8, 10, 14, 17, 20, 24],
-      desc: "150¢–400¢ 증2도 도약이 돋보이는 미분음 히자즈"
+      steps: [0, 2, 8, 10, 14, 17, 20, 24],
+      desc: "아래 Jins Hijaz(ne–pi) + 위 Jins Rast(vo# 850¢) 정석 마캄 히자즈"
     }
   ];
 
@@ -200,7 +200,7 @@
     }
   ];
 
-  // Octave 4 (C4 ~ B+¼4 / mo4 ~ za#4), A4 = bel4 = 440 Hz (index 18) — Monera v2
+  // Octave 4 (C4 ~ B+¼4 / mo4 ~ ze#4), A4 = bel4 = 440 Hz (index 18) — Monera v2
   const NOTES_24EDO = [
     { index: 0,  letter: "C", acc: "",       name: "C4",   symbol: "C",   display: "C",            kr: "도",           cents: 0,    isMicro: false, monera: "mo",   moneraBase: "mo",  moneraAbbr: "M",  moneraAltAbbr: "M"  },
     { index: 1,  letter: "C", acc: "half",   name: "C+¼4", symbol: "C+¼", display: "반쪽 ♯ (+¼음)", kr: "도 +¼",        cents: 50,   isMicro: true,  monera: "mo#",  moneraBase: "mo",  moneraAbbr: "M#", moneraAltAbbr: "M'" },
@@ -224,8 +224,8 @@
     { index: 19, letter: "A", acc: "half",   name: "A+¼4", symbol: "A+¼", display: "반쪽 ♯ (+¼음)", kr: "라 +¼",        cents: 950,  isMicro: true,  monera: "bel#", moneraBase: "bel", moneraAbbr: "B#", moneraAltAbbr: "B'" },
     { index: 20, letter: "A", acc: "sharp",  name: "A♯4",  symbol: "A♯",  display: "A♯ / B♭",      kr: "라# / 시b",    cents: 1000, isMicro: false, monera: "di",   moneraBase: "di",  moneraAbbr: "D",  moneraAltAbbr: "D"  },
     { index: 21, letter: "A", acc: "threeq", name: "A+¾4", symbol: "A+¾", display: "3/4 ♯ (+¾음)", kr: "라 +¾",        cents: 1050, isMicro: true,  monera: "di#",  moneraBase: "di",  moneraAbbr: "D#", moneraAltAbbr: "D'" },
-    { index: 22, letter: "B", acc: "",       name: "B4",   symbol: "B",   display: "B",            kr: "시",           cents: 1100, isMicro: false, monera: "za",   moneraBase: "za",  moneraAbbr: "Z",  moneraAltAbbr: "Z"  },
-    { index: 23, letter: "B", acc: "half",   name: "B+¼4", symbol: "B+¼", display: "반쪽 ♯ (+¼음)", kr: "시 +¼ (중립)", cents: 1150, isMicro: true,  monera: "za#",  moneraBase: "za",  moneraAbbr: "Z#", moneraAltAbbr: "Z'" }
+    { index: 22, letter: "B", acc: "",       name: "B4",   symbol: "B",   display: "B",            kr: "시",           cents: 1100, isMicro: false, monera: "ze",   moneraBase: "ze",  moneraAbbr: "Z",  moneraAltAbbr: "Z"  },
+    { index: 23, letter: "B", acc: "half",   name: "B+¼4", symbol: "B+¼", display: "반쪽 ♯ (+¼음)", kr: "시 +¼ (중립)", cents: 1150, isMicro: true,  monera: "ze#",  moneraBase: "ze",  moneraAbbr: "Z#", moneraAltAbbr: "Z'" }
   ];
   NOTES_24EDO.forEach((n) => {
     n.octave = 4;
@@ -914,7 +914,7 @@
     if (elPadRangeTag) elPadRangeTag.textContent = `출제: ${rangeText} (${diff.shortLabel})`;
     if (elPadTitleSymbol) {
       elPadTitleSymbol.innerHTML = monera
-        ? "PITCH_PAD // mo ~ za# (음이름 선택)"
+        ? "PITCH_PAD // mo ~ ze# (음이름 선택)"
         : `PITCH_PAD // C ~ B${ACC_SVGS.half} (음이름 선택)`;
     }
     if (elPadLegendStd) {
@@ -924,7 +924,7 @@
     }
     if (elPadLegendMicro) {
       elPadLegendMicro.innerHTML = monera
-        ? `<span class="edo-dot-micro"></span>위단(오렌지 · #): 사분음 +50¢ (mo#–za# · 홀수 스텝)`
+        ? `<span class="edo-dot-micro"></span>위단(오렌지 · #): 사분음 +50¢ (mo#–ze# · 홀수 스텝)`
         : `<span class="edo-dot-micro"></span>위단(오렌지 · ${ACC_SVGS.half}): 24-EDO 쿼터톤 미분음 (+50¢ / +150¢)`;
     }
     if (elBinStdDesc) {
