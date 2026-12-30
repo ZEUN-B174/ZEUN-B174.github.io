@@ -39,6 +39,13 @@
         <button type="button" id="tabGuideBtn" class="btn-retro" role="tab" data-tab="guide" aria-selected="false" aria-controls="guideView"><span data-icon="doc" data-size="12"></span> 원리 · 표기법</button>
       </div>
       <div class="edo-audio-bar">
+        <div class="edo-notation-wrap">
+          <span class="edo-notation-label">표기</span>
+          <div class="edo-notation-group" role="group" aria-label="음이름 표기 체계">
+            <button type="button" id="notationStdBtn" class="edo-notation-btn is-active" data-notation="standard" aria-pressed="true">C–B</button>
+            <button type="button" id="notationMozaBtn" class="edo-notation-btn" data-notation="moza" aria-pressed="false">mo–za</button>
+          </div>
+        </div>
         <label class="edo-audio-label" for="timbreSelect">
           <span data-icon="wave" data-size="12"></span>
           <span>음색</span>
@@ -66,7 +73,7 @@
       </div>
       <span class="mono" style="color:var(--muted);">URL</span>
       <input type="text" class="address-input" value="https://zeun-b174.github.io/games/24edo.html" aria-label="현재 페이지 URL" readonly />
-      <span class="pixel-tag">A4 = 440Hz · 50¢</span>
+      <span id="tuningRefTag" class="pixel-tag">A4 = 440Hz · 50¢</span>
     </div>
 
     <!-- 2단 탐색기 본문 -->
@@ -116,19 +123,19 @@
               <div class="edo-diff-group" role="group" aria-label="난이도 선택">
                 <button type="button" id="diffEasyBtn" class="edo-diff-btn is-active" data-difficulty="easy" aria-pressed="true">
                   <span class="edo-diff-name">쉬움</span>
-                  <span class="edo-diff-sub">1옥타브 · C4</span>
+                  <span class="edo-diff-sub" data-diff-sub="easy">1옥타브 · C4</span>
                 </button>
                 <button type="button" id="diffNormalBtn" class="edo-diff-btn" data-difficulty="normal" aria-pressed="false">
                   <span class="edo-diff-name">보통</span>
-                  <span class="edo-diff-sub">2옥타브 · C3~B4</span>
+                  <span class="edo-diff-sub" data-diff-sub="normal">2옥타브 · C3~B4</span>
                 </button>
                 <button type="button" id="diffHardBtn" class="edo-diff-btn" data-difficulty="hard" aria-pressed="false">
                   <span class="edo-diff-name">어려움</span>
-                  <span class="edo-diff-sub">3옥타브 · C3~B5</span>
+                  <span class="edo-diff-sub" data-diff-sub="hard">3옥타브 · C3~B5</span>
                 </button>
                 <button type="button" id="diffExtremeBtn" class="edo-diff-btn is-extreme" data-difficulty="extreme" aria-pressed="false">
                   <span class="edo-diff-name">극한</span>
-                  <span class="edo-diff-sub">5옥타브 · C2~B6</span>
+                  <span class="edo-diff-sub" data-diff-sub="extreme">5옥타브 · C2~B6</span>
                 </button>
               </div>
             </div>
@@ -200,12 +207,12 @@
 
           <section class="win-inset">
             <div class="pane-section-title">
-              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> <span class="edo-symbol">PITCH_PAD // C ~ B<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg> (음이름 선택)</span></span>
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="music" data-size="12"></span> <span id="padTitleSymbol" class="edo-symbol">PITCH_PAD // C ~ B<svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg> (음이름 선택)</span></span>
               <span id="padRangeTag">출제: C4 ~ B+¼4 (A4=440Hz)</span>
             </div>
             <div class="edo-pad-legend">
-              <span><span class="edo-dot-std"></span>아래단(아이보리/차콜): 기존 12-EDO 표준 음 (0 / 100¢)</span>
-              <span><span class="edo-dot-micro"></span>위단(오렌지 · <svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>): 24-EDO 쿼터톤 미분음 (+50¢ / +150¢)</span>
+              <span id="padLegendStd"><span class="edo-dot-std"></span>아래단(아이보리/차콜): 기존 12-EDO 표준 음 (0 / 100¢)</span>
+              <span id="padLegendMicro"><span class="edo-dot-micro"></span>위단(오렌지 · <svg class="edo-acc" viewBox="0 0 10 14" aria-hidden="true"><line x1="5" y1="1.5" x2="5" y2="12.5" stroke-width="1.5"/><line x1="1.5" y1="5.6" x2="8.5" y2="4.0" stroke-width="1.7"/><line x1="1.5" y1="10.0" x2="8.5" y2="8.4" stroke-width="1.7"/></svg>): 24-EDO 쿼터톤 미분음 (+50¢ / +150¢)</span>
             </div>
 
             <div id="full24GridContainer" class="edo-piano-scroll"></div>
@@ -216,14 +223,14 @@
                   <span class="edo-bin-title">12-EDO 표준 음</span>
                   <span class="edo-bin-tag">0 / 100 ¢</span>
                 </div>
-                <p class="edo-bin-desc">우리가 평소 피아노에서 듣는 친숙한 12개 반음(C, C#, D, D# 등) 중 하나입니다.</p>
+                <p id="binStdDesc" class="edo-bin-desc">우리가 평소 피아노에서 듣는 친숙한 12개 반음(C, C#, D, D# 등) 중 하나입니다.</p>
               </button>
               <button type="button" id="binMicroBtn" class="edo-bin-btn is-micro" data-binary="micro">
                 <div class="edo-bin-top">
                   <span class="edo-bin-title">24-EDO 미분음</span>
                   <span class="edo-bin-tag">+50 / +150 ¢</span>
                 </div>
-                <p class="edo-bin-desc">반음 사이 틈새에 위치한 쿼터톤 미분음(도 +¼, 레 +¼ 등 미세음)입니다.</p>
+                <p id="binMicroDesc" class="edo-bin-desc">반음 사이 틈새에 위치한 쿼터톤 미분음(도 +¼, 레 +¼ 등 미세음)입니다.</p>
               </button>
             </div>
           </section>
@@ -287,6 +294,27 @@
                 <div id="inspectComment" class="edo-inspect-sub">기존 피아노 건반 및 조율과 일치</div>
               </div>
             </div>
+
+            <div class="edo-preset-panel">
+              <div class="edo-preset-head">
+                <div class="edo-preset-title-group">
+                  <span class="edo-preset-title">화음 · 24-EDO 스케일 프리셋</span>
+                  <span id="presetRootTag" class="edo-preset-root">기준: C4</span>
+                </div>
+                <button type="button" id="presetStopBtn" class="btn-retro" hidden>■ 정지</button>
+              </div>
+              <div class="edo-preset-groups">
+                <div class="edo-preset-group" data-preset-group="chord">
+                  <div class="edo-preset-group-label">주요 화음 (동시 울림 · 살짝 아르페지오)</div>
+                  <div id="chordPresetList" class="edo-preset-list"></div>
+                </div>
+                <div class="edo-preset-group" data-preset-group="scale">
+                  <div class="edo-preset-group-label">주요 24-EDO 스케일 (상행 순차 재생)</div>
+                  <div id="scalePresetList" class="edo-preset-list"></div>
+                </div>
+              </div>
+              <div id="presetReadout" class="edo-preset-readout" aria-live="polite"></div>
+            </div>
           </section>
         </div>
 
@@ -343,6 +371,91 @@
               <pre>A4 = 440 Hz (18번째 인덱스) 기준:
 f(n) = 440 × 2^((n - 18) / 24) [Hz]</pre>
             </div>
+          </section>
+
+          <section class="win-inset">
+            <div class="pane-section-title">
+              <span style="display:inline-flex; align-items:center; gap:6px;"><span data-icon="doc" data-size="12"></span> CUSTOM_NOTATION // mo-za.txt</span>
+              <button type="button" id="guideToggleMozaBtn" class="btn-retro">mo–za 표기로 전환</button>
+            </div>
+
+            <h2 class="edo-guide-head">24-EDO 커스텀 음이름 체계 (<code>mo</code>–<code>za</code>)</h2>
+            <p class="edo-guide-p">
+              12개 반음(짝수 스텝)에 각각 고유한 음이름을 부여하고, 24-EDO의 사분음(홀수 스텝, +50¢)에만 단일 보조표(<code>#</code>)를 붙이는
+              순수 ASCII 미분음 표기 체계입니다. 특수 유니코드 기호 없이 키보드만으로 24음 전체를 명확하게 구분하고 입으로 부를 수 있습니다.
+            </p>
+
+            <div class="edo-principle-grid">
+              <div class="edo-principle-card">
+                <strong>01. 이명동음 최소화</strong>
+                <span>12개 기본음이 독립되어 모든 24음이 최대 1개의 보조표(<code>#</code>)만으로 표기됩니다.</span>
+              </div>
+              <div class="edo-principle-card">
+                <strong>02. 12개 고유 초성</strong>
+                <span><code>m, n, p, t, j, v, d, l, f, r, b, z</code>로 시작해 1글자 약어에서 충돌이 없습니다.</span>
+              </div>
+              <div class="edo-principle-card">
+                <strong>03. 인접 모음 분리</strong>
+                <span>옥타브 경계(<code>za → mo</code>)까지 포함해 연속된 반음끼리 모음이 겹치지 않습니다.</span>
+              </div>
+              <div class="edo-principle-card is-axis">
+                <strong>04. 증4도 받침 대칭</strong>
+                <span>받침이 들어간 3글자 음절 <code>jen</code>(400¢)과 <code>bel</code>(1000¢)이 옥타브의 중심축 역할을 합니다.</span>
+              </div>
+              <div class="edo-principle-card">
+                <strong>05. 보조표 # 재정의</strong>
+                <span>반음 개념이 기본 음이름에 흡수되었으므로 <code>#</code>은 오직 <strong>+50¢(사분음 올림)</strong> 전용입니다.</span>
+              </div>
+            </div>
+
+            <div class="edo-guide-grid">
+              <div class="edo-guide-box">
+                <h3 class="cyan"><span class="edo-dot-std"></span> 옥타브 표기 규칙</h3>
+                <p class="edo-guide-p" style="font-size:12px;">
+                  <strong>음이름 + 보조표 + 옥타브 숫자</strong> 순서를 따릅니다.
+                </p>
+                <div class="edo-rule-samples">
+                  <span><code>mo4</code> = C4 (261.63 Hz)</span>
+                  <span><code>mo#4</code> = C4 +50¢</span>
+                  <span><code>ra4</code> = A4 (440 Hz)</span>
+                  <span><code>bel#3</code> = A#3 +50¢</span>
+                </div>
+              </div>
+              <div class="edo-guide-box">
+                <h3 class="amber"><span class="edo-dot-micro"></span> 1글자 약어 사용 시 주의</h3>
+                <p class="edo-guide-p" style="font-size:12px;">
+                  전체 음절(<code>di#</code>, <code>fe#</code>, <code>bel#</code>)은 12-EDO와 완전히 분리되지만,
+                  1글자 약어(<code>D#</code>, <code>F#</code>, <code>B#</code>)는 기존 샵 표기와 겹칠 수 있습니다.
+                  약어 위주 환경에서는 <code>'</code> 또는 <code>^</code>(예: <code>D'</code>, <code>F'</code>, <code>B'</code> / <code>D^</code>, <code>F^</code>, <code>B^</code>)로 대체할 수 있습니다.
+                </p>
+              </div>
+            </div>
+
+            <div class="edo-guide-subhead">
+              <span>24-EDO 전체 대응표 (기준: <code>C4 = mo4 = 261.63 Hz</code>, 1스텝 = 50¢)</span>
+              <span class="edo-guide-hint">※ 기본음/사분음 버튼을 클릭하면 4옥타브 해당 음이 바로 재생됩니다.</span>
+            </div>
+            <div class="edo-table-wrap">
+              <table class="edo-ref-table" id="mozaRefTable">
+                <thead>
+                  <tr>
+                    <th>스텝</th>
+                    <th>센트</th>
+                    <th>기존 12-EDO</th>
+                    <th>기본음 (짝수)</th>
+                    <th>사분음 +50¢ (홀수)</th>
+                    <th>1글자 약어</th>
+                  </tr>
+                </thead>
+                <tbody id="mozaRefTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="edo-guide-subhead" style="margin-top:16px;">
+              <span>실전 표기 예시 (<code>mo</code> 근음 기준)</span>
+              <span class="edo-guide-hint">※ 카드를 눌러 바로 청음하거나 건반 탭에서 확인할 수 있습니다.</span>
+            </div>
+            <div id="guideExampleGrid" class="edo-example-grid"></div>
           </section>
         </div>
 
