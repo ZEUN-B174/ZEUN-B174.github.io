@@ -200,7 +200,7 @@
     }
   ];
 
-  // Octave 4 (C4 ~ B+¼4 / mo4 ~ ze#4), A4 = bel4 = 440 Hz (index 18) — Monera v2
+  // Octave 4 (C4 ~ B+¼4 / mo4 ~ ze#4), A4 = ka4 = 440 Hz (index 18) — Monera v2
   const NOTES_24EDO = [
     { index: 0,  letter: "C", acc: "",       name: "C4",   symbol: "C",   display: "C",            kr: "도",           cents: 0,    isMicro: false, monera: "mo",   moneraBase: "mo",  moneraAbbr: "M",  moneraAltAbbr: "M"  },
     { index: 1,  letter: "C", acc: "half",   name: "C+¼4", symbol: "C+¼", display: "반쪽 ♯ (+¼음)", kr: "도 +¼",        cents: 50,   isMicro: true,  monera: "mo#",  moneraBase: "mo",  moneraAbbr: "M#", moneraAltAbbr: "M'" },
@@ -216,12 +216,12 @@
     { index: 11, letter: "F", acc: "half",   name: "F+¼4", symbol: "F+¼", display: "반쪽 ♯ (+¼음)", kr: "파 +¼",        cents: 550,  isMicro: true,  monera: "ta#",  moneraBase: "ta",  moneraAbbr: "T#", moneraAltAbbr: "T'" },
     { index: 12, letter: "F", acc: "sharp",  name: "F♯4",  symbol: "F♯",  display: "F♯ / G♭",      kr: "파# / 솔b",    cents: 600,  isMicro: false, monera: "lo",   moneraBase: "lo",  moneraAbbr: "L",  moneraAltAbbr: "L"  },
     { index: 13, letter: "F", acc: "threeq", name: "F+¾4", symbol: "F+¾", display: "3/4 ♯ (+¾음)", kr: "파 +¾",        cents: 650,  isMicro: true,  monera: "lo#",  moneraBase: "lo",  moneraAbbr: "L#", moneraAltAbbr: "L'" },
-    { index: 14, letter: "G", acc: "",       name: "G4",   symbol: "G",   display: "G",            kr: "솔",           cents: 700,  isMicro: false, monera: "jen",  moneraBase: "jen", moneraAbbr: "J",  moneraAltAbbr: "J"  },
-    { index: 15, letter: "G", acc: "half",   name: "G+¼4", symbol: "G+¼", display: "반쪽 ♯ (+¼음)", kr: "솔 +¼",        cents: 750,  isMicro: true,  monera: "jen#", moneraBase: "jen", moneraAbbr: "J#", moneraAltAbbr: "J'" },
+    { index: 14, letter: "G", acc: "",       name: "G4",   symbol: "G",   display: "G",            kr: "솔",           cents: 700,  isMicro: false, monera: "ju",   moneraBase: "ju",  moneraAbbr: "J",  moneraAltAbbr: "J"  },
+    { index: 15, letter: "G", acc: "half",   name: "G+¼4", symbol: "G+¼", display: "반쪽 ♯ (+¼음)", kr: "솔 +¼",        cents: 750,  isMicro: true,  monera: "ju#",  moneraBase: "ju",  moneraAbbr: "J#", moneraAltAbbr: "J'" },
     { index: 16, letter: "G", acc: "sharp",  name: "G♯4",  symbol: "G♯",  display: "G♯ / A♭",      kr: "솔# / 라b",    cents: 800,  isMicro: false, monera: "vo",   moneraBase: "vo",  moneraAbbr: "V",  moneraAltAbbr: "V"  },
     { index: 17, letter: "G", acc: "threeq", name: "G+¾4", symbol: "G+¾", display: "3/4 ♯ (+¾음)", kr: "솔 +¾",        cents: 850,  isMicro: true,  monera: "vo#",  moneraBase: "vo",  moneraAbbr: "V#", moneraAltAbbr: "V'" },
-    { index: 18, letter: "A", acc: "",       name: "A4",   symbol: "A",   display: "A (440Hz)",    kr: "라",           cents: 900,  isMicro: false, monera: "bel",  moneraBase: "bel", moneraAbbr: "B",  moneraAltAbbr: "B"  },
-    { index: 19, letter: "A", acc: "half",   name: "A+¼4", symbol: "A+¼", display: "반쪽 ♯ (+¼음)", kr: "라 +¼",        cents: 950,  isMicro: true,  monera: "bel#", moneraBase: "bel", moneraAbbr: "B#", moneraAltAbbr: "B'" },
+    { index: 18, letter: "A", acc: "",       name: "A4",   symbol: "A",   display: "A (440Hz)",    kr: "라",           cents: 900,  isMicro: false, monera: "ka",   moneraBase: "ka",  moneraAbbr: "K",  moneraAltAbbr: "K"  },
+    { index: 19, letter: "A", acc: "half",   name: "A+¼4", symbol: "A+¼", display: "반쪽 ♯ (+¼음)", kr: "라 +¼",        cents: 950,  isMicro: true,  monera: "ka#",  moneraBase: "ka",  moneraAbbr: "K#", moneraAltAbbr: "K'" },
     { index: 20, letter: "A", acc: "sharp",  name: "A♯4",  symbol: "A♯",  display: "A♯ / B♭",      kr: "라# / 시b",    cents: 1000, isMicro: false, monera: "di",   moneraBase: "di",  moneraAbbr: "D",  moneraAltAbbr: "D"  },
     { index: 21, letter: "A", acc: "threeq", name: "A+¾4", symbol: "A+¾", display: "3/4 ♯ (+¾음)", kr: "라 +¾",        cents: 1050, isMicro: true,  monera: "di#",  moneraBase: "di",  moneraAbbr: "D#", moneraAltAbbr: "D'" },
     { index: 22, letter: "B", acc: "",       name: "B4",   symbol: "B",   display: "B",            kr: "시",           cents: 1100, isMicro: false, monera: "ze",   moneraBase: "ze",  moneraAbbr: "Z",  moneraAltAbbr: "Z"  },
@@ -913,7 +913,7 @@
       elGuideToggleMonera.classList.toggle("active", monera);
     }
     if (elTuningRefTag) {
-      elTuningRefTag.textContent = monera ? "bel4 = 440Hz · 50¢" : "A4 = 440Hz · 50¢";
+      elTuningRefTag.textContent = monera ? "ka4 = 440Hz · 50¢" : "A4 = 440Hz · 50¢";
     }
     document.querySelectorAll("[data-diff-sub]").forEach((el) => {
       const d = DIFFICULTIES[el.dataset.diffSub];
